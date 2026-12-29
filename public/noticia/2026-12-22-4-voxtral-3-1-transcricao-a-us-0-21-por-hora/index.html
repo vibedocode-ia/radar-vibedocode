@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -84,6 +85,48 @@ Quem aqui já transcreve áudio no fluxo de vcs hoje...e quanto isso tá custand
 <p>Pra mim, áudio é onde o brasileiro realmente vive...quem testar isso em português e funcionar bem ganha uma camada que muita gente ainda trata como detalhe.</p>
 <p>Quem aqui já transcreve áudio no fluxo de vcs hoje...e quanto isso tá custando por mês?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Áudio é fluxo central no Brasil e o preço por hora é concreto e baixo.</li><li>Fonte primária: notas de lançamento oficiais da Mistral, &quot;Voxtral 3.1 audio model family in Public Preview&quot;, 21/12/2026: <a href="https://docs.mistral.ai/resources/release-notes" rel="noopener" target="_blank">https://docs.mistral.ai/resources/release-notes</a></li><li>Confirmação independente: cobertura técnica de 22/12/2026 conferindo as notas oficiais e as páginas dos quatro modelos, com tabela de preços idêntica.</li><li>Números conferidos: Mini Transcribe 3.1 US$0,0035/min (US$0,21/hora), Small Transcribe 3.1 US$0,004/min (US$0,24/hora), Realtime US$0,008/min (US$0,48/hora, atraso menor que 500ms segundo a Mistral), TTS US$13 por milhão de caracteres com 43 vozes; 54 idiomas na transcrição gravada com separação de falantes; preços iguais aos do Voxtral 3; tudo em prévia pública na API e no AI Studio, sem data de versão final e sem pesos abertos anunciados.</li><li>Não confirmado: qualidade específica em português brasileiro e afirmação de precisão da Mistral contra concorrentes, que é medição da própria empresa. A mensagem manda testar em português antes de concluir.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

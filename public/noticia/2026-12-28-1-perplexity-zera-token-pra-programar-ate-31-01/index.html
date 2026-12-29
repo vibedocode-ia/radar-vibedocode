@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 28/12/2026</p>
 <h1>Perplexity zera token pra programar até 31/01</h1>
 <p class="meta">Radar Diário VibeDoCode · 28/12/2026</p>
-<img class="capa" src="/capas/2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01.webp" alt="Perplexity zera token pra programar até 31/01"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01" readonly>Bom dia GaleraVibeDoCode, quem programa com agente e sente a conta de token no fim do mês...se liga nessa nova da Perplexity.
+<img class="capa" src="/capas/2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01.webp" alt="Perplexity zera token pra programar até 31/01"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01" data-img="/capas/originais/2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-legenda-2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01" data-img="/capas/originais/2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-1-perplexity-zera-token-pra-programar-ate-31-01" readonly>Bom dia GaleraVibeDoCode, quem programa com agente e sente a conta de token no fim do mês...se liga nessa nova da Perplexity.
 
 Ela zerou o token de dois modelos pra programar até 31/01/2027: DeepSeek V4.1 Flash e Amazon Ergo 1.0. Ou seja... vc coloca um deles como o modelo que comanda a tarefa, o orquestrador, e o token dele não cobra.
 
@@ -111,6 +112,48 @@ Todo dia eu trago notícia de IA traduzida pra quem constrói negócio de verdad
 <p>Todo dia eu trago notícia de IA traduzida pra quem constrói negócio de verdade, sem hype e com o concreto. Entra no grupo gratuito do VibeDoCode pelo link da bio e vem trocar ideia com a galera.</p>
 <p>#VibeDoCode #InteligenciaArtificial #AgentesDeIA #ProgramacaoComIA #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: post oficial da Perplexity no X em 27/12/2026 (<a href="https://x.com/perplexity_ai/status/2137306673471742213" rel="noopener" target="_blank">https://x.com/perplexity_ai/status/2137306673471742213</a>): DeepSeek V4.1 Flash e Amazon Ergo 1.0 grátis no app Mac, app Windows e CLI até 31/01/2027, para assinantes pagos Pro, Max e Enterprise, seleção pelo seletor de modelo ou /model na CLI; CEO Aravind Srinivas confirmou no mesmo dia que não há cobrança de token desses modelos quando são o orquestrador, além dos créditos de fim de ano já dados.</li><li>Segunda fonte: cobertura de 27-28/12/2026 conferindo o anúncio (só plano pago, web fora, grátis só no papel de orquestrador, preços de tabela US$ 0,30/US$ 1,20 do DeepSeek e US$ 1,00/US$ 3,00 do Ergo por milhão de tokens na API Orchestrator da Perplexity, créditos de US$ 1.000 separados expirando em 02/01/2027).</li><li>Conferido: data de 27/12/2026 dentro da janela de 24h da principal; tema não coberto nos últimos 30 dias.</li><li>Não confirmado: o que acontece na conta quando outro modelo executa parte da tarefa; divergência nas páginas da própria Perplexity sobre Ergo no Enterprise (anúncio inclui, ajuda diz que não). Mensagem não promete sessão inteira grátis.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 29/12/2026</p>
 <h1>Stem Fission separa a música em 4, MIT e local</h1>
 <p class="meta">Radar Diário VibeDoCode · 29/12/2026</p>
-<img class="capa" src="/capas/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp" alt="Stem Fission separa a música em 4, MIT e local"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local" readonly>GaleraVibeDoCode, quem edita vídeo, faz remix ou precisa tirar a voz de uma música pronta... se liga nessa da Meta.
+<img class="capa" src="/capas/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp" alt="Stem Fission separa a música em 4, MIT e local"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local" data-img="/capas/originais/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local" data-img="/capas/originais/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local" readonly>GaleraVibeDoCode, quem edita vídeo, faz remix ou precisa tirar a voz de uma música pronta... se liga nessa da Meta.
 
 Ela abriu o Stem Fission, modelo que pega a música fechada e separa em 4 faixas: voz, bateria, baixo e o resto. Código e pesos em MIT, ou seja, pode usar em produto pago sem pedir licença da música... opa, da ferramenta. Direito da música que vc jogar dentro continua sendo problema seu rs
 
@@ -90,6 +91,48 @@ Isso entra no seu fluxo de vídeo?</textarea><button type="button" data-copy-img
 <p>A armadilha: só 4 faixas, e MIT da ferramenta não te dá direito sobre a música.</p>
 <p>Isso entra no seu fluxo de vídeo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório facebookresearch/stem-fission no GitHub (primeiro commit 26/12/2026), pesos facebook/stem-fission no Hugging Face, artigo arXiv 2612.27694 de 17/12/2026; anúncio do líder do time Reuben Dunn no Hacker News em 28/12/2026.</li><li>Confirmação: FounderMag e DEV Community, lendo README, cartão e artigo em 28-29/12/2026.</li><li>Conferido: 4 faixas (voz, bateria, baixo, resto); MIT em código e pesos; Small 4 GB de VRAM, Large 7 GB; instalação via repositório e comando no arquivo de áudio.</li><li>Não confirmado: números de qualidade são do artigo da Meta, sem reprodução independente; versão Small sem nota de qualidade separada publicada.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

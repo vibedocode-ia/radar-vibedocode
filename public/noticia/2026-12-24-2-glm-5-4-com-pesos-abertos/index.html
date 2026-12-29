@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>GLM-5.4 com pesos abertos</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-2-glm-5-4-com-pesos-abertos.webp" alt="GLM-5.4 com pesos abertos"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-24-2-glm-5-4-com-pesos-abertos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-2-glm-5-4-com-pesos-abertos" readonly>Bom dia GaleraVibeDoCode, quem gosta de modelo aberto pra não ficar refém de API... se liga nessa nova da Z.ai.
+<img class="capa" src="/capas/2026-12-24-2-glm-5-4-com-pesos-abertos.webp" alt="GLM-5.4 com pesos abertos"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-24-2-glm-5-4-com-pesos-abertos" data-img="/capas/originais/2026-12-24-2-glm-5-4-com-pesos-abertos.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-2-glm-5-4-com-pesos-abertos/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-24-2-glm-5-4-com-pesos-abertos" data-img="/capas/originais/2026-12-24-2-glm-5-4-com-pesos-abertos.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-2-glm-5-4-com-pesos-abertos/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-24-2-glm-5-4-com-pesos-abertos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-2-glm-5-4-com-pesos-abertos" readonly>Bom dia GaleraVibeDoCode, quem gosta de modelo aberto pra não ficar refém de API... se liga nessa nova da Z.ai.
 
 Eles soltaram ontem os pesos do GLM-5.4 no Hugging Face, um mês depois do modelo aparecer nos produtos deles. Aberto de verdade, sem pedir aprovação pra baixar.
 
@@ -96,6 +97,48 @@ Aberto que vc não roda é aberto pra quem?</textarea><button type="button" data
 <p>Pra maioria, a notícia real é a API: US$ 1,40 / US$ 4,40 por milhão de tokens. E o pensamento não desliga, então mede a conta.</p>
 <p>Aberto que vc não roda é aberto pra quem?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório oficial <code>zai-org/GLM-5.4</code> no Hugging Face, publicado em 23/12/2026 (modelo lançado nos produtos da Z.ai em 23/11/2026).</li><li>Confirmação: <a href="https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/" rel="noopener" target="_blank">https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/</a> e <a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" rel="noopener" target="_blank">https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23</a></li><li>Números conferidos: 754B parâmetros, checkpoint MXFP8 de 780 GB, setups verificados a partir de 4x GB300 ou 8x H200/B300; API US$ 1,40 entrada / US$ 0,26 cache / US$ 4,40 saída por milhão; contexto de 1.048.576 tokens; licença própria GLM-5.4 com revisão de segurança só para MaaS acima de US$ 1 bilhão de receita; pensamento não pode ser desligado.</li><li>Não confirmado: benchmark independente do modelo completo; a comparação com modelos de 2T a 3T é afirmação da própria Z.ai e não entrou na mensagem.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

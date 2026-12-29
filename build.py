@@ -183,6 +183,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 """
 
@@ -228,6 +229,48 @@ def cta():
 
 COPY_JS = """
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
@@ -272,6 +315,17 @@ def botoes(item):
         tid = f"copia-{key}-{item['slug']}"
         parts.append(f'<button type="button" data-copy="{tid}">{label}</button>'
                      f'<textarea class="copia" id="{tid}" readonly>{esc(texto)}</textarea>')
+    img = f"/capas/originais/{item['slug']}{item['cover'].suffix}" if item["cover"] else ""
+    news_url = f"https://radar.vibedocode.pro/noticia/{item['slug']}/"
+    if item["threads"]:
+        parts.append(f'<button type="button" class="postar" data-post="threads" '
+                     f'data-text="copia-threads-{item["slug"]}" data-img="{img}" '
+                     f'data-url="{news_url}">Postar no Threads</button>')
+    if item["cover"]:
+        ig_text = f"copia-legenda-{item['slug']}" if item.get("legenda") else f"copia-whats-{item['slug']}"
+        parts.append(f'<button type="button" class="postar" data-post="instagram" '
+                     f'data-text="{ig_text}" data-img="{img}" '
+                     f'data-url="{news_url}">Postar no Instagram</button>')
     if item["body"]:
         btn("Copiar WhatsApp", item["body"], "whats")
     if item["threads"]:

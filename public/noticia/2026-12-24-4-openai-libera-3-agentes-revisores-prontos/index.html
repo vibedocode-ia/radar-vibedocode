@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>OpenAI libera 3 agentes revisores prontos</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" alt="OpenAI libera 3 agentes revisores prontos"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos" readonly>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.
+<img class="capa" src="/capas/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" alt="OpenAI libera 3 agentes revisores prontos"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-24-4-openai-libera-3-agentes-revisores-prontos" data-img="/capas/originais/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-4-openai-libera-3-agentes-revisores-prontos/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos" data-img="/capas/originais/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-4-openai-libera-3-agentes-revisores-prontos/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos" readonly>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.
 
 Eles colocaram três agentes prontos na Agents API em beta: um revisa pull request procurando regressão, um diagnostica teste de CI que falhou e um procura problema de segurança na mudança. Segundo a OpenAI, eles nasceram dos prompts e configurações que os próprios engenheiros dela usam por dentro.
 
@@ -96,6 +97,48 @@ Revisor que não pode aprovar é limitação ou desenho certo?</textarea><button
 <p>Sem número de precisão publicado ainda, é beta.</p>
 <p>Revisor que não pode aprovar é limitação ou desenho certo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: documentação oficial da OpenAI, lida nesta edição: <a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review" rel="noopener" target="_blank">https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review</a> (agente <code>openai-code-review-v1</code>, ferramentas GitHub só leitura, token Contents + Pull requests).</li><li>Confirmação: <a href="https://www.midnightai.dev/2026/12/openai-agents-api-prebuilt-agents.html" rel="noopener" target="_blank">https://www.midnightai.dev/2026/12/openai-agents-api-prebuilt-agents.html</a> e <a href="https://photoveil.elvenbear.com/guides/openai-agents-api-prebuilt-agents-code-review-ci-security" rel="noopener" target="_blank">https://photoveil.elvenbear.com/guides/openai-agents-api-prebuilt-agents-code-review-ci-security</a></li><li>Números conferidos: 3 agentes (<code>openai-code-review-v1</code>, <code>openai-ci-v1</code>, <code>openai-security-v1</code>), anunciados em 23/12/2026 na Agents API em beta; nenhum aprova, faz merge, corrige ou repete job; permissões de leitura por função.</li><li>Não confirmado: precisão dos revisores (OpenAI não publicou); preço final por sessão depende do modelo, sem número fechado na mensagem.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

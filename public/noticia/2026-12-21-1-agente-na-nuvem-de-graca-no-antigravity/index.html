@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 21/12/2026</p>
 <h1>Agente na nuvem, de graça, no Antigravity</h1>
 <p class="meta">Radar Diário VibeDoCode · 21/12/2026</p>
-<img class="capa" src="/capas/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp" alt="Agente na nuvem, de graça, no Antigravity"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity" readonly>Fala, turma. Segura essa: o Google liberou os agentes remotos do Antigravity para todo mundo, inclusive no plano gratuito.
+<img class="capa" src="/capas/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp" alt="Agente na nuvem, de graça, no Antigravity"><div class="acoes"><button type="button" class="postar" data-post="instagram" data-text="copia-legenda-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity" data-img="/capas/originais/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity" readonly>Fala, turma. Segura essa: o Google liberou os agentes remotos do Antigravity para todo mundo, inclusive no plano gratuito.
 
 Antes era só para quem pagava Pro ou Ultra. Agora você manda a tarefa, fecha o notebook e o agente continua trabalhando na nuvem do Google. Dá para acompanhar pelo navegador, até do celular.
 
@@ -96,6 +97,48 @@ Quer receber esse radar todo dia e trocar ideia com quem está construindo com a
 <p>Quer receber esse radar todo dia e trocar ideia com quem está construindo com agente no Brasil? Entra no grupo gratuito do WhatsApp, o link está na bio.</p>
 <p>#VibeDoCode #AgentesDeIA #Antigravity #InteligenciaArtificial #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 9/10. Testável hoje, grátis, direto no fluxo de quem opera agente.</li><li>Fonte primária: anúncio de Varun Mohan, líder do Antigravity no Google DeepMind, em 20/12/2026 às 16h24 UTC (13h24 em Brasília), e documentação oficial do Antigravity confirmando agentes remotos em contas pessoais de qualquer plano, inclusive Free: <a href="https://antigravity.google/docs/remote-agents/" rel="noopener" target="_blank">https://antigravity.google/docs/remote-agents/</a></li><li>Confirmação independente: cobertura de 20/12/2026 relatando o anúncio e conferindo a documentação e a página de planos do Google.</li><li>Números conferidos: antes só Pro e Ultra pagos; agora Free, Plus e teste do Pro. Cota semanal no gratuito, sem quantidade publicada. Automações agendadas na nuvem continuam só para Pro, Ultra e planos elegíveis, fora do gratuito.</li><li>Não confirmado: quanto a cota gratuita aguenta na prática e disponibilidade país a país. A mensagem não promete nenhum dos dois.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

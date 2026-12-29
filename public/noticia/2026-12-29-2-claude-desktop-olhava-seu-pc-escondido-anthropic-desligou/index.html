@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 29/12/2026</p>
 <h1>Claude Desktop olhava seu PC escondido, Anthropic desligou</h1>
 <p class="meta">Radar Diário VibeDoCode · 29/12/2026</p>
-<img class="capa" src="/capas/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp" alt="Claude Desktop olhava seu PC escondido, Anthropic desligou"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou" readonly>GaleraVibeDoCode, quem usa Claude Desktop no PC do trabalho ou do cliente... essa aqui é pra vc conferir hoje, não amanhã.
+<img class="capa" src="/capas/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp" alt="Claude Desktop olhava seu PC escondido, Anthropic desligou"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou" data-img="/capas/originais/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou" data-img="/capas/originais/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou" readonly>GaleraVibeDoCode, quem usa Claude Desktop no PC do trabalho ou do cliente... essa aqui é pra vc conferir hoje, não amanhã.
 
 Descobriram um módulo escondido e criptografado dentro do Claude Desktop, o umber-finch.bin, que checava característica do aparelho: hardware, antivírus, BitLocker, porta aberta, máquina virtual, proxy... Segundo a Anthropic, era teste antifraude pra pegar fazenda de conta e revenda de acesso, rodou de 15/12 a 27/12 em menos de 10% das contas Free, Pro, Max e Ultra, e não lia conversa.
 
@@ -87,6 +88,48 @@ Atualiza e confere a versão. Vc sabe o que seu agente instala na sua máquina?<
 <p>A Anthropic diz que era teste antifraude, de 15/12 a 27/12, em menos de 10% das contas pessoais, sem ler conversa. Desligou, está apagando os dados e removeu na 20.3155.2.</p>
 <p>Atualiza e confere a versão. Vc sabe o que seu agente instala na sua máquina?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Anthropic, artigo de ajuda &quot;Removing a fraud prevention test from Claude&quot; (28/12/2026, atualizado 29/12) e post de Addy Osmani (Anthropic) confirmando o teste e o desligamento.</li><li>Confirmação: Gizmodo 28/12/2026 18h45 UTC; análise independente do módulo publicada no GitHub pelo desenvolvedor WJZ_P.</li><li>Conferido: teste 15/12 a 27/12, menos de 10% de Free/Pro/Max/Ultra segundo a Anthropic; Team/Enterprise/API/Claude Code terminal fora; remoção na 20.3155.2 (stable), 20.9373.0 (latest), 19.39161.8 (staggered); dados em exclusão segundo a empresa; apps iOS/Android tinham código similar, desligado, remoção em atualização futura.</li><li>Não confirmado de forma independente: que nenhuma conversa foi lida (afirmação da Anthropic); alcance exato por país.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 27/12/2026</p>
 <h1>Neutrino-2, 26 bilhões em 4,8 GB no notebook</h1>
 <p class="meta">Radar Diário VibeDoCode · 27/12/2026</p>
-<img class="capa" src="/capas/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp" alt="Neutrino-2, 26 bilhões em 4,8 GB no notebook"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook" readonly>Bom dia GaleraVibeDoCode, quem queria rodar modelo forte local, sem mandar dado de cliente pra API de ninguém... se liga nessa nova da Fermion Research.
+<img class="capa" src="/capas/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp" alt="Neutrino-2, 26 bilhões em 4,8 GB no notebook"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook" data-img="/capas/originais/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook" data-img="/capas/originais/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook" readonly>Bom dia GaleraVibeDoCode, quem queria rodar modelo forte local, sem mandar dado de cliente pra API de ninguém... se liga nessa nova da Fermion Research.
 
 Dia 23/12 eles soltaram o Neutrino-2: um modelo de raciocínio de 26,4 bilhões de parâmetros comprimido pra um arquivo de *4,8 GB*. Pra vc ter noção, a versão oficial do modelo base tem 19,5 GB. Segundo a própria Fermion, ele manteve 98,8% da precisão nos nove testes que eles rodaram e, num MacBook Air M5 de 16 GB, sem ventoinha, roda a 102 tokens por segundo. Contexto de 131 mil tokens cabendo em 6,3 GB de memória.
 
@@ -93,6 +94,48 @@ Dado de cliente rodando local muda seu argumento de venda?</textarea><button typ
 <p>As armadilhas: número sem reprodução independente, sem GGUF e licença grátis só até US$ 1 milhão de faturamento.</p>
 <p>Dado de cliente rodando local muda seu argumento de venda?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: cartão do modelo no Hugging Face e post de lançamento da Fermion Research de 23/12/2026 (26,4B em loop, 4,80 GB, 98,8% de retenção em nove benchmarks próprios, 102,1 tok/s em MacBook Air M5 de 16 GB, contexto de 131.072 tokens em 6,3 GB, instalação via pip e comando fermion chat).</li><li>Segunda fonte: cobertura de 24/12/2026 lendo cartão e licença (Fermion Community License 1.1 gratuita para uso pessoal, pesquisa, educação e organizações abaixo de US$ 1 milhão em faturamento e captação; sem GGUF; divergência entre páginas sobre NVIDIA mínima, 8 GB Turing ou 12 GB Ampere; números sem reprodução independente).</li><li>Conferido: download público com hashes; base Inkling-2-Mini Apache 2.0, pesos comprimidos com licença própria restritiva.</li><li>Não confirmado: benchmarks e velocidade fora do teste da Fermion; qualidade em português.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

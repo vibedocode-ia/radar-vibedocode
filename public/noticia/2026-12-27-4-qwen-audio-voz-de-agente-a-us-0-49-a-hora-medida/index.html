@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 27/12/2026</p>
 <h1>Qwen Audio, voz de agente a US$ 0,49 a hora medida</h1>
 <p class="meta">Radar Diário VibeDoCode · 27/12/2026</p>
-<img class="capa" src="/capas/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" alt="Qwen Audio, voz de agente a US$ 0,49 a hora medida"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida" readonly>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs
+<img class="capa" src="/capas/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" alt="Qwen Audio, voz de agente a US$ 0,49 a hora medida"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida" data-img="/capas/originais/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida" data-img="/capas/originais/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida" readonly>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs
 
 Não é lançamento novo, vou ser direto: o modelo Qwen Audio 3.1 Realtime Flash existe desde outubro. O que saiu dia 25/12 foi a medição independente da Artificial Analysis, e ela colocou ele como o *mais barato do índice inteiro* de voz pra voz: *US$ 0,49 por hora* de áudio de entrada, menos da metade do concorrente mais barato com nota maior, que custa US$ 1,20. E não é só preço: na simulação de atendimento com uso de ferramentas, ele saltou de 28% pra 76% de uma geração pra outra.
 
@@ -93,6 +94,48 @@ Cliente perdoa o silêncio se o custo cai pela metade?</textarea><button type="b
 <p>A armadilha: demora 2,09s pra começar a falar, segundo mais lento de 30.</p>
 <p>Cliente perdoa o silêncio se o custo cai pela metade?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Artificial Analysis, resultados publicados em 25/12/2026 (índice voz pra voz 84,7, 12º de 30; custo US$ 0,49 por hora de áudio de entrada, menor do índice; τ-Voice 2.0 de 28,0% pra 76,0%; tempo até o primeiro áudio de 2,09s, segundo mais lento).</li><li>Segunda fonte: cobertura de 25-26/12/2026 e documentação de preços da Alibaba lida por terceiros (modelo no ar desde 27/10/2026 no Model Studio, Singapura e Pequim; tabela de Singapura US$ 0,93/US$ 1,87 por milhão de tokens de áudio; contexto de 262.144; US$ 0,49 é régua escalada de conjunto fixo de 40 perguntas, não tabela).</li><li>Conferido: enquadrado como medição nova de modelo existente, nunca como lançamento; próximo modelo com nota maior e API pública custa US$ 1,20/hora na mesma régua.</li><li>Não confirmado: desempenho e latência em português brasileiro; conta real por chamada atendida.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

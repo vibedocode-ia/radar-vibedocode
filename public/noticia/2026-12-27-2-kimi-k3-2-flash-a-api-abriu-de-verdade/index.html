@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 27/12/2026</p>
 <h1>Kimi K3.2 Flash, a API abriu de verdade</h1>
 <p class="meta">Radar Diário VibeDoCode · 27/12/2026</p>
-<img class="capa" src="/capas/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp" alt="Kimi K3.2 Flash, a API abriu de verdade"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade" readonly>Bom dia GaleraVibeDoCode, quem monta agente e vive caçando modelo executor barato sem virar refém de preço... se liga nessa nova da Moonshot.
+<img class="capa" src="/capas/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp" alt="Kimi K3.2 Flash, a API abriu de verdade"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade" data-img="/capas/originais/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade" data-img="/capas/originais/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade" readonly>Bom dia GaleraVibeDoCode, quem monta agente e vive caçando modelo executor barato sem virar refém de preço... se liga nessa nova da Moonshot.
 
 Desdobramento direto do que a gente viu aqui dia 22/12: na época o Kimi K3.2 Flash tinha preço anunciado, mas API fechada e peso fechado. Dia 25/12 isso mudou... a API abriu no OpenRouter, servida pela própria Moonshot, e agora dá pra chamar de verdade, não só olhar a vitrine rs
 
@@ -96,6 +97,48 @@ Vc sabe quanto custa uma tarefa do seu agente?</textarea><button type="button" d
 <p>A armadilha: raciocina sempre no máximo por padrão, e pensamento entra na conta. Mede custo por tarefa, não por milhão.</p>
 <p>Vc sabe quanto custa uma tarefa do seu agente?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: listagem oficial do OpenRouter, modelo moonshotai/kimi-k3.2-flash, lançado em 25/12/2026, provedor único Moonshot AI, US$ 0,30/US$ 1,20 por milhão, cache de leitura US$ 0,006, contexto de 1.048.576 tokens.</li><li>Segunda fonte: cobertura de 25-26/12/2026 conferindo OpenRouter e plataforma Moonshot (direto continua &quot;contact sales&quot;, raciocínio sempre ligado no máximo por padrão, temperature/top_p recusados, escolha forçada de ferramenta sem suporte com raciocínio ligado, vídeo só em base64, sem rota zero-retention no OpenRouter, taxa de 5,5% na compra de crédito do OpenRouter).</li><li>Conferido: desdobramento material do item de 22/12/2026, quando API e pesos estavam fechados; pesos seguem fechados.</li><li>Não confirmado: desempenho em português e custo por tarefa no fluxo de cada um; índice 44 da Artificial Analysis citado só na ficha, não na mensagem.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

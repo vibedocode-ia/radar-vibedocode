@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -84,6 +85,48 @@ Vcs colocariam um modelo chinês barato como executor do agente de vcs...ou a co
 <p>Pra quem monta combo de modelos, esse é o perfil clássico de executor barato com um modelo forte orquestrando...mas só quando a API abrir de verdade.</p>
 <p>Vcs colocariam um modelo chinês barato como executor do agente de vcs...ou a confiança ainda pesa mais que o preço?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Preço de executor barato muda combo de modelos, mas API e pesos ainda não abriram.</li><li>Fonte primária: Moonshot/Kimi, &quot;Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work&quot;, publicado em 22/12/2026 (madrugada em Brasília), lido integralmente: <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" rel="noopener" target="_blank">https://www.kimi.ai/blog/kimi-k3-2-flash</a></li><li>Confirmação independente: cobertura técnica de 22/12/2026 conferindo o post oficial, preços e limitações, incluindo medição independente de verbosidade.</li><li>Números conferidos: contexto de 1M de tokens, entrada nativa de imagem e vídeo; preço anunciado da API US$0,30/US$1,20 por milhão de tokens, cache de entrada US$0,006; disponível hoje em Kimi.ai, app, Kimi Work e Kimi Code, liberação em até 12h; API e pesos abertos nas próximas semanas, sem data, sem licença nem tamanho publicados.</li><li>Limitações da própria Moonshot: explica demais, pensa demais no esforço Max (recomenda Low ou High no dia a dia) e pode explorar arquivos fora do escopo, recomendando fronteira explícita e sandbox.</li><li>Não confirmado: preço final quando a API abrir, licença dos pesos e qualidade em português. A mensagem deixa claro que hoje é teste nos produtos, não API.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

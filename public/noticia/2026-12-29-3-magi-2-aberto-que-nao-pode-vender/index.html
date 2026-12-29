@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 29/12/2026</p>
 <h1>MAGI-2 aberto que não pode vender</h1>
 <p class="meta">Radar Diário VibeDoCode · 29/12/2026</p>
-<img class="capa" src="/capas/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp" alt="MAGI-2 aberto que não pode vender"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-29-3-magi-2-aberto-que-nao-pode-vender">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-3-magi-2-aberto-que-nao-pode-vender" readonly>GaleraVibeDoCode, quem faz vídeo com IA e viu o MAGI-2 &quot;open source&quot; ontem... segura o download um minuto rs
+<img class="capa" src="/capas/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp" alt="MAGI-2 aberto que não pode vender"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-29-3-magi-2-aberto-que-nao-pode-vender" data-img="/capas/originais/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-3-magi-2-aberto-que-nao-pode-vender/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-29-3-magi-2-aberto-que-nao-pode-vender" data-img="/capas/originais/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-3-magi-2-aberto-que-nao-pode-vender/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-29-3-magi-2-aberto-que-nao-pode-vender">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-3-magi-2-aberto-que-nao-pode-vender" readonly>GaleraVibeDoCode, quem faz vídeo com IA e viu o MAGI-2 &quot;open source&quot; ontem... segura o download um minuto rs
 
 A Sand AI liberou os pesos do MAGI-2, modelo que gera vídeo com som junto, até 720p na versão baixável. O Higgsfield lançou junto o MAGI-2.5 só na plataforma dele.
 
@@ -90,6 +91,48 @@ Vc confere licença antes de prometer pro cliente?</textarea><button type="butto
 <p>Aberto pra baixar não é aberto pra vender.</p>
 <p>Vc confere licença antes de prometer pro cliente?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Sand AI no X 28/12/2026 16h GMT; cartão do modelo sand-ai/MAGI-2 no Hugging Face e repositório SandAI-org/MAGI-2 no GitHub, com licença MAGI Model Community License Agreement v1.0.</li><li>Confirmação: TSN 28/12/2026 e Neural Brew 28/12/2026, ambos lendo cartão e licença.</li><li>Conferido: 482B parâmetros, ~27B ativos; baixável até 720p com áudio estéreo; inferência pede 8 GPUs de ~240 GB, placas de 80/141 GB insuficientes segundo o cartão; uso comercial, incluindo avaliação interna em empresa, pede licença escrita; MAGI-2.5 exclusivo do Higgsfield segundo o próprio Higgsfield.</li><li>Não confirmado: preço/termos da licença comercial; ranking nº 4 é do leaderboard do próprio Higgsfield, não teste independente.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

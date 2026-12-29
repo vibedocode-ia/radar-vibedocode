@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 26/12/2026</p>
 <h1>NVIDIA nano-code2video, vídeo como cena editável</h1>
 <p class="meta">Radar Diário VibeDoCode · 26/12/2026</p>
-<img class="capa" src="/capas/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" alt="NVIDIA nano-code2video, vídeo como cena editável"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel" readonly>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.
+<img class="capa" src="/capas/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" alt="NVIDIA nano-code2video, vídeo como cena editável"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel" data-img="/capas/originais/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel" data-img="/capas/originais/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel" readonly>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.
 
 Dia 24/12 a NVIDIA Research soltou código aberto, licença Apache 2.0, do nano-code2video. A ideia inverte o caminho: em vez de gerar pixel de vídeo, agentes escrevem código que monta a cena 3D no Blender, objeto, luz, câmera, física, som, e o render sai dessa cena. O resultado não é um vídeo morto, é um projeto editável: troca o objeto, muda a luz, move a câmera e renderiza de novo, sem regenerar o filme inteiro.
 
@@ -90,6 +91,48 @@ Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</textarea><butt
 <p>A armadilha tá no concreto: a demo de 40s custou US$ 4.518 em modelo, fora 731 horas de GPU. É prévia de pesquisa, não produto.</p>
 <p>Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório oficial NVlabs/nanolize no GitHub, licença Apache 2.0, skill de agente único e harness multiagente com Blender em cluster Slurm, exemplo completo com 4 GPUs CUDA e sessões pagas de modelo.</li><li>Segunda fonte: cobertura de 24-25/12/2026 lendo o repositório (prévia v0.1.0 de 24/12, demo Rally in the Rain 40s, 515 agentes, 6.281 milhões de tokens, US$ 4.518,60 de custo de modelo sem GPU, 731,30 horas de GPU, filmes de vitrine sem rodada única desacompanhada e com material fora do código público).</li><li>Conferido: cena Blender editável como entregável, Blender 4.5 LTS, sem teto de orçamento próprio no harness.</li><li>Não confirmado: qualidade visual reproduzível só com o código público; custo de uma cena simples de cliente.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

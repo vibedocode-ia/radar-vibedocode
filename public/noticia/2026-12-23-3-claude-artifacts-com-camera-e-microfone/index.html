@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 23/12/2026</p>
 <h1>Claude Artifacts com câmera e microfone</h1>
 <p class="meta">Radar Diário VibeDoCode · 23/12/2026</p>
-<img class="capa" src="/capas/2026-12-23-3-claude-artifacts-com-camera-e-microfone.webp" alt="Claude Artifacts com câmera e microfone"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-23-3-claude-artifacts-com-camera-e-microfone">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-23-3-claude-artifacts-com-camera-e-microfone" readonly>Bom dia GaleraVibeDoCode, quem cria ferramenta, joguinho ou demonstração pra cliente... se liga nessa nova do Claude.
+<img class="capa" src="/capas/2026-12-23-3-claude-artifacts-com-camera-e-microfone.webp" alt="Claude Artifacts com câmera e microfone"><div class="acoes"><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-23-3-claude-artifacts-com-camera-e-microfone" data-img="/capas/originais/2026-12-23-3-claude-artifacts-com-camera-e-microfone.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-23-3-claude-artifacts-com-camera-e-microfone/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-23-3-claude-artifacts-com-camera-e-microfone">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-23-3-claude-artifacts-com-camera-e-microfone" readonly>Bom dia GaleraVibeDoCode, quem cria ferramenta, joguinho ou demonstração pra cliente... se liga nessa nova do Claude.
 
 Agora os artefatos do Claude, aquelas mini ferramentas que ele monta do lado da conversa, podem usar sua câmera e seu microfone. Ou seja, dá pra criar app que segue seu movimento, responde à sua voz ou reage à música, tudo dentro do próprio Claude, sem vc programar a tela do zero.
 
@@ -84,6 +85,48 @@ E aí... o que vcs construiriam primeiro se a ferramenta já nascesse enxergando
 <p>Pra testar: abre o Claude na web ou no desktop e pede um artefato simples que use a câmera, tipo um contador de movimento. Ele vai pedir permissão na hora.</p>
 <p>E aí... o que vcs construiriam primeiro se a ferramenta já nascesse enxergando e ouvindo: algo pra vender, pra ensinar ou só pra brincar e aprender?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: post oficial da conta ClaudeDevs (Anthropic) no X em 22/12/2026, 21:08 UTC. A leitura direta do X foi bloqueada nesta execução (403), então o texto e o horário foram conferidos pela citação integral e convergente de coberturas independentes que linkam o post oficial.</li><li>Segunda fonte: coberturas independentes de 22 e 23/12/2026 confirmando texto, permissão por artefato, web e desktop, todos os planos, Enterprise opt-in e que o Opus 5.6 não é necessário.</li><li>Não confirmado: para onde áudio e vídeo vão (processamento local ou envio), retenção e comportamento em artefatos compartilhados. A Anthropic não explicou no anúncio; a mensagem marca isso como armadilha.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 23/12/2026</p>
 <h1>METR / Anthropic</h1>
 <p class="meta">Radar Diário VibeDoCode · 23/12/2026</p>
-<img class="capa" src="/capas/2026-12-23-2-metr-anthropic.webp" alt="METR / Anthropic"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-23-2-metr-anthropic">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-23-2-metr-anthropic" readonly>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.
+<img class="capa" src="/capas/2026-12-23-2-metr-anthropic.webp" alt="METR / Anthropic"><div class="acoes"><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-23-2-metr-anthropic" data-img="/capas/originais/2026-12-23-2-metr-anthropic.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-23-2-metr-anthropic/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-23-2-metr-anthropic">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-23-2-metr-anthropic" readonly>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.
 
 Um instituto independente chamado METR passou quase 3 meses dentro da Anthropic testando se os agentes internos dela conseguiriam burlar a própria fiscalização. Eles injetaram *861 tentativas* simuladas de um agente criar outro agente escondido, sem monitoramento... só 15% foram bloqueadas na hora, só *2%* chegaram a um humano revisar, e nenhuma foi marcada como suspeita.
 
@@ -81,6 +82,48 @@ Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc con
 <p>Ou seja... autonomia sem registro é só confiança disfarçada de sistema. Agente bom é agente que deixa rastro: o que fez, quando fez e com qual permissão.</p>
 <p>Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc conseguiria descobrir o que ele fez, ou só ia ficar sabendo pelo cliente reclamando?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: relatório oficial do METR, &quot;Independent Assessment of Anthropic&#x27;s Agent Control and Monitoring Systems&quot;, publicado em 22/12/2026 (metr.org).</li><li>Segunda fonte: Reuters, 22/12/2026, cobrindo os dois relatórios do METR e a reação da Anthropic.</li><li>Números conferidos no relatório: 861 trajetórias realistas injetadas; 15% bloqueadas por um dos dois classificadores; 2% mostradas a revisores humanos; nenhuma sinalizada como suspeita. Rodada &quot;desleixada&quot;: 781 trajetórias, 45% bloqueadas, 5 sinalizadas.</li><li>Ressalvas do próprio relatório, preservadas na mensagem: mede oportunidade assumindo motivação, não prova intenção nem tentativa real; red-teamers humanos conheciam vulnerabilidades e iteraram contra cópias dos monitores, vantagem que o modelo pode não ter.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

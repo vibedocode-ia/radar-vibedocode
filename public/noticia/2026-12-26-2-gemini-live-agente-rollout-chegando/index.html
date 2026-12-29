@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 26/12/2026</p>
 <h1>Gemini Live agente, rollout chegando</h1>
 <p class="meta">Radar Diário VibeDoCode · 26/12/2026</p>
-<img class="capa" src="/capas/2026-12-26-2-gemini-live-agente-rollout-chegando.webp" alt="Gemini Live agente, rollout chegando"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-26-2-gemini-live-agente-rollout-chegando">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-2-gemini-live-agente-rollout-chegando" readonly>Bom dia GaleraVibeDoCode, quem atende cliente por voz ou sonha com agente que termina a tarefa depois que vc desliga... se liga nessa da Google, que tá chegando por aqui.
+<img class="capa" src="/capas/2026-12-26-2-gemini-live-agente-rollout-chegando.webp" alt="Gemini Live agente, rollout chegando"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-26-2-gemini-live-agente-rollout-chegando" data-img="/capas/originais/2026-12-26-2-gemini-live-agente-rollout-chegando.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-26-2-gemini-live-agente-rollout-chegando/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-26-2-gemini-live-agente-rollout-chegando" data-img="/capas/originais/2026-12-26-2-gemini-live-agente-rollout-chegando.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-26-2-gemini-live-agente-rollout-chegando/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-26-2-gemini-live-agente-rollout-chegando">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-2-gemini-live-agente-rollout-chegando" readonly>Bom dia GaleraVibeDoCode, quem atende cliente por voz ou sonha com agente que termina a tarefa depois que vc desliga... se liga nessa da Google, que tá chegando por aqui.
 
 Não é lançamento de hoje, então vou ser direto: o fato oficial é de 14/12, quando a Google transformou o Gemini Live, aquele modo de conversa por voz do app Gemini, num agente que executa tarefa enquanto vc fala. O desdobramento é que a liberação tá chegando ao Brasil, em português, e o sinal concreto é que o e-mail da Google anunciando a função na conta chegou aqui dia 24/12. Rollout gradual, então pode aparecer pra vc hoje ou daqui a uns dias.
 
@@ -93,6 +94,48 @@ Agente bom é o que termina depois que vc desliga. O seu termina?</textarea><but
 <p>Grátis no app Gemini, botão Live, em português. Liberação gradual, alguns recursos pedem configuração ou assinatura.</p>
 <p>Agente bom é o que termina depois que vc desliga. O seu termina?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: blog oficial do Google em português, publicado 14/12/2026 (blog.google/intl/pt-br/produtos/agente-gemini-live), liberação gradual gratuita Android/iOS, mais de 70 idiomas.</li><li>Segunda fonte: ficha do candidato preparada em 25/12/2026 a partir do post oficial e do e-mail do Google recebido pelo Vanderson em 24/12/2026; cobertura independente do anúncio de 14/12 confirmando tarefas em paralelo, câmera/tela, término após desligar e gerenciador de atividades.</li><li>Conferido: botão Live no app Gemini, permissão antes de ação sensível, memória de onde parou com Memória ligada, asteriscos de compatibilidade/configuração/assinatura.</li><li>Não confirmado: se já liberou na conta do Vanderson (ele não testou); limites de uso do grátis.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 29/12/2026</p>
 <h1>Gemini não ajuda mais a quebrar criptografia</h1>
 <p class="meta">Radar Diário VibeDoCode · 29/12/2026</p>
-<img class="capa" src="/capas/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp" alt="Gemini não ajuda mais a quebrar criptografia"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia" readonly>GaleraVibeDoCode, quem mexe com segurança, senha, pagamento ou sistema de cliente... essa é curta e importa.
+<img class="capa" src="/capas/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp" alt="Gemini não ajuda mais a quebrar criptografia"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia" data-img="/capas/originais/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia" data-img="/capas/originais/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia" readonly>GaleraVibeDoCode, quem mexe com segurança, senha, pagamento ou sistema de cliente... essa é curta e importa.
 
 O Google começou a colocar trava nos Gemini Carbon e Neon pra eles não ajudarem a quebrar criptografia muito usada, nem a enfraquecer a matemática que segura essa proteção. Defesa continua liberada: revisar segurança, migrar pra criptografia pós-quântica e estudar o assunto seguem valendo, segundo a DeepMind.
 
@@ -90,6 +91,48 @@ Proteção velha no cliente vira conversa de venda?</textarea><button type="butt
 <p>A armadilha: sem taxa de recusa nem recurso publicados, pedido legítimo pode cair na trava.</p>
 <p>Proteção velha no cliente vira conversa de venda?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Google DeepMind, &quot;Dedicated cryptanalysis safeguards for Gemini&quot;, 27/12/2026.</li><li>Confirmação: TechCrunch citado nas coberturas de 27-28/12/2026 e análise Neural Brew 28/12/2026 conferindo a política vigente.</li><li>Conferido: rollout iniciado em Carbon e Neon; três usos barrados (quebrar esquemas muito usados, enfraquecer premissas, reduzir lacunas de complexidade com impacto em criptografia); usos defensivos e estudo seguem suportados segundo a DeepMind.</li><li>Não confirmado: taxa de recusa, categoria de erro na API e texto final da política, que ainda não trazia a cláusula na conferência de 28/12/2026.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

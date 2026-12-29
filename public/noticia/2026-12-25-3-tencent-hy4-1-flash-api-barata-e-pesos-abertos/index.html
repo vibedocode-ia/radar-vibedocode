@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 25/12/2026</p>
 <h1>Tencent Hy4.1 flash, API barata e pesos abertos</h1>
 <p class="meta">Radar Diário VibeDoCode · 25/12/2026</p>
-<img class="capa" src="/capas/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp" alt="Tencent Hy4.1 flash, API barata e pesos abertos"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos" readonly>Bom dia GaleraVibeDoCode, quem roda agente em volume e sente a conta de token no fim do mês... se liga nessa nova da Tencent.
+<img class="capa" src="/capas/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp" alt="Tencent Hy4.1 flash, API barata e pesos abertos"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos" data-img="/capas/originais/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos" data-img="/capas/originais/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos" readonly>Bom dia GaleraVibeDoCode, quem roda agente em volume e sente a conta de token no fim do mês... se liga nessa nova da Tencent.
 
 Eles soltaram ontem os pesos abertos do Hy4.1 flash: modelo que lê texto e imagem, contexto de *1 milhão de tokens*, 220 bilhões de parâmetros no total mas só uns 12 bilhões ativos por token. É a versão leve da família deles, feita pra custar pouco.
 
@@ -93,6 +94,48 @@ Quanto da sua conta é tarefa simples?</textarea><button type="button" data-copy
 <p>Pra maioria, a notícia é margem em tarefa repetitiva de agente.</p>
 <p>Quanto da sua conta é tarefa simples?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: model cards oficiais da Tencent no Hugging Face (tencent/Hy4.1-flash e INT4) e página do modelo no OpenRouter, lançamento 24/12/2026.</li><li>Segunda fonte: Fresh Synapse e i10X, 24-25/12/2026, lendo model card, licença e preços ao vivo do OpenRouter.</li><li>Conferido: 220B total, cerca de 12B ativos, contexto 1.048.576 tokens, texto+imagem, BF16 cerca de 440 GB, INT4 cerca de 215 GB, 4 a 8 GPUs de datacenter nas receitas verificadas, OpenRouter US$ 0,035/US$ 0,1405 com desconto de lançamento de 50% sobre tabela US$ 0,07/US$ 0,281, licença Tencent Hy 1.0 (não Apache) com restrição a grandes hospedeiros.</li><li>Não confirmado: benchmark independente consolidado; desempenho em português.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

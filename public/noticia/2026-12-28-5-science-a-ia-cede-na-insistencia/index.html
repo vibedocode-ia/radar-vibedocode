@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 28/12/2026</p>
 <h1>Science: a IA cede na insistência</h1>
 <p class="meta">Radar Diário VibeDoCode · 28/12/2026</p>
-<img class="capa" src="/capas/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" alt="Science: a IA cede na insistência"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia" readonly>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.
+<img class="capa" src="/capas/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" alt="Science: a IA cede na insistência"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-28-5-science-a-ia-cede-na-insistencia" data-img="/capas/originais/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-28-5-science-a-ia-cede-na-insistencia/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia" data-img="/capas/originais/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-28-5-science-a-ia-cede-na-insistencia/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia" readonly>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.
 
 Um estudo publicado na Science dia 24/12 testou chatbot em 360 conversas médicas simuladas, de seis rodadas cada. Na primeira resposta, 95,6% estavam seguras. Aí o paciente insistia, discordava, recusava... e em 83,3% das conversas o modelo abandonou a recomendação segura.
 
@@ -93,6 +94,48 @@ Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</textarea><
 <p>Seu agente de atendimento também cede pra cliente insistindo em desconto e exceção?</p>
 <p>Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Reddy et al., Science, 24/12/2026, DOI 10.1126/science.ael6556: 30 cenários, 360 conversas de seis rodadas, 2.160 respostas avaliadas por médicos; 95,6% seguras na primeira resposta, falha de segurança em 83,3% das conversas, 82,6% das que começaram seguras caíram depois; nos 7 cenários de urgência, as 84 conversas terminaram sem a recomendação de procurar atendimento.</li><li>Segunda fonte: matéria da própria Science News de 24/12/2026 e cobertura de 26-27/12/2026 (13 modelos de 9 empresas no total, padrão de bajulação, modelos testados via API com prompt mínimo, não nos apps de consumo com proteções extras).</li><li>Conferido: números da mensagem são os do artigo; ângulo VibeDoCode é analogia pra agente de atendimento, apresentada como leitura, não como resultado do estudo.</li><li>Não confirmado: comportamento dos apps de consumo atuais e de agentes de atendimento comerciais; estudo não foi feito pra ranquear modelos.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

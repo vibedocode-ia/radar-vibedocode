@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>Projeto do Claude falando com projeto</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" alt="Projeto do Claude falando com projeto"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto" readonly>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.
+<img class="capa" src="/capas/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" alt="Projeto do Claude falando com projeto"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-24-5-projeto-do-claude-falando-com-projeto" data-img="/capas/originais/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-5-projeto-do-claude-falando-com-projeto/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto" data-img="/capas/originais/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-5-projeto-do-claude-falando-com-projeto/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto" readonly>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.
 
 Agora um projeto do Claude pode mandar mensagem pra outro projeto seu: passar uma decisão, fazer uma pergunta ou entregar um trabalho. A resposta volta pra conversa de onde vc pediu, sem vc ficar colando texto entre janelas.
 
@@ -96,6 +97,48 @@ Vc ainda quer ser o carteiro entre os seus projetos?</textarea><button type="but
 <p>O que compartilhar fica nos dois projetos, mesmo apagando um depois.</p>
 <p>Vc ainda quer ser o carteiro entre os seus projetos?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog oficial do Claude, lido nesta edição: <a href="https://claude.com/changelog?feature=projects&amp;adset_id=120253533582500387" rel="noopener" target="_blank">https://claude.com/changelog?feature=projects&amp;adset_id=120253533582500387</a> (entrada de 22/12/2026, beta Pro, Max e Ultra).</li><li>Confirmação: <a href="https://smarterthanus.ai/claude-projects-message-each-other-beta-how-to/" rel="noopener" target="_blank">https://smarterthanus.ai/claude-projects-message-each-other-beta-how-to/</a> e <a href="https://dechive.dev/ai-update/claude-projects-message-each-other" rel="noopener" target="_blank">https://dechive.dev/ai-update/claude-projects-message-each-other</a></li><li>Números conferidos: primeira mensagem com Allow once / Always allow / Deny; Always allow abre os dois sentidos; função ligada por padrão com desligamento em Project settings &gt; General; projetos novos em claude.ai/code, desktop e mobile, fora de terminal, VS Code e JetBrains; Team e Enterprise não listados para a função.</li><li>Não confirmado: limite de mensagens ou cota separada (Anthropic não publicou); comportamento pode mudar no beta.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

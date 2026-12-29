@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 28/12/2026</p>
 <h1>Google vai hospedar app feito no agente rival, de graça</h1>
 <p class="meta">Radar Diário VibeDoCode · 28/12/2026</p>
-<img class="capa" src="/capas/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp" alt="Google vai hospedar app feito no agente rival, de graça"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca" readonly>GaleraVibeDoCode, quem faz site e app com agente...se liga nessa do Google, pq ela é meio surreal rs
+<img class="capa" src="/capas/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp" alt="Google vai hospedar app feito no agente rival, de graça"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca" data-img="/capas/originais/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca" data-img="/capas/originais/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca" readonly>GaleraVibeDoCode, quem faz site e app com agente...se liga nessa do Google, pq ela é meio surreal rs
 
 O Google anunciou dia 27/12 que em breve vai dar pra publicar app no AI Studio direto do agente que vc já usa... inclusive Codex e Claude Code, que são dos rivais. E de graça, segundo eles.
 
@@ -93,6 +94,48 @@ Vc publicaria projeto de cliente lá?</textarea><button type="button" data-copy-
 <p>A briga saiu de quem escreve o código pra quem roda o app.</p>
 <p>Vc publicaria projeto de cliente lá?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: post de Logan Kilpatrick, da equipe do Google AI Studio, no X em 27/12/2026 às 17h22 UTC: em breve publicar no AI Studio a partir do agente de código escolhido (Antigravity, Codex, Claude Code, OpenCode), totalmente grátis, em teste de acesso antecipado.</li><li>Segunda fonte: cobertura de 27-28/12/2026 e documentação do Google (hoje publica pelo Build mode do AI Studio pra Cloud Run; Starter Tier com até 10 apps grátis pra conta pessoal elegível, sem conta Workspace e sem histórico de cobrança no Google Cloud; nenhuma documentação, data, limite ou método de integração do novo caminho publicado).</li><li>Conferido: enquadrado como anúncio em teste, nunca como recurso disponível; desdobramento de tema Antigravity coberto em 21-23/12 só no contexto, fato novo é abrir pros rivais.</li><li>Não confirmado: data de lançamento, limites do grátis, segredos/rollback/domínio próprio e se usa o Starter Tier.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

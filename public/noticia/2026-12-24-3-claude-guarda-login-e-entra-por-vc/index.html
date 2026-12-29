@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>Claude guarda login e entra por vc</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp" alt="Claude guarda login e entra por vc"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-24-3-claude-guarda-login-e-entra-por-vc">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-3-claude-guarda-login-e-entra-por-vc" readonly>Bom dia GaleraVibeDoCode, quem deixa agente mexer em site logado de cliente... se liga nessa nova da Anthropic, pq ela é boa e perigosa ao mesmo tempo.
+<img class="capa" src="/capas/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp" alt="Claude guarda login e entra por vc"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-24-3-claude-guarda-login-e-entra-por-vc" data-img="/capas/originais/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-3-claude-guarda-login-e-entra-por-vc/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-whats-2026-12-24-3-claude-guarda-login-e-entra-por-vc" data-img="/capas/originais/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-3-claude-guarda-login-e-entra-por-vc/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-24-3-claude-guarda-login-e-entra-por-vc">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-3-claude-guarda-login-e-entra-por-vc" readonly>Bom dia GaleraVibeDoCode, quem deixa agente mexer em site logado de cliente... se liga nessa nova da Anthropic, pq ela é boa e perigosa ao mesmo tempo.
 
 O Claude ganhou login salvo em beta: vc salva usuário e senha de um site uma vez e, nas próximas tarefas, ele faz login sozinho em vez de parar na tela de senha. Um login por site.
 
@@ -96,6 +97,48 @@ Em qual site vc ligaria o sempre permitir?</textarea><button type="button" data-
 <p>Por enquanto só nos EUA, Pro, Max e Ultra.</p>
 <p>Em qual site vc ligaria o sempre permitir?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog e Central de Ajuda da Anthropic (login salvo em beta, Pro/Max/Ultra nos EUA); anúncio oficial @claudeai em 22/12/2026.</li><li>Confirmação: <a href="https://www.digitaltrends.com/computing/claude-can-now-remember-your-website-passwords-and-log-in-for-you-but-theres-a-catch/" rel="noopener" target="_blank">https://www.digitaltrends.com/computing/claude-can-now-remember-your-website-passwords-and-log-in-for-you-but-theres-a-catch/</a> e <a href="https://dev.to/paullovelace/claude-saved-logins-are-live-in-beta-passkey-approval-90-day-expiry-and-the-always-allow-risk-2ff5" rel="noopener" target="_blank">https://dev.to/paullovelace/claude-saved-logins-are-live-in-beta-passkey-approval-90-day-expiry-and-the-always-allow-risk-2ff5</a></li><li>Números conferidos: 1 login por site; senha expira em 90 dias; sessão do navegador na nuvem até 7 dias; modos Ask every time (passkey, chave fora da Anthropic) e Always allow (chave com a Anthropic, vale para tarefa agendada); web, Mac macOS 15+, iOS; sem Windows, Android e Chrome; muitos bancos e SSO não salvam.</li><li>Não confirmado: data de liberação fora dos EUA; a mensagem diz explicitamente que ainda não chegou aqui.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

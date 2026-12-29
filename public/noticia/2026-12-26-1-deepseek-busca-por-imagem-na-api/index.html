@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -67,7 +68,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 26/12/2026</p>
 <h1>DeepSeek busca por imagem na API</h1>
 <p class="meta">Radar Diário VibeDoCode · 26/12/2026</p>
-<img class="capa" src="/capas/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" alt="DeepSeek busca por imagem na API"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-26-1-deepseek-busca-por-imagem-na-api">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-1-deepseek-busca-por-imagem-na-api" readonly>Bom dia GaleraVibeDoCode, quem monta agente que recebe foto de produto do cliente e precisa achar o igual na internet... se liga nessa nova da DeepSeek.
+<img class="capa" src="/capas/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" alt="DeepSeek busca por imagem na API"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-26-1-deepseek-busca-por-imagem-na-api" data-img="/capas/originais/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-26-1-deepseek-busca-por-imagem-na-api/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-legenda-2026-12-26-1-deepseek-busca-por-imagem-na-api" data-img="/capas/originais/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-26-1-deepseek-busca-por-imagem-na-api/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-26-1-deepseek-busca-por-imagem-na-api">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-1-deepseek-busca-por-imagem-na-api" readonly>Bom dia GaleraVibeDoCode, quem monta agente que recebe foto de produto do cliente e precisa achar o igual na internet... se liga nessa nova da DeepSeek.
 
 Ontem, 25/12, a Search API deles ganhou busca por imagem. Funciona dos dois jeitos: vc descreve em texto e recebe imagem, ou manda uma foto e ele acha as parecidas, podendo recortar só um pedaço da foto pra buscar, tipo só o tênis e não a pessoa inteira rs. Cada chamada devolve até *50 resultados*, com imagem e texto da página junto.
 
@@ -117,6 +118,48 @@ Me conta nos comentários: onde o seu agente trava pq só enxerga texto?
 <p>Me conta nos comentários: onde o seu agente trava pq só enxerga texto?</p>
 <p>#VibeDoCode #InteligenciaArtificial #AgentesDeIA #DeepSeek #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog oficial da API da DeepSeek, entrada datada de 25/12/2026, &quot;Search API now supports image search&quot; (api-docs.deepseek.com/updates).</li><li>Segunda fonte: cobertura de 25/12/2026 lendo changelog e documentação (preço US$ 0,75/1.000 buscas bem-sucedidas, até 50 resultados, modos texto-imagem e imagem-imagem com região, links temporários de 7 dias, cota compartilhada de 100 buscas/s); comparação com Perplexity (US$ 5/1.000, até 10 resultados, lançado 23/12) vem dessa cobertura, não de fonte primária da Perplexity conferida nesta edição.</li><li>Conferido: mesmo endpoint e mesma chave da Search API, cobrança só em requisição com resultado, busca vazia sem cobrança.</li><li>Não confirmado: cobertura e qualidade do índice de imagens (DeepSeek não publica); desempenho com produto brasileiro.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

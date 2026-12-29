@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -78,6 +79,48 @@ Só não confunde aberto com liberado para tudo: a licença tem limite para quem
 <p>Para quem monta agente para cliente brasileiro, modelo aberto barato muda a conta: dá para testar rota própria, fugir de depender de um fornecedor só e negociar melhor.</p>
 <p>Só não confunde aberto com liberado para tudo: a licença tem limite para quem ganha muito dinheiro hospedando o modelo. Lê a letra miúda antes de vender em cima dele.</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Preço e acesso mudam a conta de quem monta agente no Brasil.</li><li>Fonte primária: Mistral, &quot;Mistral 5. Nano and Flash&quot;, publicado em 17/12/2026: <a href="https://mistral.ai/news/mistral-5/" rel="noopener" target="_blank">https://mistral.ai/news/mistral-5/</a> e notas de lançamento da documentação oficial na mesma data.</li><li>Confirmação independente: cobertura técnica de 17 e 18/12/2026 conferindo anúncio, preços e licença.</li><li>Números conferidos: Nano com 95 bilhões de parâmetros e cerca de 7 bilhões ativos, roda numa única GPU NVIDIA Hopper; Flash com 422 bilhões e cerca de 24 bilhões ativos. Preços de prévia por milhão de tokens: Nano US$ 0,105 de entrada e US$ 0,30 de saída; Flash US$ 0,21 de entrada e US$ 0,60 de saída. Licença Mistral Ecosystem Open-Weight 5, MIT modificada, com limite para uso comercial de grande porte.</li><li>Não confirmado: desempenho é afirmação da própria Mistral e de avaliações citadas por ela, sem replicação independente nesta checagem. É prévia, pode mudar.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');

@@ -58,6 +58,7 @@ footer img{height:34px;margin:0 auto 10px}
 font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -84,6 +85,48 @@ Vcs acham justo esse modelo de clube fechado por segurança...ou isso só concen
 <p>Não é pra entrar em pânico rs...é pra entender o tabuleiro: vantagem competitiva daqui pra frente pode ser acesso, não só prompt bom.</p>
 <p>Vcs acham justo esse modelo de clube fechado por segurança...ou isso só concentra poder na mão de quem já é grande?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 7/10. Sem acesso nem preço para o grupo, mas é a leitura de cenário do dia: fronteira fechada contra modelo grátis e barato.</li><li>Fonte primária: anúncio oficial da OpenAI, &quot;Introducing OpenAI Voyager and GPT-Ada&quot;, 21/12/2026, com system card do GPT-Ada na mesma data, conforme leitura das coberturas que abriram os dois documentos oficiais.</li><li>Confirmação independente: Reuters em 21/12/2026 e cobertura técnica de 21-22/12/2026 conferindo anúncio e system card.</li><li>Números e condições conferidos: grupo pequeno de empresas e pesquisadores convidados; parceiros citados AMD, Shopify, Epic Games, Higgsfield, Diode Computers e Mazda; acesso por Codex, API e plataformas parceiras para aprovados; sem preço público, sem data de liberação ampla e fora do ChatGPT; GPT-Ada classificado pela OpenAI como crítico em cibersegurança e alto em biologia/química e autoaperfeiçoamento.</li><li>Não confirmado: valores dos acordos de acesso (reportagem fala em conversas de nove dígitos em programas desse tipo, sem confirmação da OpenAI), por isso a mensagem não usa esse número. Desempenho do GPT-Ada é afirmação da OpenAI e de parceiros, sem medição independente.</li></ul></section>
 <script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.textContent;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.textContent = o; }, 2600); }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
