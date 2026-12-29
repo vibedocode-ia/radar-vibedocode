@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinyASR: transcrição offline de 35 MB, agora pode vender — Radar VibeDoCode</title><meta name="description" content="GaleraVibeDoCode, quem transcreve áudio de cliente pagando API por minuto... se liga nessa do Telegram. Ele mudou em 29/12 a licença do TinyASR de…">
+<meta property="og:title" content="TinyASR: transcrição offline de 35 MB, agora pode vender — Radar VibeDoCode"><meta property="og:description" content="GaleraVibeDoCode, quem transcreve áudio de cliente pagando API por minuto... se liga nessa do Telegram. Ele mudou em 29/12 a licença do TinyASR de…">
+<meta property="og:type" content="website"><meta property="og:url" content="https://radar.vibedocode.pro/noticia/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender/">
+<link rel="icon" href="/assets/selo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><style>
+:root{--creme:#F2EBDD;--grafite:#232B1E;--oliva:#7C8F2E;--escuro:#141A12}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--grafite);
+font-family:Manrope,system-ui,sans-serif;line-height:1.55}
+a{color:inherit}img{max-width:100%;display:block}
+header.top{background:var(--escuro);color:var(--creme);padding:14px 20px;
+display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header.top img{height:38px;width:auto}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:.95rem}
+header.top nav a{text-decoration:none}header.top nav a:hover{color:#b7c46a}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+.kicker{font-family:"Instrument Serif",serif;font-style:italic;color:var(--oliva);font-size:1.15rem}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;
+font-size:clamp(2rem,6vw,3.4rem);margin:.15em 0 .3em}
+h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.5rem;margin:2em 0 .6em}
+.meta{opacity:.75;font-size:.9rem;font-weight:700}
+.hero{display:grid;gap:24px;margin:12px 0 8px}
+@media(min-width:760px){.hero{grid-template-columns:1.15fr .85fr;align-items:center}}
+.hero img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.resumo{font-size:1.08rem}
+.btn{display:inline-block;background:var(--oliva);color:#fff;font-weight:800;text-decoration:none;
+padding:12px 20px;border-radius:999px;margin-top:14px}
+.btn.dark{background:var(--grafite)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:#fbf7ec;border:1px solid #ddd2b8;border-radius:14px;overflow:hidden;text-decoration:none;
+display:flex;flex-direction:column}
+.card img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.card .semcapa{aspect-ratio:4/5;background:var(--grafite);color:var(--creme);display:flex;
+align-items:center;justify-content:center;padding:20px;text-align:center;
+font-family:Anton,sans-serif;text-transform:uppercase;font-size:1.3rem;line-height:1.2}
+.card .c{padding:14px 16px 18px}.card h3{margin:.2em 0 .4em;font-size:1.05rem;line-height:1.3}
+.card p{margin:0;font-size:.92rem;opacity:.85}
+.tag{display:inline-block;background:var(--oliva);color:#fff;font-size:.72rem;font-weight:800;
+padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+article{max-width:760px;margin:0 auto}
+article .capa{border-radius:14px;margin:18px auto;max-height:78vh;width:auto}
+article p{font-size:1.06rem}
+.box{background:#fbf7ec;border:1px solid #ddd2b8;border-left:5px solid var(--oliva);
+border-radius:10px;padding:16px 20px;margin:26px 0}
+.box h2{margin-top:0;font-size:1.15rem}
+.box.ficha{font-size:.95rem}
+.cta{background:var(--escuro);color:var(--creme);border-radius:16px;padding:28px;margin:44px 0 0;text-align:center}
+.cta h2{margin:0 0 .3em;color:var(--creme)}
+.busca{width:100%;padding:14px 18px;font-size:1.05rem;border:2px solid var(--grafite);
+border-radius:999px;background:#fff;font-family:inherit;margin:8px 0 22px}
+footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:center}
+footer img{height:34px;margin:0 auto 10px}
+.edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
+.edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:700;font-size:.72rem;line-height:1.15;padding:12px 6px 10px;
+border-radius:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;text-align:center;min-height:74px}
+.acoes svg{width:24px;height:24px;flex:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+.acoes button.postar{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
+</style></head><body>
+<header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
+<nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
+<a href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Grupo gratuito</a></nav></header>
+<main class="wrap"><article>
+<p class="kicker">edição de 30/12/2026</p>
+<h1>TinyASR: transcrição offline de 35 MB, agora pode vender</h1>
+<p class="meta">Radar Diário VibeDoCode · 30/12/2026</p>
+<img class="capa" src="/capas/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.webp" alt="TinyASR: transcrição offline de 35 MB, agora pode vender"><div class="acoes"><button type="button" class="postar" data-post="threads" data-copy-first="text" data-text="copia-threads-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" data-img="/capas/originais/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender/" title="Copia o texto e abre o compartilhamento com a imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>Postar Threads</span></button><button type="button" class="postar" data-post="instagram" data-copy-first="link" data-text="copia-whats-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" data-img="/capas/originais/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender/" title="Copia o link da matéria e abre o compartilhamento com a capa inteira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="12" r="3"/></svg><span>Stories</span></button><button type="button" class="postar" data-post="instagram" data-copy-first="text" data-text="copia-whats-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" data-img="/capas/feed/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.jpg" data-url="https://radar.vibedocode.pro/noticia/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender/" title="Copia a legenda e compartilha a versão 4:5 sem corte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Feed 4:5</span></button><button type="button" data-copy="copia-whats-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12z"/></svg><span>WhatsApp</span></button><textarea class="copia" id="copia-whats-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" readonly>GaleraVibeDoCode, quem transcreve áudio de cliente pagando API por minuto... se liga nessa do Telegram.
+
+Ele mudou em 29/12 a licença do TinyASR de GPL para Apache 2.0. Traduzindo: antes, colocar dentro de app fechado obrigava abrir seu código. Agora pode usar em produto pago e manter o código fechado, só mantendo o aviso da licença.
+
+O concreto: é transcrição de voz rodando no aparelho, sem servidor e sem custo por minuto. Cada pacote de idioma pesa de 30 a 38 MiB, são 38 pacotes cobrindo 75 idiomas e variantes, e roda em celular, computador e navegador. Áudio não sai da máquina, o que pra cliente que tem medo de vazar conversa vale ouro.
+
+Onde testa: demo no navegador em dkaraush.github.io/tinyasr/web, sem instalar nada, e o código fica no GitHub em dkaraush/tinyasr, com os modelos no Hugging Face em TelegramMessenger/TinyASR.
+
+A armadilha: não é um modelo único que fala tudo, vc baixa o pacote do idioma que precisa e confere se o português do seu caso está bem coberto. E os números de velocidade e precisão são do próprio projeto, sem reprodução independente ainda. Integração é biblioteca em Rust com interface em C, não é botão mágico rs
+
+Transcrição local e de graça muda sua conta em atendimento por áudio?</textarea><button type="button" data-copy="copia-threads-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" title="Texto Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Texto Threads</span></button><textarea class="copia" id="copia-threads-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" readonly>O Telegram mudou o TinyASR pra Apache 2.0 em 29/12: transcrição offline que agora pode ir dentro de app fechado e pago.
+
+O concreto: pacote de 30 a 38 MiB por idioma, 38 pacotes, 75 idiomas, roda no celular e no navegador. Sem custo por minuto e sem áudio saindo do aparelho.
+
+Vc ainda paga API pra transcrever áudio simples?</textarea><button type="button" data-copy="copia-link-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" title="Link matéria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Link matéria</span></button><textarea class="copia" id="copia-link-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender" readonly>https://radar.vibedocode.pro/noticia/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender/</textarea><button type="button" data-copy-img="/capas/originais/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.webp" title="Copiar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span>Copiar imagem</span></button><a class="acao" href="/capas/originais/2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.webp" download="capa-2026-12-30-3-tinyasr-transcricao-offline-de-35-mb-agora-pode-vender.webp" title="Baixar capa original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg><span>Baixar capa</span></a></div><p>GaleraVibeDoCode, quem transcreve áudio de cliente pagando API por minuto... se liga nessa do Telegram.</p>
+<p>Ele mudou em 29/12 a licença do TinyASR de GPL para Apache 2.0. Traduzindo: antes, colocar dentro de app fechado obrigava abrir seu código. Agora pode usar em produto pago e manter o código fechado, só mantendo o aviso da licença.</p>
+<p>O concreto: é transcrição de voz rodando no aparelho, sem servidor e sem custo por minuto. Cada pacote de idioma pesa de 30 a 38 MiB, são 38 pacotes cobrindo 75 idiomas e variantes, e roda em celular, computador e navegador. Áudio não sai da máquina, o que pra cliente que tem medo de vazar conversa vale ouro.</p>
+<p>Onde testa: demo no navegador em dkaraush.github.io/tinyasr/web, sem instalar nada, e o código fica no GitHub em dkaraush/tinyasr, com os modelos no Hugging Face em TelegramMessenger/TinyASR.</p>
+<p>A armadilha: não é um modelo único que fala tudo, vc baixa o pacote do idioma que precisa e confere se o português do seu caso está bem coberto. E os números de velocidade e precisão são do próprio projeto, sem reprodução independente ainda. Integração é biblioteca em Rust com interface em C, não é botão mágico rs</p>
+<p>Transcrição local e de graça muda sua conta em atendimento por áudio?</p><section class="box"><h2>Versão Threads</h2><p>O Telegram mudou o TinyASR pra Apache 2.0 em 29/12: transcrição offline que agora pode ir dentro de app fechado e pago.</p>
+<p>O concreto: pacote de 30 a 38 MiB por idioma, 38 pacotes, 75 idiomas, roda no celular e no navegador. Sem custo por minuto e sem áudio saindo do aparelho.</p>
+<p>Vc ainda paga API pra transcrever áudio simples?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: cartão do modelo TelegramMessenger/TinyASR no Hugging Face e repositório dkaraush/tinyasr no GitHub, licença atualizada para Apache 2.0 em 29/12/2026, após exceção para lojas de app em 28/12/2026; post de Pavel Durov em 29/12/2026 citado nas coberturas.</li><li>Confirmação: MarkTechPost 29/12/2026 e TestingCatalog 29/12/2026, lendo cartão, repositório e histórico de commits da licença.</li><li>Conferido: 38 pacotes de idioma, 75 idiomas e variantes, 30 a 38 MiB por pacote quantizado INT4, roda em celular, computador e navegador via WebAssembly, transcrição em fluxo com segunda passada, demo web pública, Apache 2.0 cobrindo código e modelos segundo o cartão.</li><li>Não confirmado: qualidade específica do pacote de português para o caso de cada um; números de velocidade, memória e precisão são do próprio projeto e divergem entre GitHub e Hugging Face; pacote no crates.io ainda aparecia como GPL-3.0 nas coberturas de 29/12/2026, caminho seguro é compilar do GitHub.</li></ul></section>
+<script>
+function radarShareFile(text, imgUrl){
+  return fetch(imgUrl).then(function(r){ return r.blob(); })
+    .then(function(blob){ return createImageBitmap(blob); })
+    .then(function(bmp){
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise(function(res, rej){
+        c.toBlob(function(p){ p ? res(p) : rej(new Error('jpg')); }, 'image/jpeg', 0.92);
+      });
+    })
+    .then(function(jpg){
+      var file = new File([jpg], 'capa-radar.jpg', {type: 'image/jpeg'});
+      var data = {files: [file], text: text};
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(data)) {
+        throw new Error('sem-share');
+      }
+      return navigator.share(data);
+    });
+}
+document.querySelectorAll('[data-post]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var kind = b.getAttribute('data-post');
+    var textEl = document.getElementById(b.getAttribute('data-text'));
+    var text = textEl ? textEl.value : '';
+    var img = b.getAttribute('data-img');
+    var url = b.getAttribute('data-url');
+    var o = b.innerHTML;
+    function fail(msg){ b.textContent = msg;
+      setTimeout(function(){ b.innerHTML = o; }, 2600); }
+    var copyFirst = b.getAttribute('data-copy-first');
+    if (copyFirst && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFirst === 'link' ? url : text).catch(function(){});
+    }
+    var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
+    p.catch(function(e){
+      if (e && e.name === 'AbortError') { return; }
+      if (kind === 'threads') {
+        window.open('https://www.threads.com/intent/post?text=' +
+          encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      } else {
+        fail('Abre pelo celular pra postar');
+      }
+    });
+  });
+});
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.innerHTML;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.innerHTML=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.innerHTML; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
+<p><a href="/edicao/2026-12-30/">← Todas as notícias da edição de 30/12/2026</a></p>
+<section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
+<footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">
+<p>Radar Diário VibeDoCode — notícia de IA traduzida pra quem constrói negócio de verdade.</p>
+<p><a href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito no WhatsApp</a> · @vibedocode</p>
+</footer></body></html>
