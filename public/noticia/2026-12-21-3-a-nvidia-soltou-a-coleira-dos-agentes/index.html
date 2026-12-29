@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,10 +67,32 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 21/12/2026</p>
 <h1>A NVIDIA soltou a coleira dos agentes</h1>
 <p class="meta">Radar Diário VibeDoCode · 21/12/2026</p>
-<p>Essa aqui é para quem deixa agente mexer no computador: a NVIDIA abriu o código do NOCA, um sistema para controlar agente que clica, digita e navega igual gente.</p>
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-21-3-a-nvidia-soltou-a-coleira-dos-agentes">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-21-3-a-nvidia-soltou-a-coleira-dos-agentes" readonly>Essa aqui é para quem deixa agente mexer no computador: a NVIDIA abriu o código do NOCA, um sistema para controlar agente que clica, digita e navega igual gente.
+
+A ideia é simples e brutal: não confie no modelo para se policiar. Quem manda é o código em volta dele. A chave e a senha nunca entram na caixa onde o agente roda, clique só vale se a tela não mudou, aprovação vale só para aquela ação exata e tarefa só fecha com prova registrada.
+
+Segundo a própria NVIDIA, nos testes dela o sistema foi bem em tarefa de computador, mas ainda é ferramenta de pesquisa, versão inicial. Não é produto pronto para cliente.
+
+O recado para nós é outro: agente bom não é só modelo esperto, é limite bem desenhado. Quem opera agente com acesso a conta, arquivo e sistema de cliente sem esse tipo de trava está contando com a sorte.</textarea></div><p>Essa aqui é para quem deixa agente mexer no computador: a NVIDIA abriu o código do NOCA, um sistema para controlar agente que clica, digita e navega igual gente.</p>
 <p>A ideia é simples e brutal: não confie no modelo para se policiar. Quem manda é o código em volta dele. A chave e a senha nunca entram na caixa onde o agente roda, clique só vale se a tela não mudou, aprovação vale só para aquela ação exata e tarefa só fecha com prova registrada.</p>
 <p>Segundo a própria NVIDIA, nos testes dela o sistema foi bem em tarefa de computador, mas ainda é ferramenta de pesquisa, versão inicial. Não é produto pronto para cliente.</p>
 <p>O recado para nós é outro: agente bom não é só modelo esperto, é limite bem desenhado. Quem opera agente com acesso a conta, arquivo e sistema de cliente sem esse tipo de trava está contando com a sorte.</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Segurança de agente com acesso real, tema central para quem opera para cliente.</li><li>Fonte primária: NVIDIA Research, &quot;Five Controls That Help Keep Computer-Use Agents Within Scope&quot;, dezembro de 2026, com o repositório oficial NVIDIA/NOCA no GitHub, versão v0.0.1 publicada em 16/12/2026 e post técnico em 18/12/2026: <a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" rel="noopener" target="_blank">https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope</a></li><li>Confirmação independente: cobertura técnica de 19 e 20/12/2026 conferindo o post da NVIDIA e o repositório.</li><li>Números conferidos: cinco controles fora do modelo; licença Apache 2.0 para o código da NVIDIA; sem pesos de modelo incluídos. Resultado de 88,1% no OSWorld 1.0 é medição da própria NVIDIA, com Claude Opus 5.5, e cai para 44,4% no OSWorld 2.1, por isso a mensagem não usa o número como fato neutro.</li><li>Não confirmado: testes adversariais completos ainda em andamento, segundo a própria NVIDIA. É ferramenta experimental de pesquisa.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-21/">← Todas as notícias da edição de 21/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

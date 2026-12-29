@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,21 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 26/12/2026</p>
 <h1>NVIDIA nano-code2video, vídeo como cena editável</h1>
 <p class="meta">Radar Diário VibeDoCode · 26/12/2026</p>
-<img class="capa" src="/capas/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" alt="NVIDIA nano-code2video, vídeo como cena editável"><p>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.</p>
+<img class="capa" src="/capas/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" alt="NVIDIA nano-code2video, vídeo como cena editável"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel" readonly>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.
+
+Dia 24/12 a NVIDIA Research soltou código aberto, licença Apache 2.0, do nano-code2video. A ideia inverte o caminho: em vez de gerar pixel de vídeo, agentes escrevem código que monta a cena 3D no Blender, objeto, luz, câmera, física, som, e o render sai dessa cena. O resultado não é um vídeo morto, é um projeto editável: troca o objeto, muda a luz, move a câmera e renderiza de novo, sem regenerar o filme inteiro.
+
+Agora o concreto, pq aqui mora a armadilha rs... a demonstração deles, um filme de rali de 40 segundos, consumiu 515 agentes, 6,28 bilhões de tokens e *US$ 4.518,60* só de custo de modelo, fora as 731 horas de GPU. O harness completo, que coordena vários agentes, pede cluster Linux com Slurm, Blender 4.5, 4 placas CUDA no exemplo completo e login pago de Codex e Claude Code. É prévia de pesquisa v0.1.0, e a própria NVIDIA avisa que os filmes de vitrine não saíram de uma rodada única sem supervisão e usam material que não tá no código público.
+
+Pra testar sem torrar dinheiro: no repositório NVlabs/nanolize no GitHub, começa pela skill avulsa, que guia um agente só a montar cena procedural, e deixa o harness de cluster pra depois. E coloca limite de gasto na conta do modelo antes, pq o harness não tem teto de orçamento próprio.
+
+A leitura pra mim... o valor não é o filme de hoje, é o formato: cena editável é ativo que vc reaproveita, vídeo gerado é descartável. Quem entrega vídeo pra cliente sabe a diferença que isso faz na hora da alteração besta de última hora.
+
+Pergunta que obriga pensar... no seu fluxo de vídeo, quanto do custo é gerar de novo pq não dava pra editar só um pedaço?</textarea><button type="button" data-copy="copia-threads-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel" readonly>A NVIDIA abriu o nano-code2video: agentes escrevem código, montam a cena 3D no Blender e o vídeo sai editável. Troca objeto, luz e câmera sem regenerar tudo.
+
+A armadilha tá no concreto: a demo de 40s custou US$ 4.518 em modelo, fora 731 horas de GPU. É prévia de pesquisa, não produto.
+
+Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</textarea><a class="acao" href="/capas/originais/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" download="capa-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.</p>
 <p>Dia 24/12 a NVIDIA Research soltou código aberto, licença Apache 2.0, do nano-code2video. A ideia inverte o caminho: em vez de gerar pixel de vídeo, agentes escrevem código que monta a cena 3D no Blender, objeto, luz, câmera, física, som, e o render sai dessa cena. O resultado não é um vídeo morto, é um projeto editável: troca o objeto, muda a luz, move a câmera e renderiza de novo, sem regenerar o filme inteiro.</p>
 <p>Agora o concreto, pq aqui mora a armadilha rs... a demonstração deles, um filme de rali de 40 segundos, consumiu 515 agentes, 6,28 bilhões de tokens e *US$ 4.518,60* só de custo de modelo, fora as 731 horas de GPU. O harness completo, que coordena vários agentes, pede cluster Linux com Slurm, Blender 4.5, 4 placas CUDA no exemplo completo e login pago de Codex e Claude Code. É prévia de pesquisa v0.1.0, e a própria NVIDIA avisa que os filmes de vitrine não saíram de uma rodada única sem supervisão e usam material que não tá no código público.</p>
 <p>Pra testar sem torrar dinheiro: no repositório NVlabs/nanolize no GitHub, começa pela skill avulsa, que guia um agente só a montar cena procedural, e deixa o harness de cluster pra depois. E coloca limite de gasto na conta do modelo antes, pq o harness não tem teto de orçamento próprio.</p>
@@ -69,6 +89,22 @@ footer img{height:34px;margin:0 auto 10px}
 <p>Pergunta que obriga pensar... no seu fluxo de vídeo, quanto do custo é gerar de novo pq não dava pra editar só um pedaço?</p><section class="box"><h2>Versão Threads</h2><p>A NVIDIA abriu o nano-code2video: agentes escrevem código, montam a cena 3D no Blender e o vídeo sai editável. Troca objeto, luz e câmera sem regenerar tudo.</p>
 <p>A armadilha tá no concreto: a demo de 40s custou US$ 4.518 em modelo, fora 731 horas de GPU. É prévia de pesquisa, não produto.</p>
 <p>Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório oficial NVlabs/nanolize no GitHub, licença Apache 2.0, skill de agente único e harness multiagente com Blender em cluster Slurm, exemplo completo com 4 GPUs CUDA e sessões pagas de modelo.</li><li>Segunda fonte: cobertura de 24-25/12/2026 lendo o repositório (prévia v0.1.0 de 24/12, demo Rally in the Rain 40s, 515 agentes, 6.281 milhões de tokens, US$ 4.518,60 de custo de modelo sem GPU, 731,30 horas de GPU, filmes de vitrine sem rodada única desacompanhada e com material fora do código público).</li><li>Conferido: cena Blender editável como entregável, Blender 4.5 LTS, sem teto de orçamento próprio no harness.</li><li>Não confirmado: qualidade visual reproduzível só com o código público; custo de uma cena simples de cliente.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-26/">← Todas as notícias da edição de 26/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

@@ -3,9 +3,12 @@
 ~/workspace/radar-diario/edicoes/AAAA-MM-DD.md
 
 Uso: python3 build.py   ->  gera ./public/
-Edição nova: salvar o .md no padrão das anteriores (## Mensagem N — título,
-### Texto de Threads N ou ## Threads N, ## Ficha de verificação com ### N. ...)
-e rodar este comando de novo. Capas: story-AAAA-MM-DD-N.webp na pasta das edições.
+Edição nova entra direto, sem aprovação (decisão do Vanderson em 29/12/2026):
+salvar o .md em um dos formatos aceitos e rodar este comando de novo.
+Formatos: antigo (## Mensagem N — título, ### Texto de Threads N ou ## Threads N)
+e atual (## N. título, ### Mensagem WhatsApp, ### Threads, ### Capa),
+ambos com ## Legenda Instagram (principal) e ## Ficha de verificação com ### N.
+Capas: story-AAAA-MM-DD-N.webp na pasta das edições.
 """
 import html, json, re, shutil, unicodedata
 from pathlib import Path
@@ -53,11 +56,40 @@ def parse_edition(path):
     for i in range(1, len(parts), 3):
         sections.append((len(parts[i]), parts[i+1].strip(), parts[i+2].strip()))
     msgs, threads, ficha = {}, {}, {}
+    legenda = ""
+    current_n = None
     in_ficha = False
+
+    def clean(body):
+        body = re.sub(r"(?m)^Capa:.*$", "", body)
+        body = re.sub(r"(?m)^---\s*$", "", body)
+        return body.strip()
     for level, title, body in sections:
         low = title.lower()
         if "ficha de verificação" in low:
             in_ficha = True
+            continue
+        if "autocrítica" in low and level == 2:
+            in_ficha = False
+            current_n = None
+            continue
+        if low.startswith("legenda") and not in_ficha:
+            legenda = clean(body)
+            continue
+        # formato atual (29/12/2026 em diante): ## N. título + subseções
+        nm = re.match(r"(\d)\.\s+(.+)", title)
+        if nm and level == 2 and not in_ficha:
+            current_n = int(nm.group(1))
+            t = re.sub(r"\s*\((principal|desdobramento|candidato[^)]*)\)\s*$", "", nm.group(2).strip(), flags=re.I)
+            msgs[current_n] = {"title": t, "body": ""}
+            continue
+        if current_n and not in_ficha and low == "mensagem whatsapp":
+            msgs[current_n]["body"] = clean(body)
+            continue
+        if current_n and not in_ficha and low == "threads":
+            threads[current_n] = clean(body)
+            continue
+        if current_n and not in_ficha and low == "capa":
             continue
         mm = re.match(r"mensagem\s+(\d)\s*(?:\(principal\))?\s*[-—]\s*(.+)", low)
         if mm and not in_ficha:
@@ -67,16 +99,14 @@ def parse_edition(path):
             t = re.sub(r"^mensagem\s+\d\s*(\(principal\))?\s*[-—]\s*", "", title, flags=re.I)
             t = re.sub(r"\s*\((principal|desdobramento|candidato)[^)]*\)\s*$", "", t, flags=re.I).strip()
             # corpo pode conter subseção Threads embutida (formato 28/12 já vem separado pelo split)
-            body = re.sub(r"(?m)^Capa:.*$", "", body).strip()
-            msgs[n] = {"title": t, "body": body}
+            msgs[n] = {"title": t, "body": clean(body)}
             continue
         tm = re.match(r"(?:texto de )?threads\s+(\d)", low)
         if tm and not in_ficha:
-            body = re.sub(r"(?m)^Capa:.*$", "", body).strip()
-            threads[int(tm.group(1))] = body
+            threads[int(tm.group(1))] = clean(body)
             continue
         if low.startswith("texto de threads") and not in_ficha:
-            threads.setdefault(1, re.sub(r"(?m)^Capa:.*$", "", body).strip())
+            threads.setdefault(1, clean(body))
             continue
         if in_ficha:
             fm = re.match(r"(\d)\.\s+(.+)", title)
@@ -92,6 +122,7 @@ def parse_edition(path):
             "n": n, "date": date, "date_br": f"{d}/{m}/{y}",
             "title": msgs[n]["title"], "body": msgs[n]["body"],
             "threads": threads.get(n, ""), "ficha": ficha.get(n),
+            "legenda": legenda if n == 1 else "",
             "cover": cover if cover.exists() else None,
             "slug": f"{date}-{n}-{slugify(msgs[n]['title'])}",
             "principal": n == 1,
@@ -147,6 +178,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -189,11 +226,48 @@ def cta():
             f'testa ferramenta e mostra o que funcionou no negócio de verdade.</p>'
             f'<a class="btn" href="{GRUPO}" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section>')
 
+COPY_JS = """
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>"""
+
+def botoes(item):
+    parts = []
+    def btn(label, texto, key):
+        tid = f"copia-{key}-{item['slug']}"
+        parts.append(f'<button type="button" data-copy="{tid}">{label}</button>'
+                     f'<textarea class="copia" id="{tid}" readonly>{esc(texto)}</textarea>')
+    if item["body"]:
+        btn("Copiar WhatsApp", item["body"], "whats")
+    if item["threads"]:
+        btn("Copiar Threads", item["threads"], "threads")
+    if item.get("legenda"):
+        btn("Copiar legenda", item["legenda"], "legenda")
+    if item["cover"]:
+        ext = item["cover"].suffix
+        parts.append(f'<a class="acao" href="/capas/originais/{item["slug"]}{ext}" '
+                     f'download="capa-{item["slug"]}{ext}">Baixar capa original</a>')
+    return f'<div class="acoes">{"".join(parts)}</div>' if parts else ""
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     (OUT / "capas").mkdir()
+    (OUT / "capas" / "originais").mkdir()
     shutil.copy(SELO, OUT / "assets/selo.png")
 
     files = sorted(p for p in EDICOES.glob("20??-??-??.md"))
@@ -206,6 +280,7 @@ def main():
     for item in all_items:
         if not item["cover"]:
             continue
+        shutil.copy(item["cover"], OUT / "capas" / "originais" / f"{item['slug']}{item['cover'].suffix}")
         im = Image.open(item["cover"]).convert("RGB")
         for suffix, w, q in (("-thumb", 540, 72), ("", 900, 78)):
             r = im.copy()
@@ -244,11 +319,13 @@ def main():
                    if item["threads"] else "")
         ficha = (f'<section class="box ficha"><h2>Fontes e verificação</h2>{paras(item["ficha"]["body"])}</section>'
                  if item["ficha"] else "")
+        legenda = (f'<section class="box"><h2>Legenda do Instagram</h2>{paras(item["legenda"])}</section>'
+                   if item.get("legenda") else "")
         body = f"""<article>
 <p class="kicker">edição de {item['date_br']}</p>
 <h1>{esc(item['title'])}</h1>
 <p class="meta">Radar Diário VibeDoCode · {item['date_br']}</p>
-{capa}{paras(item['body'])}{threads}{ficha}
+{capa}{botoes(item)}{paras(item['body'])}{threads}{legenda}{ficha}{COPY_JS}
 <p><a href="/edicao/{item['date']}/">← Todas as notícias da edição de {item['date_br']}</a></p>
 {cta()}</article>"""
         d = OUT / "noticia" / item["slug"]
@@ -308,6 +385,7 @@ q.addEventListener('input',()=>mostra(q.value));
     print(f"edições: {len(editions)} | notícias: {len(all_items)} | "
           f"com capa: {sum(1 for i in all_items if i['cover'])} | "
           f"com Threads: {sum(1 for i in all_items if i['threads'])} | "
+          f"com legenda: {sum(1 for i in all_items if i.get('legenda'))} | "
           f"com ficha: {sum(1 for i in all_items if i['ficha'])}")
     for e in editions:
         print(e["date"], [i["title"][:45] for i in e["items"]])

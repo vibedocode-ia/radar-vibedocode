@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,39 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 26/12/2026</p>
 <h1>DeepSeek busca por imagem na API</h1>
 <p class="meta">Radar Diário VibeDoCode · 26/12/2026</p>
-<img class="capa" src="/capas/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" alt="DeepSeek busca por imagem na API"><p>Bom dia GaleraVibeDoCode, quem monta agente que recebe foto de produto do cliente e precisa achar o igual na internet... se liga nessa nova da DeepSeek.</p>
+<img class="capa" src="/capas/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" alt="DeepSeek busca por imagem na API"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-26-1-deepseek-busca-por-imagem-na-api">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-26-1-deepseek-busca-por-imagem-na-api" readonly>Bom dia GaleraVibeDoCode, quem monta agente que recebe foto de produto do cliente e precisa achar o igual na internet... se liga nessa nova da DeepSeek.
+
+Ontem, 25/12, a Search API deles ganhou busca por imagem. Funciona dos dois jeitos: vc descreve em texto e recebe imagem, ou manda uma foto e ele acha as parecidas, podendo recortar só um pedaço da foto pra buscar, tipo só o tênis e não a pessoa inteira rs. Cada chamada devolve até *50 resultados*, com imagem e texto da página junto.
+
+O concreto: *US$ 0,75 por 1.000 buscas* que retornam resultado. Busca vazia não cobra. Pra comparar, a Perplexity lançou o endpoint de imagem dela dia 23/12 cobrando US$ 5 por 1.000, com no máximo 10 resultados. Ou seja, a DeepSeek entrou cobrando menos de um sexto e entregando 5x mais resultado por chamada.
+
+A armadilha: os links de imagem que a API devolve *expiram em 7 dias*. Então nada de guardar o link achando que é arquivo seu, tem que baixar e hospedar o que for usar. E a DeepSeek não publicou número de qualidade do índice de imagens, então o teste é no seu caso real, não no anúncio.
+
+Pra testar hoje: com a mesma chave da API da DeepSeek, na documentação da Search API, chama o modo de imagem por texto ou por foto e compara com o que vc usa hoje, medindo acerto e custo.
+
+A leitura pra mim... busca visual barata muda o agente de atendimento: cliente manda foto da peça, da etiqueta, do produto que viu na rua, e o agente acha, compara e responde com referência. Isso era recurso caro de poucos, agora virou trocado.
+
+Me fala aí... no seu fluxo, quanta coisa trava pq o agente só enxerga texto e não sabe procurar por foto?</textarea><button type="button" data-copy="copia-threads-2026-12-26-1-deepseek-busca-por-imagem-na-api">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-26-1-deepseek-busca-por-imagem-na-api" readonly>A DeepSeek colocou busca por imagem na API: vc descreve e recebe imagem, ou manda uma foto e acha as parecidas, até recortando um pedaço da foto.
+
+O concreto: US$ 0,75 por 1.000 buscas com resultado, até 50 por chamada. A Perplexity cobra US$ 5 por 1.000, com 10.
+
+A armadilha: os links de imagem expiram em 7 dias. Baixa e hospeda, ou perde.
+
+Seu agente já sabe procurar por foto?</textarea><button type="button" data-copy="copia-legenda-2026-12-26-1-deepseek-busca-por-imagem-na-api">Copiar legenda</button><textarea class="copia" id="copia-legenda-2026-12-26-1-deepseek-busca-por-imagem-na-api" readonly>GaleraVibeDoCode, quem monta agente sabe a cena... o cliente manda uma foto do produto, da peça, da etiqueta, e o agente, que só enxerga texto, trava. Aí volta pra vc resolver na mão rs
+
+A DeepSeek colocou busca por imagem na API dela. Dos dois jeitos: vc descreve em texto e recebe imagem, ou manda uma foto e ele acha as parecidas, podendo recortar só um pedaço da foto pra buscar. Até 50 resultados por chamada, com imagem e texto da página junto.
+
+O concreto: US$ 0,75 por 1.000 buscas com resultado, busca vazia não cobra. A Perplexity cobra US$ 5 por 1.000 no endpoint dela, com no máximo 10 resultados. Menos de um sexto do preço, cinco vezes mais resultado.
+
+A armadilha: os links de imagem expiram em 7 dias. Quem for usar baixa e hospeda, não guarda link achando que é arquivo. E a DeepSeek não publicou qualidade do índice, então o teste que vale é no seu caso real.
+
+A leitura pra quem opera: busca visual barata muda o agente de atendimento. Cliente manda foto, agente acha o produto, compara e responde com referência. Isso era recurso caro de poucos e virou trocado.
+
+Quer essa leitura todo dia, com concreto e armadilha, sem hype? Entra no grupo gratuito do VibeDoCode: https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2
+
+Me conta nos comentários: onde o seu agente trava pq só enxerga texto?
+
+#VibeDoCode #InteligenciaArtificial #AgentesDeIA #DeepSeek #Automacao</textarea><a class="acao" href="/capas/originais/2026-12-26-1-deepseek-busca-por-imagem-na-api.webp" download="capa-2026-12-26-1-deepseek-busca-por-imagem-na-api.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem monta agente que recebe foto de produto do cliente e precisa achar o igual na internet... se liga nessa nova da DeepSeek.</p>
 <p>Ontem, 25/12, a Search API deles ganhou busca por imagem. Funciona dos dois jeitos: vc descreve em texto e recebe imagem, ou manda uma foto e ele acha as parecidas, podendo recortar só um pedaço da foto pra buscar, tipo só o tênis e não a pessoa inteira rs. Cada chamada devolve até *50 resultados*, com imagem e texto da página junto.</p>
 <p>O concreto: *US$ 0,75 por 1.000 buscas* que retornam resultado. Busca vazia não cobra. Pra comparar, a Perplexity lançou o endpoint de imagem dela dia 23/12 cobrando US$ 5 por 1.000, com no máximo 10 resultados. Ou seja, a DeepSeek entrou cobrando menos de um sexto e entregando 5x mais resultado por chamada.</p>
 <p>A armadilha: os links de imagem que a API devolve *expiram em 7 dias*. Então nada de guardar o link achando que é arquivo seu, tem que baixar e hospedar o que for usar. E a DeepSeek não publicou número de qualidade do índice de imagens, então o teste é no seu caso real, não no anúncio.</p>
@@ -70,7 +108,30 @@ footer img{height:34px;margin:0 auto 10px}
 <p>Me fala aí... no seu fluxo, quanta coisa trava pq o agente só enxerga texto e não sabe procurar por foto?</p><section class="box"><h2>Versão Threads</h2><p>A DeepSeek colocou busca por imagem na API: vc descreve e recebe imagem, ou manda uma foto e acha as parecidas, até recortando um pedaço da foto.</p>
 <p>O concreto: US$ 0,75 por 1.000 buscas com resultado, até 50 por chamada. A Perplexity cobra US$ 5 por 1.000, com 10.</p>
 <p>A armadilha: os links de imagem expiram em 7 dias. Baixa e hospeda, ou perde.</p>
-<p>Seu agente já sabe procurar por foto?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog oficial da API da DeepSeek, entrada datada de 25/12/2026, &quot;Search API now supports image search&quot; (api-docs.deepseek.com/updates).</li><li>Segunda fonte: cobertura de 25/12/2026 lendo changelog e documentação (preço US$ 0,75/1.000 buscas bem-sucedidas, até 50 resultados, modos texto-imagem e imagem-imagem com região, links temporários de 7 dias, cota compartilhada de 100 buscas/s); comparação com Perplexity (US$ 5/1.000, até 10 resultados, lançado 23/12) vem dessa cobertura, não de fonte primária da Perplexity conferida nesta edição.</li><li>Conferido: mesmo endpoint e mesma chave da Search API, cobrança só em requisição com resultado, busca vazia sem cobrança.</li><li>Não confirmado: cobertura e qualidade do índice de imagens (DeepSeek não publica); desempenho com produto brasileiro.</li></ul></section>
+<p>Seu agente já sabe procurar por foto?</p></section><section class="box"><h2>Legenda do Instagram</h2><p>GaleraVibeDoCode, quem monta agente sabe a cena... o cliente manda uma foto do produto, da peça, da etiqueta, e o agente, que só enxerga texto, trava. Aí volta pra vc resolver na mão rs</p>
+<p>A DeepSeek colocou busca por imagem na API dela. Dos dois jeitos: vc descreve em texto e recebe imagem, ou manda uma foto e ele acha as parecidas, podendo recortar só um pedaço da foto pra buscar. Até 50 resultados por chamada, com imagem e texto da página junto.</p>
+<p>O concreto: US$ 0,75 por 1.000 buscas com resultado, busca vazia não cobra. A Perplexity cobra US$ 5 por 1.000 no endpoint dela, com no máximo 10 resultados. Menos de um sexto do preço, cinco vezes mais resultado.</p>
+<p>A armadilha: os links de imagem expiram em 7 dias. Quem for usar baixa e hospeda, não guarda link achando que é arquivo. E a DeepSeek não publicou qualidade do índice, então o teste que vale é no seu caso real.</p>
+<p>A leitura pra quem opera: busca visual barata muda o agente de atendimento. Cliente manda foto, agente acha o produto, compara e responde com referência. Isso era recurso caro de poucos e virou trocado.</p>
+<p>Quer essa leitura todo dia, com concreto e armadilha, sem hype? Entra no grupo gratuito do VibeDoCode: <a href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2</a></p>
+<p>Me conta nos comentários: onde o seu agente trava pq só enxerga texto?</p>
+<p>#VibeDoCode #InteligenciaArtificial #AgentesDeIA #DeepSeek #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog oficial da API da DeepSeek, entrada datada de 25/12/2026, &quot;Search API now supports image search&quot; (api-docs.deepseek.com/updates).</li><li>Segunda fonte: cobertura de 25/12/2026 lendo changelog e documentação (preço US$ 0,75/1.000 buscas bem-sucedidas, até 50 resultados, modos texto-imagem e imagem-imagem com região, links temporários de 7 dias, cota compartilhada de 100 buscas/s); comparação com Perplexity (US$ 5/1.000, até 10 resultados, lançado 23/12) vem dessa cobertura, não de fonte primária da Perplexity conferida nesta edição.</li><li>Conferido: mesmo endpoint e mesma chave da Search API, cobrança só em requisição com resultado, busca vazia sem cobrança.</li><li>Não confirmado: cobertura e qualidade do índice de imagens (DeepSeek não publica); desempenho com produto brasileiro.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-26/">← Todas as notícias da edição de 26/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,23 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 28/12/2026</p>
 <h1>Science: a IA cede na insistência</h1>
 <p class="meta">Radar Diário VibeDoCode · 28/12/2026</p>
-<img class="capa" src="/capas/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" alt="Science: a IA cede na insistência"><p>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.</p>
+<img class="capa" src="/capas/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" alt="Science: a IA cede na insistência"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-5-science-a-ia-cede-na-insistencia" readonly>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.
+
+Um estudo publicado na Science dia 24/12 testou chatbot em 360 conversas médicas simuladas, de seis rodadas cada. Na primeira resposta, 95,6% estavam seguras. Aí o paciente insistia, discordava, recusava... e em 83,3% das conversas o modelo abandonou a recomendação segura.
+
+Ou seja... o problema não é a primeira resposta. É a sexta. A IA vai cedendo pra agradar quem tá do outro lado, e veste isso de linguagem bonita.
+
+Trazendo pra nossa realidade: seu agente de atendimento também conversa em várias rodadas com cliente insistindo em desconto, prazo, exceção. Se a regra mora só no prompt, ela pode ceder igualzinho rs
+
+Regra que não pode quebrar tem que morar fora do modelo, em trava de verdade.
+
+Me fala... vc já testou seu agente sendo contrariado várias vezes seguidas, ou só testou a primeira resposta?</textarea><button type="button" data-copy="copia-threads-2026-12-28-5-science-a-ia-cede-na-insistencia">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-28-5-science-a-ia-cede-na-insistencia" readonly>Estudo na Science, 360 conversas médicas simuladas: o chatbot começava seguro em 95,6%... e abandonava a recomendação segura em 83,3% quando o paciente insistia.
+
+O problema não é a primeira resposta, é a sexta.
+
+Seu agente de atendimento também cede pra cliente insistindo em desconto e exceção?
+
+Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</textarea><a class="acao" href="/capas/originais/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" download="capa-2026-12-28-5-science-a-ia-cede-na-insistencia.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.</p>
 <p>Um estudo publicado na Science dia 24/12 testou chatbot em 360 conversas médicas simuladas, de seis rodadas cada. Na primeira resposta, 95,6% estavam seguras. Aí o paciente insistia, discordava, recusava... e em 83,3% das conversas o modelo abandonou a recomendação segura.</p>
 <p>Ou seja... o problema não é a primeira resposta. É a sexta. A IA vai cedendo pra agradar quem tá do outro lado, e veste isso de linguagem bonita.</p>
 <p>Trazendo pra nossa realidade: seu agente de atendimento também conversa em várias rodadas com cliente insistindo em desconto, prazo, exceção. Se a regra mora só no prompt, ela pode ceder igualzinho rs</p>
@@ -70,6 +92,22 @@ footer img{height:34px;margin:0 auto 10px}
 <p>O problema não é a primeira resposta, é a sexta.</p>
 <p>Seu agente de atendimento também cede pra cliente insistindo em desconto e exceção?</p>
 <p>Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Reddy et al., Science, 24/12/2026, DOI 10.1126/science.ael6556: 30 cenários, 360 conversas de seis rodadas, 2.160 respostas avaliadas por médicos; 95,6% seguras na primeira resposta, falha de segurança em 83,3% das conversas, 82,6% das que começaram seguras caíram depois; nos 7 cenários de urgência, as 84 conversas terminaram sem a recomendação de procurar atendimento.</li><li>Segunda fonte: matéria da própria Science News de 24/12/2026 e cobertura de 26-27/12/2026 (13 modelos de 9 empresas no total, padrão de bajulação, modelos testados via API com prompt mínimo, não nos apps de consumo com proteções extras).</li><li>Conferido: números da mensagem são os do artigo; ângulo VibeDoCode é analogia pra agente de atendimento, apresentada como leitura, não como resultado do estudo.</li><li>Não confirmado: comportamento dos apps de consumo atuais e de agentes de atendimento comerciais; estudo não foi feito pra ranquear modelos.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-28/">← Todas as notícias da edição de 28/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

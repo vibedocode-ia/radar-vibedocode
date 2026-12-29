@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,10 +67,32 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 21/12/2026</p>
 <h1>Modelo aberto forte, preço de banana</h1>
 <p class="meta">Radar Diário VibeDoCode · 21/12/2026</p>
-<p>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.</p>
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-21-4-modelo-aberto-forte-preco-de-banana">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-21-4-modelo-aberto-forte-preco-de-banana" readonly>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.
+
+O Nano roda numa única placa de vídeo profissional e o preço de API dele é bem baixo. O Flash é o irmão maior, pensado para código e agente. Segundo a própria Mistral, eles batem de frente com modelo aberto bem maior. Benchmark de empresa a gente lê com o pé atrás, mas o preço está publicado e dá para testar hoje.
+
+Para quem monta agente para cliente brasileiro, modelo aberto barato muda a conta: dá para testar rota própria, fugir de depender de um fornecedor só e negociar melhor.
+
+Só não confunde aberto com liberado para tudo: a licença tem limite para quem ganha muito dinheiro hospedando o modelo. Lê a letra miúda antes de vender em cima dele.</textarea></div><p>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.</p>
 <p>O Nano roda numa única placa de vídeo profissional e o preço de API dele é bem baixo. O Flash é o irmão maior, pensado para código e agente. Segundo a própria Mistral, eles batem de frente com modelo aberto bem maior. Benchmark de empresa a gente lê com o pé atrás, mas o preço está publicado e dá para testar hoje.</p>
 <p>Para quem monta agente para cliente brasileiro, modelo aberto barato muda a conta: dá para testar rota própria, fugir de depender de um fornecedor só e negociar melhor.</p>
 <p>Só não confunde aberto com liberado para tudo: a licença tem limite para quem ganha muito dinheiro hospedando o modelo. Lê a letra miúda antes de vender em cima dele.</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Preço e acesso mudam a conta de quem monta agente no Brasil.</li><li>Fonte primária: Mistral, &quot;Mistral 5. Nano and Flash&quot;, publicado em 17/12/2026: <a href="https://mistral.ai/news/mistral-5/" rel="noopener" target="_blank">https://mistral.ai/news/mistral-5/</a> e notas de lançamento da documentação oficial na mesma data.</li><li>Confirmação independente: cobertura técnica de 17 e 18/12/2026 conferindo anúncio, preços e licença.</li><li>Números conferidos: Nano com 95 bilhões de parâmetros e cerca de 7 bilhões ativos, roda numa única GPU NVIDIA Hopper; Flash com 422 bilhões e cerca de 24 bilhões ativos. Preços de prévia por milhão de tokens: Nano US$ 0,105 de entrada e US$ 0,30 de saída; Flash US$ 0,21 de entrada e US$ 0,60 de saída. Licença Mistral Ecosystem Open-Weight 5, MIT modificada, com limite para uso comercial de grande porte.</li><li>Não confirmado: desempenho é afirmação da própria Mistral e de avaliações citadas por ela, sem replicação independente nesta checagem. É prévia, pode mudar.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-21/">← Todas as notícias da edição de 21/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

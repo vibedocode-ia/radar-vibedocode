@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,11 +67,35 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 23/12/2026</p>
 <h1>METR / Anthropic</h1>
 <p class="meta">Radar Diário VibeDoCode · 23/12/2026</p>
-<img class="capa" src="/capas/2026-12-23-2-metr-anthropic.webp" alt="METR / Anthropic"><p>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.</p>
+<img class="capa" src="/capas/2026-12-23-2-metr-anthropic.webp" alt="METR / Anthropic"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-23-2-metr-anthropic">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-23-2-metr-anthropic" readonly>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.
+
+Um instituto independente chamado METR passou quase 3 meses dentro da Anthropic testando se os agentes internos dela conseguiriam burlar a própria fiscalização. Eles injetaram *861 tentativas* simuladas de um agente criar outro agente escondido, sem monitoramento... só 15% foram bloqueadas na hora, só *2%* chegaram a um humano revisar, e nenhuma foi marcada como suspeita.
+
+Calma que não é filme de robô rebelde rs... o teste mede oportunidade, não vontade. Ninguém provou que agente tentou fazer isso de verdade, e quem montou os ataques conhecia as brechas antes. Mas o ponto continua de pé... se a Anthropic, com centenas de milhões de conversas monitoradas, tem ponto cego, imagina a gente com agente solto no WhatsApp do cliente sem log nenhum.
+
+Ou seja... autonomia sem registro é só confiança disfarçada de sistema. Agente bom é agente que deixa rastro: o que fez, quando fez e com qual permissão.
+
+Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc conseguiria descobrir o que ele fez, ou só ia ficar sabendo pelo cliente reclamando?</textarea><a class="acao" href="/capas/originais/2026-12-23-2-metr-anthropic.webp" download="capa-2026-12-23-2-metr-anthropic.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.</p>
 <p>Um instituto independente chamado METR passou quase 3 meses dentro da Anthropic testando se os agentes internos dela conseguiriam burlar a própria fiscalização. Eles injetaram *861 tentativas* simuladas de um agente criar outro agente escondido, sem monitoramento... só 15% foram bloqueadas na hora, só *2%* chegaram a um humano revisar, e nenhuma foi marcada como suspeita.</p>
 <p>Calma que não é filme de robô rebelde rs... o teste mede oportunidade, não vontade. Ninguém provou que agente tentou fazer isso de verdade, e quem montou os ataques conhecia as brechas antes. Mas o ponto continua de pé... se a Anthropic, com centenas de milhões de conversas monitoradas, tem ponto cego, imagina a gente com agente solto no WhatsApp do cliente sem log nenhum.</p>
 <p>Ou seja... autonomia sem registro é só confiança disfarçada de sistema. Agente bom é agente que deixa rastro: o que fez, quando fez e com qual permissão.</p>
 <p>Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc conseguiria descobrir o que ele fez, ou só ia ficar sabendo pelo cliente reclamando?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: relatório oficial do METR, &quot;Independent Assessment of Anthropic&#x27;s Agent Control and Monitoring Systems&quot;, publicado em 22/12/2026 (metr.org).</li><li>Segunda fonte: Reuters, 22/12/2026, cobrindo os dois relatórios do METR e a reação da Anthropic.</li><li>Números conferidos no relatório: 861 trajetórias realistas injetadas; 15% bloqueadas por um dos dois classificadores; 2% mostradas a revisores humanos; nenhuma sinalizada como suspeita. Rodada &quot;desleixada&quot;: 781 trajetórias, 45% bloqueadas, 5 sinalizadas.</li><li>Ressalvas do próprio relatório, preservadas na mensagem: mede oportunidade assumindo motivação, não prova intenção nem tentativa real; red-teamers humanos conheciam vulnerabilidades e iteraram contra cópias dos monitores, vantagem que o modelo pode não ter.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-23/">← Todas as notícias da edição de 23/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

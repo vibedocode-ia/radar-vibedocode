@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,12 +67,38 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 22/12/2026</p>
 <h1>Voxtral 3.1, transcrição a US$0,21 por hora</h1>
 <p class="meta">Radar Diário VibeDoCode · 22/12/2026</p>
-<p>Galera, quem transcreve áudio de cliente, reunião ou aula...se liga nessa nova da Mistral.</p>
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-22-4-voxtral-3-1-transcricao-a-us-0-21-por-hora">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-22-4-voxtral-3-1-transcricao-a-us-0-21-por-hora" readonly>Galera, quem transcreve áudio de cliente, reunião ou aula...se liga nessa nova da Mistral.
+
+Saiu o Voxtral 3.1, família de áudio com transcrição, transcrição ao vivo e voz que fala o texto...e o concreto é o preço: transcrever gravação sai a *US$0,21 por hora de áudio* no modelo Mini e US$0,24 no Small, que é o mais preciso. Ao vivo, com atraso menor que meio segundo segundo a Mistral, US$0,48 por hora. São 54 idiomas na transcrição gravada, com separação de quem tá falando.
+
+Traduzindo pra nossa realidade...100 horas de áudio de cliente custam uns US$21 pra virar texto. Isso muda a conta de quem quer transformar áudio de WhatsApp, call e atendimento em dado dentro do agente.
+
+Onde testa: na API e no AI Studio da Mistral, já tá liberado, mas em prévia pública, ou seja...pode mudar limite e comportamento, não bota em produção de cliente achando que é versão final fechada rs
+
+Pra mim, áudio é onde o brasileiro realmente vive...quem testar isso em português e funcionar bem ganha uma camada que muita gente ainda trata como detalhe.
+
+Quem aqui já transcreve áudio no fluxo de vcs hoje...e quanto isso tá custando por mês?</textarea></div><p>Galera, quem transcreve áudio de cliente, reunião ou aula...se liga nessa nova da Mistral.</p>
 <p>Saiu o Voxtral 3.1, família de áudio com transcrição, transcrição ao vivo e voz que fala o texto...e o concreto é o preço: transcrever gravação sai a *US$0,21 por hora de áudio* no modelo Mini e US$0,24 no Small, que é o mais preciso. Ao vivo, com atraso menor que meio segundo segundo a Mistral, US$0,48 por hora. São 54 idiomas na transcrição gravada, com separação de quem tá falando.</p>
 <p>Traduzindo pra nossa realidade...100 horas de áudio de cliente custam uns US$21 pra virar texto. Isso muda a conta de quem quer transformar áudio de WhatsApp, call e atendimento em dado dentro do agente.</p>
 <p>Onde testa: na API e no AI Studio da Mistral, já tá liberado, mas em prévia pública, ou seja...pode mudar limite e comportamento, não bota em produção de cliente achando que é versão final fechada rs</p>
 <p>Pra mim, áudio é onde o brasileiro realmente vive...quem testar isso em português e funcionar bem ganha uma camada que muita gente ainda trata como detalhe.</p>
 <p>Quem aqui já transcreve áudio no fluxo de vcs hoje...e quanto isso tá custando por mês?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Áudio é fluxo central no Brasil e o preço por hora é concreto e baixo.</li><li>Fonte primária: notas de lançamento oficiais da Mistral, &quot;Voxtral 3.1 audio model family in Public Preview&quot;, 21/12/2026: <a href="https://docs.mistral.ai/resources/release-notes" rel="noopener" target="_blank">https://docs.mistral.ai/resources/release-notes</a></li><li>Confirmação independente: cobertura técnica de 22/12/2026 conferindo as notas oficiais e as páginas dos quatro modelos, com tabela de preços idêntica.</li><li>Números conferidos: Mini Transcribe 3.1 US$0,0035/min (US$0,21/hora), Small Transcribe 3.1 US$0,004/min (US$0,24/hora), Realtime US$0,008/min (US$0,48/hora, atraso menor que 500ms segundo a Mistral), TTS US$13 por milhão de caracteres com 43 vozes; 54 idiomas na transcrição gravada com separação de falantes; preços iguais aos do Voxtral 3; tudo em prévia pública na API e no AI Studio, sem data de versão final e sem pesos abertos anunciados.</li><li>Não confirmado: qualidade específica em português brasileiro e afirmação de precisão da Mistral contra concorrentes, que é medição da própria empresa. A mensagem manda testar em português antes de concluir.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-22/">← Todas as notícias da edição de 22/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

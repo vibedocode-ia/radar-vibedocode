@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,12 +67,38 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 22/12/2026</p>
 <h1>Muse Network e espaços compartilhados</h1>
 <p class="meta">Radar Diário VibeDoCode · 22/12/2026</p>
-<p>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.</p>
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-22-3-muse-network-e-espacos-compartilhados">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-22-3-muse-network-e-espacos-compartilhados" readonly>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.
+
+Ontem a Meta lançou o Muse Network: agora o seu Muse pode conversar com o Muse de outra pessoa de confiança...parceiro, família, amigo, colega...pra comparar agenda, repassar informação e resolver aquela coordenação chata que hoje cai no seu WhatsApp rs
+
+Junto veio o espaço compartilhado: aquele painel que vc monta no Muse, tipo lista de compras, planejamento de viagem ou calendário de conteúdo, agora dá pra compartilhar e construir junto com outras pessoas, privado ou público.
+
+Como testa: abre a aba Network no menu lateral do app do Muse ou pede pra sua Muse mandar um convite. A outra pessoa precisa ter Muse também e aceitar, e vc escolhe o que a sua pode compartilhar com cada conexão. A Meta diz que vai chegar em todo lugar onde o Muse já está, e que depois vem pro WhatsApp também, mas sem data.
+
+O ponto pra mim é esse...agente deixando de ser só seu e virando rede. Isso resolve coordenação de verdade, mas abre a pergunta que ninguém pode ignorar: quanto da sua vida vc deixa seu agente negociar com o agente dos outros?
+
+Quem aqui conectaria a Muse com a de um colega de trabalho hoje...e o que vc NUNCA deixaria ela compartilhar?</textarea></div><p>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.</p>
 <p>Ontem a Meta lançou o Muse Network: agora o seu Muse pode conversar com o Muse de outra pessoa de confiança...parceiro, família, amigo, colega...pra comparar agenda, repassar informação e resolver aquela coordenação chata que hoje cai no seu WhatsApp rs</p>
 <p>Junto veio o espaço compartilhado: aquele painel que vc monta no Muse, tipo lista de compras, planejamento de viagem ou calendário de conteúdo, agora dá pra compartilhar e construir junto com outras pessoas, privado ou público.</p>
 <p>Como testa: abre a aba Network no menu lateral do app do Muse ou pede pra sua Muse mandar um convite. A outra pessoa precisa ter Muse também e aceitar, e vc escolhe o que a sua pode compartilhar com cada conexão. A Meta diz que vai chegar em todo lugar onde o Muse já está, e que depois vem pro WhatsApp também, mas sem data.</p>
 <p>O ponto pra mim é esse...agente deixando de ser só seu e virando rede. Isso resolve coordenação de verdade, mas abre a pergunta que ninguém pode ignorar: quanto da sua vida vc deixa seu agente negociar com o agente dos outros?</p>
 <p>Quem aqui conectaria a Muse com a de um colega de trabalho hoje...e o que vc NUNCA deixaria ela compartilhar?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 9/10 para este grupo: é a ferramenta que o Vanderson e parte do grupo usam, e muda agente pessoal para rede de agentes.</li><li>Fonte primária: Meta Newsroom, &quot;Muse Network: Connect Your Muses and Get More Done Together&quot;, publicado em 21/12/2026 às 20h20 UTC, lido integralmente: <a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/" rel="noopener" target="_blank">https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/</a></li><li>Confirmação independente: 9to5Mac e TestingCatalog em 21/12/2026, conferindo anúncio, aba Network, convite com aceite dos dois lados e espaços privados ou públicos.</li><li>Números e condições conferidos: sem preço novo anunciado; cada pessoa mantém seu Muse, preferências e contexto; dono escolhe com quem conecta e o que compartilha; conversa entre Muses em canal criptografado e acompanhável em tempo real, segundo a Meta; disponibilidade em todo lugar onde o Muse está, liberação gradual; WhatsApp anunciado sem data.</li><li>Não confirmado: quando cada conta brasileira recebe a aba Network e quando chega ao WhatsApp. A mensagem não promete data.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-22/">← Todas as notícias da edição de 22/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

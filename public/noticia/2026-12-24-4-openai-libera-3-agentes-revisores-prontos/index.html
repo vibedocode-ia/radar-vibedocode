@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,25 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>OpenAI libera 3 agentes revisores prontos</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" alt="OpenAI libera 3 agentes revisores prontos"><p>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.</p>
+<img class="capa" src="/capas/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" alt="OpenAI libera 3 agentes revisores prontos"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-4-openai-libera-3-agentes-revisores-prontos" readonly>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.
+
+Eles colocaram três agentes prontos na Agents API em beta: um revisa pull request procurando regressão, um diagnostica teste de CI que falhou e um procura problema de segurança na mudança. Segundo a OpenAI, eles nasceram dos prompts e configurações que os próprios engenheiros dela usam por dentro.
+
+E o concreto bom é o limite: os três são *só leitura* no GitHub, com token fino e limitado por função. Não aprovam, não fazem merge, não corrigem código e não repetem job que falhou. Eles leem e entregam relatório... a decisão continua humana.
+
+A armadilha: a OpenAI não publicou número de precisão nenhum, então ninguém sabe ainda se revisa melhor do que o que vc já usa. E é beta, com custo do modelo que rodar por trás, então confere a conta antes de ligar em todo repositório.
+
+Pra testar: na documentação da Agents API, em developers.openai.com, os agentes são `openai-code-review-v1`, `openai-ci-v1` e `openai-security-v1`. Vc cria um token do GitHub só de leitura, guarda no cofre da API e chama a sessão.
+
+Pra mim o desenho tá certo... agente que aponta o problema sem poder aprovar o próprio trabalho é fiscalização, não carimbo.
+
+E vcs, acham isso limitação ou é exatamente assim que tinha que ser?</textarea><button type="button" data-copy="copia-threads-2026-12-24-4-openai-libera-3-agentes-revisores-prontos">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-24-4-openai-libera-3-agentes-revisores-prontos" readonly>A OpenAI liberou 3 agentes prontos na API: revisa pull request, diagnostica CI quebrado e procura furo de segurança.
+
+O ponto que eu gostei: são só leitura no GitHub. Não aprovam, não fazem merge, não corrigem nada. Relatório e decisão humana.
+
+Sem número de precisão publicado ainda, é beta.
+
+Revisor que não pode aprovar é limitação ou desenho certo?</textarea><a class="acao" href="/capas/originais/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" download="capa-2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.</p>
 <p>Eles colocaram três agentes prontos na Agents API em beta: um revisa pull request procurando regressão, um diagnostica teste de CI que falhou e um procura problema de segurança na mudança. Segundo a OpenAI, eles nasceram dos prompts e configurações que os próprios engenheiros dela usam por dentro.</p>
 <p>E o concreto bom é o limite: os três são *só leitura* no GitHub, com token fino e limitado por função. Não aprovam, não fazem merge, não corrigem código e não repetem job que falhou. Eles leem e entregam relatório... a decisão continua humana.</p>
 <p>A armadilha: a OpenAI não publicou número de precisão nenhum, então ninguém sabe ainda se revisa melhor do que o que vc já usa. E é beta, com custo do modelo que rodar por trás, então confere a conta antes de ligar em todo repositório.</p>
@@ -71,6 +95,22 @@ footer img{height:34px;margin:0 auto 10px}
 <p>O ponto que eu gostei: são só leitura no GitHub. Não aprovam, não fazem merge, não corrigem nada. Relatório e decisão humana.</p>
 <p>Sem número de precisão publicado ainda, é beta.</p>
 <p>Revisor que não pode aprovar é limitação ou desenho certo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: documentação oficial da OpenAI, lida nesta edição: <a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review" rel="noopener" target="_blank">https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review</a> (agente <code>openai-code-review-v1</code>, ferramentas GitHub só leitura, token Contents + Pull requests).</li><li>Confirmação: <a href="https://www.midnightai.dev/2026/12/openai-agents-api-prebuilt-agents.html" rel="noopener" target="_blank">https://www.midnightai.dev/2026/12/openai-agents-api-prebuilt-agents.html</a> e <a href="https://photoveil.elvenbear.com/guides/openai-agents-api-prebuilt-agents-code-review-ci-security" rel="noopener" target="_blank">https://photoveil.elvenbear.com/guides/openai-agents-api-prebuilt-agents-code-review-ci-security</a></li><li>Números conferidos: 3 agentes (<code>openai-code-review-v1</code>, <code>openai-ci-v1</code>, <code>openai-security-v1</code>), anunciados em 23/12/2026 na Agents API em beta; nenhum aprova, faz merge, corrige ou repete job; permissões de leitura por função.</li><li>Não confirmado: precisão dos revisores (OpenAI não publicou); preço final por sessão depende do modelo, sem número fechado na mensagem.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-24/">← Todas as notícias da edição de 24/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

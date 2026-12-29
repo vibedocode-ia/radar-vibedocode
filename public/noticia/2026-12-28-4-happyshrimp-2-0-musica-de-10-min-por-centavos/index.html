@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,21 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 28/12/2026</p>
 <h1>HappyShrimp 2.0, música de 10 min por centavos</h1>
 <p class="meta">Radar Diário VibeDoCode · 28/12/2026</p>
-<img class="capa" src="/capas/2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos.webp" alt="HappyShrimp 2.0, música de 10 min por centavos"><p>Bom dia GaleraVibeDoCode, quem faz vídeo, jingle ou conteúdo com música...se liga nessa da Alibaba.</p>
+<img class="capa" src="/capas/2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos.webp" alt="HappyShrimp 2.0, música de 10 min por centavos"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos" readonly>Bom dia GaleraVibeDoCode, quem faz vídeo, jingle ou conteúdo com música...se liga nessa da Alibaba.
+
+Ela lançou dia 25/12 o HappyShrimp 2.0, que gera música de até 10 minutos imitando a voz de até 3 gravações de referência... timbre, jeito de cantar e até sotaque, segundo a empresa. E dá pra trocar uma linha da letra sem refazer a música toda.
+
+O concreto: na API custa 0,2 yuan por faixa sem referência e 0,4 yuan com referência. Isso é centavos, e o preço não muda se a música tem 10 segundos ou 10 minutos.
+
+A armadilha: a API por enquanto só roda na região de Pequim, então pra gente aqui não é só criar conta e sair usando. E voz de outra pessoa sem autorização continua sendo problema seu, a ferramenta não resolve isso rs
+
+Pra quem vende conteúdo, música sob medida por centavos muda a conversa... vc usaria num trabalho de cliente ou ainda acha arriscado?</textarea><button type="button" data-copy="copia-threads-2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos" readonly>A Alibaba lançou o HappyShrimp 2.0: música de até 10 minutos imitando voz de até 3 gravações de referência, e troca uma linha da letra sem refazer tudo.
+
+O concreto: 0,4 yuan por faixa com referência na API, centavos, mesmo preço pra 10 segundos ou 10 minutos.
+
+A armadilha: API só na região de Pequim por enquanto, e voz alheia sem autorização é problema seu.
+
+Música sob medida por centavos entra no seu fluxo?</textarea><a class="acao" href="/capas/originais/2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos.webp" download="capa-2026-12-28-4-happyshrimp-2-0-musica-de-10-min-por-centavos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz vídeo, jingle ou conteúdo com música...se liga nessa da Alibaba.</p>
 <p>Ela lançou dia 25/12 o HappyShrimp 2.0, que gera música de até 10 minutos imitando a voz de até 3 gravações de referência... timbre, jeito de cantar e até sotaque, segundo a empresa. E dá pra trocar uma linha da letra sem refazer a música toda.</p>
 <p>O concreto: na API custa 0,2 yuan por faixa sem referência e 0,4 yuan com referência. Isso é centavos, e o preço não muda se a música tem 10 segundos ou 10 minutos.</p>
 <p>A armadilha: a API por enquanto só roda na região de Pequim, então pra gente aqui não é só criar conta e sair usando. E voz de outra pessoa sem autorização continua sendo problema seu, a ferramenta não resolve isso rs</p>
@@ -69,6 +89,22 @@ footer img{height:34px;margin:0 auto 10px}
 <p>O concreto: 0,4 yuan por faixa com referência na API, centavos, mesmo preço pra 10 segundos ou 10 minutos.</p>
 <p>A armadilha: API só na região de Pequim por enquanto, e voz alheia sem autorização é problema seu.</p>
 <p>Música sob medida por centavos entra no seu fluxo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: documentação oficial do Alibaba Cloud Model Studio, modelo happyshrimp-2.0 (região China/Pequim; entrada grátis; 0,2 yuan por faixa sem áudio de referência e 0,4 yuan com referência, independente da duração) e changelog de lançamento de 25/12/2026.</li><li>Segunda fonte: cobertura de 26/12/2026 (até 3 referências, imitação de timbre/técnica/pronúncia/sotaque segundo a empresa, edição de linha sem regenerar tudo, faixas de 10s a 10min, MP3/WAV 44,1 kHz, links expiram em 24h, aviso de IA falado por padrão removível por parâmetro, orientação de obter autorização pra voz alheia).</li><li>Conferido: preço e região vêm da doc oficial; qualidade da imitação é afirmação da empresa, mensagem atribui. Item tinha ficado fora da edição de 27/12 por acesso só na China, entra hoje com essa armadilha explícita.</li><li>Não confirmado: acesso internacional confirmado pra conta brasileira e direitos comerciais de saída por conta/projeto.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-28/">← Todas as notícias da edição de 28/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

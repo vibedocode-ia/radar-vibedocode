@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,25 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>Projeto do Claude falando com projeto</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" alt="Projeto do Claude falando com projeto"><p>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.</p>
+<img class="capa" src="/capas/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" alt="Projeto do Claude falando com projeto"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-5-projeto-do-claude-falando-com-projeto" readonly>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.
+
+Agora um projeto do Claude pode mandar mensagem pra outro projeto seu: passar uma decisão, fazer uma pergunta ou entregar um trabalho. A resposta volta pra conversa de onde vc pediu, sem vc ficar colando texto entre janelas.
+
+Tá em beta nos planos Pro, Max e Ultra, nos projetos novos do Claude, que vc acessa em claude.ai/code, no app de desktop e no celular. Projeto clássico, aquele de pastas de chat e arquivo, não entra. E no terminal e no VS Code também não, por enquanto.
+
+A primeira mensagem entre dois projetos vc aprova na tela: permitir uma vez, sempre permitir ou negar. Cuidado com o &quot;sempre permitir&quot;... ele abre canal nos dois sentidos dali pra frente. A função vem ligada por padrão e vc desliga em Project settings, na parte General, projeto por projeto.
+
+Outra letra miúda: o que um projeto compartilhar fica registrado nos dois, mesmo se vc apagar um deles depois. Então decisão de cliente não sai mandando pra qualquer projeto sem pensar.
+
+Pra testar: entra num projeto, pede pro Claude mandar a mensagem nomeando o outro projeto e aprova a primeira vez. Começa com &quot;permitir uma vez&quot;, vai por mim rs
+
+Me fala uma coisa... qual decisão o seu projeto de hoje deveria avisar pro outro sem vc virar o mensageiro no meio?</textarea><button type="button" data-copy="copia-threads-2026-12-24-5-projeto-do-claude-falando-com-projeto">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-24-5-projeto-do-claude-falando-com-projeto" readonly>Um projeto do Claude agora manda mensagem pra outro projeto seu: passa decisão, pergunta, entrega trabalho. A resposta volta pra sua conversa.
+
+Beta no Pro, Max e Ultra. A primeira mensagem vc aprova, e o &quot;sempre permitir&quot; abre canal nos dois sentidos.
+
+O que compartilhar fica nos dois projetos, mesmo apagando um depois.
+
+Vc ainda quer ser o carteiro entre os seus projetos?</textarea><a class="acao" href="/capas/originais/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" download="capa-2026-12-24-5-projeto-do-claude-falando-com-projeto.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.</p>
 <p>Agora um projeto do Claude pode mandar mensagem pra outro projeto seu: passar uma decisão, fazer uma pergunta ou entregar um trabalho. A resposta volta pra conversa de onde vc pediu, sem vc ficar colando texto entre janelas.</p>
 <p>Tá em beta nos planos Pro, Max e Ultra, nos projetos novos do Claude, que vc acessa em claude.ai/code, no app de desktop e no celular. Projeto clássico, aquele de pastas de chat e arquivo, não entra. E no terminal e no VS Code também não, por enquanto.</p>
 <p>A primeira mensagem entre dois projetos vc aprova na tela: permitir uma vez, sempre permitir ou negar. Cuidado com o &quot;sempre permitir&quot;... ele abre canal nos dois sentidos dali pra frente. A função vem ligada por padrão e vc desliga em Project settings, na parte General, projeto por projeto.</p>
@@ -71,6 +95,22 @@ footer img{height:34px;margin:0 auto 10px}
 <p>Beta no Pro, Max e Ultra. A primeira mensagem vc aprova, e o &quot;sempre permitir&quot; abre canal nos dois sentidos.</p>
 <p>O que compartilhar fica nos dois projetos, mesmo apagando um depois.</p>
 <p>Vc ainda quer ser o carteiro entre os seus projetos?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog oficial do Claude, lido nesta edição: <a href="https://claude.com/changelog?feature=projects&amp;adset_id=120253533582500387" rel="noopener" target="_blank">https://claude.com/changelog?feature=projects&amp;adset_id=120253533582500387</a> (entrada de 22/12/2026, beta Pro, Max e Ultra).</li><li>Confirmação: <a href="https://smarterthanus.ai/claude-projects-message-each-other-beta-how-to/" rel="noopener" target="_blank">https://smarterthanus.ai/claude-projects-message-each-other-beta-how-to/</a> e <a href="https://dechive.dev/ai-update/claude-projects-message-each-other" rel="noopener" target="_blank">https://dechive.dev/ai-update/claude-projects-message-each-other</a></li><li>Números conferidos: primeira mensagem com Allow once / Always allow / Deny; Always allow abre os dois sentidos; função ligada por padrão com desligamento em Project settings &gt; General; projetos novos em claude.ai/code, desktop e mobile, fora de terminal, VS Code e JetBrains; Team e Enterprise não listados para a função.</li><li>Não confirmado: limite de mensagens ou cota separada (Anthropic não publicou); comportamento pode mudar no beta.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-24/">← Todas as notícias da edição de 24/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">

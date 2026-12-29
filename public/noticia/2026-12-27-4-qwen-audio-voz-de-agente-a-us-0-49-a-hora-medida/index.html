@@ -53,6 +53,12 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
+font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+.acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
+.acoes button.ok{background:var(--oliva);color:#fff}
+textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
 <nav><a href="/">Hoje</a><a href="/arquivo/">Arquivo</a><a href="/busca/">Buscar</a>
@@ -61,7 +67,23 @@ footer img{height:34px;margin:0 auto 10px}
 <p class="kicker">edição de 27/12/2026</p>
 <h1>Qwen Audio, voz de agente a US$ 0,49 a hora medida</h1>
 <p class="meta">Radar Diário VibeDoCode · 27/12/2026</p>
-<img class="capa" src="/capas/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" alt="Qwen Audio, voz de agente a US$ 0,49 a hora medida"><p>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs</p>
+<img class="capa" src="/capas/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" alt="Qwen Audio, voz de agente a US$ 0,49 a hora medida"><div class="acoes"><button type="button" data-copy="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida" readonly>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs
+
+Não é lançamento novo, vou ser direto: o modelo Qwen Audio 3.1 Realtime Flash existe desde outubro. O que saiu dia 25/12 foi a medição independente da Artificial Analysis, e ela colocou ele como o *mais barato do índice inteiro* de voz pra voz: *US$ 0,49 por hora* de áudio de entrada, menos da metade do concorrente mais barato com nota maior, que custa US$ 1,20. E não é só preço: na simulação de atendimento com uso de ferramentas, ele saltou de 28% pra 76% de uma geração pra outra.
+
+Só que tem o outro lado, e ele é o tipo de detalhe que mata produto... ele demora *2,09 segundos* pra começar a responder, o segundo mais lento dos 30 modelos medidos. Numa conversa com cliente, dois segundos de silêncio parece que a ligação caiu. Barato que espanta cliente não é barato, é prejuízo com desconto rs
+
+O concreto do acesso: tá no Alibaba Cloud Model Studio, regiões de Singapura e Pequim, modelo `qwen-audio-3.1-realtime-flash`, com chamada de ferramenta e busca na web. E atenção: os US$ 0,49 são a régua da medição, calculada num conjunto fixo de perguntas, não é tabela de preço. Sua conta real depende de quanto ele fala de volta. Desempenho em português, ninguém confirmou ainda.
+
+A leitura pra mim: voz virou commodity rápido demais pra gente precificar agente de voz como se fosse luxo. O diferencial saiu do preço da hora e foi pra experiência: latência, interrupção natural e português de verdade.
+
+Pergunta prática... no seu atendimento, o cliente perdoa dois segundos de silêncio se o custo cair pela metade?</textarea><button type="button" data-copy="copia-threads-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida" readonly>Medição nova da Artificial Analysis: o Qwen Audio 3.1 Realtime Flash é o modelo de voz mais barato do índice, US$ 0,49 por hora de áudio medida.
+
+Na simulação de atendimento, saltou de 28% pra 76%.
+
+A armadilha: demora 2,09s pra começar a falar, segundo mais lento de 30.
+
+Cliente perdoa o silêncio se o custo cai pela metade?</textarea><a class="acao" href="/capas/originais/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" download="capa-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs</p>
 <p>Não é lançamento novo, vou ser direto: o modelo Qwen Audio 3.1 Realtime Flash existe desde outubro. O que saiu dia 25/12 foi a medição independente da Artificial Analysis, e ela colocou ele como o *mais barato do índice inteiro* de voz pra voz: *US$ 0,49 por hora* de áudio de entrada, menos da metade do concorrente mais barato com nota maior, que custa US$ 1,20. E não é só preço: na simulação de atendimento com uso de ferramentas, ele saltou de 28% pra 76% de uma geração pra outra.</p>
 <p>Só que tem o outro lado, e ele é o tipo de detalhe que mata produto... ele demora *2,09 segundos* pra começar a responder, o segundo mais lento dos 30 modelos medidos. Numa conversa com cliente, dois segundos de silêncio parece que a ligação caiu. Barato que espanta cliente não é barato, é prejuízo com desconto rs</p>
 <p>O concreto do acesso: tá no Alibaba Cloud Model Studio, regiões de Singapura e Pequim, modelo <code>qwen-audio-3.1-realtime-flash</code>, com chamada de ferramenta e busca na web. E atenção: os US$ 0,49 são a régua da medição, calculada num conjunto fixo de perguntas, não é tabela de preço. Sua conta real depende de quanto ele fala de volta. Desempenho em português, ninguém confirmou ainda.</p>
@@ -70,6 +92,22 @@ footer img{height:34px;margin:0 auto 10px}
 <p>Na simulação de atendimento, saltou de 28% pra 76%.</p>
 <p>A armadilha: demora 2,09s pra começar a falar, segundo mais lento de 30.</p>
 <p>Cliente perdoa o silêncio se o custo cai pela metade?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Artificial Analysis, resultados publicados em 25/12/2026 (índice voz pra voz 84,7, 12º de 30; custo US$ 0,49 por hora de áudio de entrada, menor do índice; τ-Voice 2.0 de 28,0% pra 76,0%; tempo até o primeiro áudio de 2,09s, segundo mais lento).</li><li>Segunda fonte: cobertura de 25-26/12/2026 e documentação de preços da Alibaba lida por terceiros (modelo no ar desde 27/10/2026 no Model Studio, Singapura e Pequim; tabela de Singapura US$ 0,93/US$ 1,87 por milhão de tokens de áudio; contexto de 262.144; US$ 0,49 é régua escalada de conjunto fixo de 40 perguntas, não tabela).</li><li>Conferido: enquadrado como medição nova de modelo existente, nunca como lançamento; próximo modelo com nota maior e API pública custa US$ 1,20/hora na mesma régua.</li><li>Não confirmado: desempenho e latência em português brasileiro; conta real por chamada atendida.</li></ul></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-copy')).value;
+    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta); }
+  });
+});
+</script>
 <p><a href="/edicao/2026-12-27/">← Todas as notícias da edição de 27/12/2026</a></p>
 <section class="cta"><h2>Isso aqui é só o resumo do dia</h2><p>No grupo gratuito do VibeDoCode a galera troca ideia sobre cada notícia, testa ferramenta e mostra o que funcionou no negócio de verdade.</p><a class="btn" href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">Entrar no grupo gratuito</a></section></article></main>
 <footer><img src="/assets/selo.png" alt="VibeDoCode NEWS">
