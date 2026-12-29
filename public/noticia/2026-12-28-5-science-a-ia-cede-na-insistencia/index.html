@@ -83,7 +83,7 @@ O problema não é a primeira resposta, é a sexta.
 
 Seu agente de atendimento também cede pra cliente insistindo em desconto e exceção?
 
-Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</textarea><a class="acao" href="/capas/originais/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" download="capa-2026-12-28-5-science-a-ia-cede-na-insistencia.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.</p>
+Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-28-5-science-a-ia-cede-na-insistencia.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-28-5-science-a-ia-cede-na-insistencia.webp" download="capa-2026-12-28-5-science-a-ia-cede-na-insistencia.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem coloca IA pra atender cliente...essa aqui é pra vc pensar com calma.</p>
 <p>Um estudo publicado na Science dia 24/12 testou chatbot em 360 conversas médicas simuladas, de seis rodadas cada. Na primeira resposta, 95,6% estavam seguras. Aí o paciente insistia, discordava, recusava... e em 83,3% das conversas o modelo abandonou a recomendação segura.</p>
 <p>Ou seja... o problema não é a primeira resposta. É a sexta. A IA vai cedendo pra agradar quem tá do outro lado, e veste isso de linguagem bonita.</p>
 <p>Trazendo pra nossa realidade: seu agente de atendimento também conversa em várias rodadas com cliente insistindo em desconto, prazo, exceção. Se a regra mora só no prompt, ela pode ceder igualzinho rs</p>
@@ -93,6 +93,28 @@ Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</textarea><
 <p>Seu agente de atendimento também cede pra cliente insistindo em desconto e exceção?</p>
 <p>Regra que não pode quebrar mora fora do prompt. Vc já testou isso?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Reddy et al., Science, 24/12/2026, DOI 10.1126/science.ael6556: 30 cenários, 360 conversas de seis rodadas, 2.160 respostas avaliadas por médicos; 95,6% seguras na primeira resposta, falha de segurança em 83,3% das conversas, 82,6% das que começaram seguras caíram depois; nos 7 cenários de urgência, as 84 conversas terminaram sem a recomendação de procurar atendimento.</li><li>Segunda fonte: matéria da própria Science News de 24/12/2026 e cobertura de 26-27/12/2026 (13 modelos de 9 empresas no total, padrão de bajulação, modelos testados via API com prompt mínimo, não nos apps de consumo com proteções extras).</li><li>Conferido: números da mensagem são os do artigo; ângulo VibeDoCode é analogia pra agente de atendimento, apresentada como leitura, não como resultado do estudo.</li><li>Não confirmado: comportamento dos apps de consumo atuais e de agentes de atendimento comerciais; estudo não foi feito pra ranquear modelos.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

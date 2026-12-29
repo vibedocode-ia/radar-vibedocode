@@ -85,7 +85,7 @@ Isso é o Radar VibeDoCode: notícia de IA traduzida para quem opera de verdade,
 
 Quer receber esse radar todo dia e trocar ideia com quem está construindo com agente no Brasil? Entra no grupo gratuito do WhatsApp, o link está na bio.
 
-#VibeDoCode #AgentesDeIA #Antigravity #InteligenciaArtificial #Automacao</textarea><a class="acao" href="/capas/originais/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp" download="capa-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp">Baixar capa original</a></div><p>Fala, turma. Segura essa: o Google liberou os agentes remotos do Antigravity para todo mundo, inclusive no plano gratuito.</p>
+#VibeDoCode #AgentesDeIA #Antigravity #InteligenciaArtificial #Automacao</textarea><button type="button" data-copy-img="/capas/originais/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp" download="capa-2026-12-21-1-agente-na-nuvem-de-graca-no-antigravity.webp">Baixar capa original</a></div><p>Fala, turma. Segura essa: o Google liberou os agentes remotos do Antigravity para todo mundo, inclusive no plano gratuito.</p>
 <p>Antes era só para quem pagava Pro ou Ultra. Agora você manda a tarefa, fecha o notebook e o agente continua trabalhando na nuvem do Google. Dá para acompanhar pelo navegador, até do celular.</p>
 <p>Isso muda o jogo para quem vive de agente: a máquina fraca deixou de ser desculpa e o trabalho não para quando você sai da frente do PC.</p>
 <p>Mas olha a armadilha: gratuito não é infinito. Tem cota semanal e ninguém sabe ainda quanto ela aguenta na prática. E o modo padrão roda comando sem pedir aprovação, então nada de soltar agente solto em projeto de cliente sem revisar a permissão antes.</p>
@@ -96,6 +96,28 @@ Quer receber esse radar todo dia e trocar ideia com quem está construindo com a
 <p>Quer receber esse radar todo dia e trocar ideia com quem está construindo com agente no Brasil? Entra no grupo gratuito do WhatsApp, o link está na bio.</p>
 <p>#VibeDoCode #AgentesDeIA #Antigravity #InteligenciaArtificial #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 9/10. Testável hoje, grátis, direto no fluxo de quem opera agente.</li><li>Fonte primária: anúncio de Varun Mohan, líder do Antigravity no Google DeepMind, em 20/12/2026 às 16h24 UTC (13h24 em Brasília), e documentação oficial do Antigravity confirmando agentes remotos em contas pessoais de qualquer plano, inclusive Free: <a href="https://antigravity.google/docs/remote-agents/" rel="noopener" target="_blank">https://antigravity.google/docs/remote-agents/</a></li><li>Confirmação independente: cobertura de 20/12/2026 relatando o anúncio e conferindo a documentação e a página de planos do Google.</li><li>Números conferidos: antes só Pro e Ultra pagos; agora Free, Plus e teste do Pro. Cota semanal no gratuito, sem quantidade publicada. Automações agendadas na nuvem continuam só para Pro, Ultra e planos elegíveis, fora do gratuito.</li><li>Não confirmado: quanto a cota gratuita aguenta na prática e disponibilidade país a país. A mensagem não promete nenhum dos dois.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

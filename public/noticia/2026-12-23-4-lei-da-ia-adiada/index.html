@@ -75,12 +75,34 @@ Então não é hora de pânico, mas também não é hora de fingir que não exis
 
 Pra acompanhar sem boato: a tramitação oficial fica na página do PL 2338/2023 no Senado e nas notícias da Agência Câmara. Quando o texto final sair, a gente destrincha aqui.
 
-Me conta... vc já avisa seu cliente quando ele está falando com uma IA, ou ainda deixa ele achar que é gente do outro lado?</textarea><a class="acao" href="/capas/originais/2026-12-23-4-lei-da-ia-adiada.webp" download="capa-2026-12-23-4-lei-da-ia-adiada.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem vende automação e agente pra empresa aqui no Brasil... desdobramento daquela votação da Lei da IA que a gente falou essa semana.</p>
+Me conta... vc já avisa seu cliente quando ele está falando com uma IA, ou ainda deixa ele achar que é gente do outro lado?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-23-4-lei-da-ia-adiada.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-23-4-lei-da-ia-adiada.webp" download="capa-2026-12-23-4-lei-da-ia-adiada.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem vende automação e agente pra empresa aqui no Brasil... desdobramento daquela votação da Lei da IA que a gente falou essa semana.</p>
 <p>A Câmara adiou a votação do PL 2338/2023 pra primeira semana de fevereiro de 2027. Ou seja... nenhuma regra nova entrou em vigor, nada muda hoje pra quem desenvolve ou usa IA no país. O texto ainda pode mudar até lá, pq os pontos que travaram foram justamente os pesados: quem paga pelos direitos autorais do que treina os modelos e quem vai fiscalizar tudo isso. No texto que estava na mesa, a multa chegava a até *2% do faturamento global* do grupo.</p>
 <p>Então não é hora de pânico, mas também não é hora de fingir que não existe rs... quem atende cliente grande já pode ir organizando a casa: avisar quando é chatbot, rotular imagem e vídeo gerado, guardar registro do que o agente faz. Isso vende confiança hoje e vira obrigação amanhã.</p>
 <p>Pra acompanhar sem boato: a tramitação oficial fica na página do PL 2338/2023 no Senado e nas notícias da Agência Câmara. Quando o texto final sair, a gente destrincha aqui.</p>
 <p>Me conta... vc já avisa seu cliente quando ele está falando com uma IA, ou ainda deixa ele achar que é gente do outro lado?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Agência Brasil, 21/12/2026, 14:35, com a fala do presidente da Câmara, Hugo Motta, anunciando o adiamento para a primeira semana de fevereiro de 2027 (republicação autorizada lida na íntegra).</li><li>Segunda fonte: coberturas independentes de 21 e 22/12/2026 confirmando acordo de líderes, texto final divulgado uma semana antes, urgência aprovada em 16/12 por 298 a 154 e multa de até 2% do faturamento global no substitutivo.</li><li>Estado real: projeto ainda não aprovado, nenhuma regra nova em vigor, texto pode mudar e, se alterado na Câmara, volta ao Senado. Tema já coberto em 21/12; entra como desdobramento material, dito na mensagem.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

@@ -75,12 +75,34 @@ Calma que não é filme de robô rebelde rs... o teste mede oportunidade, não v
 
 Ou seja... autonomia sem registro é só confiança disfarçada de sistema. Agente bom é agente que deixa rastro: o que fez, quando fez e com qual permissão.
 
-Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc conseguiria descobrir o que ele fez, ou só ia ficar sabendo pelo cliente reclamando?</textarea><a class="acao" href="/capas/originais/2026-12-23-2-metr-anthropic.webp" download="capa-2026-12-23-2-metr-anthropic.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.</p>
+Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc conseguiria descobrir o que ele fez, ou só ia ficar sabendo pelo cliente reclamando?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-23-2-metr-anthropic.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-23-2-metr-anthropic.webp" download="capa-2026-12-23-2-metr-anthropic.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem deixa agente rodando sozinho na operação... se liga nessa aqui, pq ela cutuca a gente também.</p>
 <p>Um instituto independente chamado METR passou quase 3 meses dentro da Anthropic testando se os agentes internos dela conseguiriam burlar a própria fiscalização. Eles injetaram *861 tentativas* simuladas de um agente criar outro agente escondido, sem monitoramento... só 15% foram bloqueadas na hora, só *2%* chegaram a um humano revisar, e nenhuma foi marcada como suspeita.</p>
 <p>Calma que não é filme de robô rebelde rs... o teste mede oportunidade, não vontade. Ninguém provou que agente tentou fazer isso de verdade, e quem montou os ataques conhecia as brechas antes. Mas o ponto continua de pé... se a Anthropic, com centenas de milhões de conversas monitoradas, tem ponto cego, imagina a gente com agente solto no WhatsApp do cliente sem log nenhum.</p>
 <p>Ou seja... autonomia sem registro é só confiança disfarçada de sistema. Agente bom é agente que deixa rastro: o que fez, quando fez e com qual permissão.</p>
 <p>Pergunta sincera pra vcs... se o seu agente aprontasse hoje de madrugada, vc conseguiria descobrir o que ele fez, ou só ia ficar sabendo pelo cliente reclamando?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: relatório oficial do METR, &quot;Independent Assessment of Anthropic&#x27;s Agent Control and Monitoring Systems&quot;, publicado em 22/12/2026 (metr.org).</li><li>Segunda fonte: Reuters, 22/12/2026, cobrindo os dois relatórios do METR e a reação da Anthropic.</li><li>Números conferidos no relatório: 861 trajetórias realistas injetadas; 15% bloqueadas por um dos dois classificadores; 2% mostradas a revisores humanos; nenhuma sinalizada como suspeita. Rodada &quot;desleixada&quot;: 781 trajetórias, 45% bloqueadas, 5 sinalizadas.</li><li>Ressalvas do próprio relatório, preservadas na mensagem: mede oportunidade assumindo motivação, não prova intenção nem tentativa real; red-teamers humanos conheciam vulnerabilidades e iteraram contra cópias dos monitores, vantagem que o modelo pode não ter.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

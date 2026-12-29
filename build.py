@@ -228,6 +228,28 @@ def cta():
 
 COPY_JS = """
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
@@ -258,6 +280,7 @@ def botoes(item):
         btn("Copiar legenda", item["legenda"], "legenda")
     if item["cover"]:
         ext = item["cover"].suffix
+        parts.append(f'<button type="button" data-copy-img="/capas/originais/{item["slug"]}{ext}">Copiar imagem</button>')
         parts.append(f'<a class="acao" href="/capas/originais/{item["slug"]}{ext}" '
                      f'download="capa-{item["slug"]}{ext}">Baixar capa original</a>')
     return f'<div class="acoes">{"".join(parts)}</div>' if parts else ""

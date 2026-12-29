@@ -83,7 +83,7 @@ Pergunta sincera... se o seu cliente puder pedir por voz e o agente resolver soz
 
 Grátis no app Gemini, botão Live, em português. Liberação gradual, alguns recursos pedem configuração ou assinatura.
 
-Agente bom é o que termina depois que vc desliga. O seu termina?</textarea><a class="acao" href="/capas/originais/2026-12-26-2-gemini-live-agente-rollout-chegando.webp" download="capa-2026-12-26-2-gemini-live-agente-rollout-chegando.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem atende cliente por voz ou sonha com agente que termina a tarefa depois que vc desliga... se liga nessa da Google, que tá chegando por aqui.</p>
+Agente bom é o que termina depois que vc desliga. O seu termina?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-26-2-gemini-live-agente-rollout-chegando.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-26-2-gemini-live-agente-rollout-chegando.webp" download="capa-2026-12-26-2-gemini-live-agente-rollout-chegando.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem atende cliente por voz ou sonha com agente que termina a tarefa depois que vc desliga... se liga nessa da Google, que tá chegando por aqui.</p>
 <p>Não é lançamento de hoje, então vou ser direto: o fato oficial é de 14/12, quando a Google transformou o Gemini Live, aquele modo de conversa por voz do app Gemini, num agente que executa tarefa enquanto vc fala. O desdobramento é que a liberação tá chegando ao Brasil, em português, e o sinal concreto é que o e-mail da Google anunciando a função na conta chegou aqui dia 24/12. Rollout gradual, então pode aparecer pra vc hoje ou daqui a uns dias.</p>
 <p>O que ele faz, segundo a Google: várias tarefas em paralelo enquanto a conversa continua, vc interrompe no meio da frase e muda o pedido sem travar o resto, aponta a câmera pra uma pilha de coisas e ele monta lista no Planilhas, compartilha a tela comparando opção e ele organiza num documento. E o ponto que eu mais gostei... vc desliga, bloqueia o celular, e ele termina o trabalho nos apps conectados, Gmail, Agenda, Drive, e te avisa por notificação. Quando vc volta, ele lembra onde parou, se a Memória tiver ligada.</p>
 <p>O concreto: *grátis*, Android e iOS, mais de 70 idiomas incluindo português. Asteriscos da própria Google: compatibilidade e disponibilidade variam, alguns recursos pedem configuração ou assinatura, e ação sensível, tipo enviar e-mail ou mexer em documento compartilhado, pede sua permissão antes. E sendo honesto com vcs: eu ainda não testei na minha conta, então isso aqui é o desenho oficial, não meu veredito.</p>
@@ -93,6 +93,28 @@ Agente bom é o que termina depois que vc desliga. O seu termina?</textarea><a c
 <p>Grátis no app Gemini, botão Live, em português. Liberação gradual, alguns recursos pedem configuração ou assinatura.</p>
 <p>Agente bom é o que termina depois que vc desliga. O seu termina?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: blog oficial do Google em português, publicado 14/12/2026 (blog.google/intl/pt-br/produtos/agente-gemini-live), liberação gradual gratuita Android/iOS, mais de 70 idiomas.</li><li>Segunda fonte: ficha do candidato preparada em 25/12/2026 a partir do post oficial e do e-mail do Google recebido pelo Vanderson em 24/12/2026; cobertura independente do anúncio de 14/12 confirmando tarefas em paralelo, câmera/tela, término após desligar e gerenciador de atividades.</li><li>Conferido: botão Live no app Gemini, permissão antes de ação sensível, memória de onde parou com Memória ligada, asteriscos de compatibilidade/configuração/assinatura.</li><li>Não confirmado: se já liberou na conta do Vanderson (ele não testou); limites de uso do grátis.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

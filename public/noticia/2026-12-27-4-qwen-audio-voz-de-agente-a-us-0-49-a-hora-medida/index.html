@@ -83,7 +83,7 @@ Na simulação de atendimento, saltou de 28% pra 76%.
 
 A armadilha: demora 2,09s pra começar a falar, segundo mais lento de 30.
 
-Cliente perdoa o silêncio se o custo cai pela metade?</textarea><a class="acao" href="/capas/originais/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" download="capa-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs</p>
+Cliente perdoa o silêncio se o custo cai pela metade?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp" download="capa-2026-12-27-4-qwen-audio-voz-de-agente-a-us-0-49-a-hora-medida.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz atendimento por voz ou tá montando agente que fala com cliente... se liga nessa da Alibaba, pq o número é forte e a armadilha também rs</p>
 <p>Não é lançamento novo, vou ser direto: o modelo Qwen Audio 3.1 Realtime Flash existe desde outubro. O que saiu dia 25/12 foi a medição independente da Artificial Analysis, e ela colocou ele como o *mais barato do índice inteiro* de voz pra voz: *US$ 0,49 por hora* de áudio de entrada, menos da metade do concorrente mais barato com nota maior, que custa US$ 1,20. E não é só preço: na simulação de atendimento com uso de ferramentas, ele saltou de 28% pra 76% de uma geração pra outra.</p>
 <p>Só que tem o outro lado, e ele é o tipo de detalhe que mata produto... ele demora *2,09 segundos* pra começar a responder, o segundo mais lento dos 30 modelos medidos. Numa conversa com cliente, dois segundos de silêncio parece que a ligação caiu. Barato que espanta cliente não é barato, é prejuízo com desconto rs</p>
 <p>O concreto do acesso: tá no Alibaba Cloud Model Studio, regiões de Singapura e Pequim, modelo <code>qwen-audio-3.1-realtime-flash</code>, com chamada de ferramenta e busca na web. E atenção: os US$ 0,49 são a régua da medição, calculada num conjunto fixo de perguntas, não é tabela de preço. Sua conta real depende de quanto ele fala de volta. Desempenho em português, ninguém confirmou ainda.</p>
@@ -93,6 +93,28 @@ Cliente perdoa o silêncio se o custo cai pela metade?</textarea><a class="acao"
 <p>A armadilha: demora 2,09s pra começar a falar, segundo mais lento de 30.</p>
 <p>Cliente perdoa o silêncio se o custo cai pela metade?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Artificial Analysis, resultados publicados em 25/12/2026 (índice voz pra voz 84,7, 12º de 30; custo US$ 0,49 por hora de áudio de entrada, menor do índice; τ-Voice 2.0 de 28,0% pra 76,0%; tempo até o primeiro áudio de 2,09s, segundo mais lento).</li><li>Segunda fonte: cobertura de 25-26/12/2026 e documentação de preços da Alibaba lida por terceiros (modelo no ar desde 27/10/2026 no Model Studio, Singapura e Pequim; tabela de Singapura US$ 0,93/US$ 1,87 por milhão de tokens de áudio; contexto de 262.144; US$ 0,49 é régua escalada de conjunto fixo de 40 perguntas, não tabela).</li><li>Conferido: enquadrado como medição nova de modelo existente, nunca como lançamento; próximo modelo com nota maior e API pública custa US$ 1,20/hora na mesma régua.</li><li>Não confirmado: desempenho e latência em português brasileiro; conta real por chamada atendida.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

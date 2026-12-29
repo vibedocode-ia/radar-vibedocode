@@ -85,7 +85,7 @@ O concreto: são 780 GB e precisa de 4 placas GB300 ou 8 H200 pra rodar. Datacen
 
 Pra maioria, a notícia real é a API: US$ 1,40 / US$ 4,40 por milhão de tokens. E o pensamento não desliga, então mede a conta.
 
-Aberto que vc não roda é aberto pra quem?</textarea><a class="acao" href="/capas/originais/2026-12-24-2-glm-5-4-com-pesos-abertos.webp" download="capa-2026-12-24-2-glm-5-4-com-pesos-abertos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem gosta de modelo aberto pra não ficar refém de API... se liga nessa nova da Z.ai.</p>
+Aberto que vc não roda é aberto pra quem?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-24-2-glm-5-4-com-pesos-abertos.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-24-2-glm-5-4-com-pesos-abertos.webp" download="capa-2026-12-24-2-glm-5-4-com-pesos-abertos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem gosta de modelo aberto pra não ficar refém de API... se liga nessa nova da Z.ai.</p>
 <p>Eles soltaram ontem os pesos do GLM-5.4 no Hugging Face, um mês depois do modelo aparecer nos produtos deles. Aberto de verdade, sem pedir aprovação pra baixar.</p>
 <p>Só que aberto não quer dizer que cabe na sua máquina rs... o download é de *780 GB* e as configurações verificadas começam em 4 placas GB300 ou 8 H200, placa de datacenter. Não é 4090 de casa, não é notebook gamer. Pra quase todo mundo aqui, a notícia real não é rodar local.</p>
 <p>A notícia real é a API: *US$ 1,40* por milhão de tokens de entrada e *US$ 4,40* de saída, com contexto de 1 milhão. Só cuidado com uma coisa... o modo de pensamento não desliga, então tarefa simples pode queimar token pensando demais. Testa pequeno e mede a conta antes de colocar em produção.</p>
@@ -96,6 +96,28 @@ Aberto que vc não roda é aberto pra quem?</textarea><a class="acao" href="/cap
 <p>Pra maioria, a notícia real é a API: US$ 1,40 / US$ 4,40 por milhão de tokens. E o pensamento não desliga, então mede a conta.</p>
 <p>Aberto que vc não roda é aberto pra quem?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório oficial <code>zai-org/GLM-5.4</code> no Hugging Face, publicado em 23/12/2026 (modelo lançado nos produtos da Z.ai em 23/11/2026).</li><li>Confirmação: <a href="https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/" rel="noopener" target="_blank">https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/</a> e <a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" rel="noopener" target="_blank">https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23</a></li><li>Números conferidos: 754B parâmetros, checkpoint MXFP8 de 780 GB, setups verificados a partir de 4x GB300 ou 8x H200/B300; API US$ 1,40 entrada / US$ 0,26 cache / US$ 4,40 saída por milhão; contexto de 1.048.576 tokens; licença própria GLM-5.4 com revisão de segurança só para MaaS acima de US$ 1 bilhão de receita; pensamento não pode ser desligado.</li><li>Não confirmado: benchmark independente do modelo completo; a comparação com modelos de 2T a 3T é afirmação da própria Z.ai e não entrou na mensagem.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

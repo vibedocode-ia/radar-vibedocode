@@ -84,6 +84,28 @@ Quem aqui conectaria a Muse com a de um colega de trabalho hoje...e o que vc NUN
 <p>O ponto pra mim é esse...agente deixando de ser só seu e virando rede. Isso resolve coordenação de verdade, mas abre a pergunta que ninguém pode ignorar: quanto da sua vida vc deixa seu agente negociar com o agente dos outros?</p>
 <p>Quem aqui conectaria a Muse com a de um colega de trabalho hoje...e o que vc NUNCA deixaria ela compartilhar?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 9/10 para este grupo: é a ferramenta que o Vanderson e parte do grupo usam, e muda agente pessoal para rede de agentes.</li><li>Fonte primária: Meta Newsroom, &quot;Muse Network: Connect Your Muses and Get More Done Together&quot;, publicado em 21/12/2026 às 20h20 UTC, lido integralmente: <a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/" rel="noopener" target="_blank">https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/</a></li><li>Confirmação independente: 9to5Mac e TestingCatalog em 21/12/2026, conferindo anúncio, aba Network, convite com aceite dos dois lados e espaços privados ou públicos.</li><li>Números e condições conferidos: sem preço novo anunciado; cada pessoa mantém seu Muse, preferências e contexto; dono escolhe com quem conecta e o que compartilha; conversa entre Muses em canal criptografado e acompanhável em tempo real, segundo a Meta; disponibilidade em todo lugar onde o Muse está, liberação gradual; WhatsApp anunciado sem data.</li><li>Não confirmado: quando cada conta brasileira recebe a aba Network e quando chega ao WhatsApp. A mensagem não promete data.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

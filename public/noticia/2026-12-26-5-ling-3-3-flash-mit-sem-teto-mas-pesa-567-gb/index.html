@@ -81,7 +81,7 @@ Me fala uma coisa... quando vc escolhe um modelo aberto pro projeto do cliente, 
 
 O concreto do outro lado: 567 GB de download e 8 placas de datacenter pra rodar com contexto cheio. A licença liberta, o hardware não rs
 
-Vc lê a licença do modelo aberto ou só olha preço e benchmark?</textarea><a class="acao" href="/capas/originais/2026-12-26-5-ling-3-3-flash-mit-sem-teto-mas-pesa-567-gb.webp" download="capa-2026-12-26-5-ling-3-3-flash-mit-sem-teto-mas-pesa-567-gb.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem acompanha modelo aberto pensando em montar serviço em cima... se liga nessa nova da Ant, a empresa do Alipay.</p>
+Vc lê a licença do modelo aberto ou só olha preço e benchmark?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-26-5-ling-3-3-flash-mit-sem-teto-mas-pesa-567-gb.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-26-5-ling-3-3-flash-mit-sem-teto-mas-pesa-567-gb.webp" download="capa-2026-12-26-5-ling-3-3-flash-mit-sem-teto-mas-pesa-567-gb.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem acompanha modelo aberto pensando em montar serviço em cima... se liga nessa nova da Ant, a empresa do Alipay.</p>
 <p>Dia 25/12 a inclusionAI, equipe de IA da Ant, publicou os pesos do Ling-3.3-flash no Hugging Face com licença *MIT*, a mais livre que tem: pode baixar, ajustar e vender o que construir em cima, sem teto de faturamento e sem revisão de segurança escrita nos termos. Isso separa ele de vários concorrentes chineses recentes, que abriram peso com licença própria cheia de condição pra quem revende grande.</p>
 <p>O modelo lê texto, imagem e vídeo e responde em texto, contexto de 1 milhão de tokens, 560 bilhões de parâmetros no total com 25 bilhões ativos por token. Segundo a própria Ant, ele marca 41 no índice de inteligência da Artificial Analysis, 11 pontos acima do anterior da casa. Número da empresa, sem reprodução independente ainda, e o cartão do modelo admite que eles mexeram em tarefas de dois testes de agente antes de medir, então esses dois não dá pra comparar direto com os outros.</p>
 <p>E a armadilha de sempre rs... o download tem *567 GB* e a receita oficial pra rodar com contexto cheio pede 8 placas H200 ou B200, ou 4 GB300. Placa de datacenter, não PC de casa. A licença MIT tira a barreira jurídica, a conta do hardware continua inteira.</p>
@@ -90,6 +90,28 @@ Vc lê a licença do modelo aberto ou só olha preço e benchmark?</textarea><a 
 <p>O concreto do outro lado: 567 GB de download e 8 placas de datacenter pra rodar com contexto cheio. A licença liberta, o hardware não rs</p>
 <p>Vc lê a licença do modelo aberto ou só olha preço e benchmark?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: cartão do modelo inclusionAI/Ling-3.3-flash no Hugging Face, repositório criado 24/12 e cartão publicado 25/12/2026, licença MIT, 560B total/25B ativos, texto+imagem+vídeo, contexto de 1 milhão.</li><li>Segunda fonte: cobertura de 25-26/12/2026 lendo cartão e receitas de serving (567 GB em 53 arquivos, 8x H200/B200 ou 4x GB300 pro contexto cheio, índice 41 atribuído à Ant/Artificial Analysis, testes SkillsBench e Toolathlon alterados pela própria equipe).</li><li>Conferido: MIT sem teto de faturamento nos termos publicados; sem versão menor.</li><li>Não confirmado: benchmarks independentes; preço de API oficial (fontes divergem, não entrou na mensagem); desempenho em português.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

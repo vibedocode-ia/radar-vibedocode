@@ -83,7 +83,7 @@ A armadilha: o custo por tarefa subiu de US$ 0,35 pra US$ 0,42. Acertar mais gas
 
 Antes de trocar de modelo, arruma a bancada em volta dele.
 
-No seu fluxo, o gargalo é o modelo ou o entorno?</textarea><a class="acao" href="/capas/originais/2026-12-25-4-mistral-vibe-mesmo-modelo-e-11-pontos.webp" download="capa-2026-12-25-4-mistral-vibe-mesmo-modelo-e-11-pontos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem programa com agente e vive trocando de modelo achando que o problema é o modelo... se liga nesse desdobramento da Mistral.</p>
+No seu fluxo, o gargalo é o modelo ou o entorno?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-25-4-mistral-vibe-mesmo-modelo-e-11-pontos.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-25-4-mistral-vibe-mesmo-modelo-e-11-pontos.webp" download="capa-2026-12-25-4-mistral-vibe-mesmo-modelo-e-11-pontos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem programa com agente e vive trocando de modelo achando que o problema é o modelo... se liga nesse desdobramento da Mistral.</p>
 <p>Uma semana depois de lançar o Mistral 5, eles trocaram o harness do Vibe, que é o software em volta do modelo: como ele chama ferramenta, organiza tarefa, corrige rota. Sem anunciar troca de peso nenhum, o Nano pulou de *31 pra 42* e o Flash de 43 pra 47 no índice de agente de código da Artificial Analysis.</p>
 <p>Ou seja... o mesmo cérebro, com uma bancada melhor em volta, entregou 11 pontos a mais. Isso aqui é a prova prática do que a gente fala no grupo: contexto, ferramenta, validação e fluxo valem tanto quanto o modelo.</p>
 <p>Mas tem custo escondido, como sempre rs... na medição da Artificial Analysis, o Nano ficou mais caro por tarefa, de US$ 0,35 pra *US$ 0,42*, gastando mais token pra acertar mais. O Flash foi o contrário e barateou um pouco. E a Mistral não publicou o que exatamente mudou no harness, então não dá pra copiar a receita ainda.</p>
@@ -93,6 +93,28 @@ No seu fluxo, o gargalo é o modelo ou o entorno?</textarea><a class="acao" href
 <p>Antes de trocar de modelo, arruma a bancada em volta dele.</p>
 <p>No seu fluxo, o gargalo é o modelo ou o entorno?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: post oficial da Mistral AI no X, 24/12/2026 às 14:56 UTC (&quot;Nano: 31 → 42, Flash: 43 → 47&quot;); Artificial Analysis Coding Agent Index v2.1.</li><li>Segunda fonte: i10X e Neural Brew, 24-25/12/2026.</li><li>Conferido: sem troca de pesos anunciada; Nano 31 para 42, Flash 43 para 47; custo Nano US$ 0,35 para US$ 0,42 por tarefa e 17,6M para 23,2M tokens (Artificial Analysis); Flash US$ 0,67 para US$ 0,63.</li><li>Não confirmado: quais mudanças do harness causaram o ganho (Mistral não publicou); se a release v3.2.9 do cliente aberto, de 23/12, é o harness avaliado.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

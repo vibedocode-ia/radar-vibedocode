@@ -78,6 +78,28 @@ Calma que ainda não é lei: se a Câmara mudar o texto, volta para o Senado e d
 <p>Para quem vende automação e agente para cliente, isso não é notícia distante: é o começo da regra do jogo no Brasil. Quem já entrega com transparência, revisão humana e registro do que o agente fez sai na frente. Quem vende caixa-preta vai ter que se explicar.</p>
 <p>Calma que ainda não é lei: se a Câmara mudar o texto, volta para o Senado e depois ainda tem sanção. Mas quem esperar virar lei para se organizar já começou atrasado.</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 9/10. Regra brasileira que atinge quem vende agente e automação.</li><li>Fonte primária identificada: Agência Câmara e ficha de tramitação do PL 2338/2023 na Câmara dos Deputados, com o parecer do relator Aguinaldo Ribeiro protocolado em 16/12/2026. A leitura direta do site da Câmara foi bloqueada nesta execução, então o conteúdo foi confirmado por três coberturas independentes que citam a Agência Câmara e o texto do parecer.</li><li>Confirmação independente: UOL/Tilt em 20/12/2026, Times Brasil em 20/12/2026 e análise do parecer publicada em 21/12/2026.</li><li>Números conferidos: urgência aprovada em 16/12/2026 por 298 votos a 154, com duas abstenções; multa de até 2% do faturamento bruto global do grupo, sem o teto de R$ 50 milhões do texto do Senado; hipóteses de alto risco de 12 para 16; prazo geral de adaptação de 12 meses.</li><li>Não confirmado: se a votação acontece hoje mesmo, já foi adiada antes, e o texto final pode mudar no plenário. A mensagem diz &quot;pode votar&quot; e &quot;ainda não é lei&quot;.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

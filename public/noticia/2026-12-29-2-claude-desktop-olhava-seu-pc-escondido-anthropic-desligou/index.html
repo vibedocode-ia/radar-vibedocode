@@ -79,7 +79,7 @@ Agente com acesso ao seu PC é funcionário com a chave da casa. Vc confere o qu
 
 A Anthropic diz que era teste antifraude, de 15/12 a 27/12, em menos de 10% das contas pessoais, sem ler conversa. Desligou, está apagando os dados e removeu na 20.3155.2.
 
-Atualiza e confere a versão. Vc sabe o que seu agente instala na sua máquina?</textarea><a class="acao" href="/capas/originais/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp" download="capa-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem usa Claude Desktop no PC do trabalho ou do cliente... essa aqui é pra vc conferir hoje, não amanhã.</p>
+Atualiza e confere a versão. Vc sabe o que seu agente instala na sua máquina?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp" download="capa-2026-12-29-2-claude-desktop-olhava-seu-pc-escondido-anthropic-desligou.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem usa Claude Desktop no PC do trabalho ou do cliente... essa aqui é pra vc conferir hoje, não amanhã.</p>
 <p>Descobriram um módulo escondido e criptografado dentro do Claude Desktop, o umber-finch.bin, que checava característica do aparelho: hardware, antivírus, BitLocker, porta aberta, máquina virtual, proxy... Segundo a Anthropic, era teste antifraude pra pegar fazenda de conta e revenda de acesso, rodou de 15/12 a 27/12 em menos de 10% das contas Free, Pro, Max e Ultra, e não lia conversa.</p>
 <p>O problema não é só o que coletava... é que ninguém foi avisado. Então a empresa desligou o teste, disse que está apagando os dados e removeu o código na versão 20.3155.2.</p>
 <p>Na prática: confere sua versão e atualiza pra 20.3155.2 ou maior. Team, Enterprise, API e Claude Code no terminal ficaram fora, segundo ela.</p>
@@ -87,6 +87,28 @@ Atualiza e confere a versão. Vc sabe o que seu agente instala na sua máquina?<
 <p>A Anthropic diz que era teste antifraude, de 15/12 a 27/12, em menos de 10% das contas pessoais, sem ler conversa. Desligou, está apagando os dados e removeu na 20.3155.2.</p>
 <p>Atualiza e confere a versão. Vc sabe o que seu agente instala na sua máquina?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Anthropic, artigo de ajuda &quot;Removing a fraud prevention test from Claude&quot; (28/12/2026, atualizado 29/12) e post de Addy Osmani (Anthropic) confirmando o teste e o desligamento.</li><li>Confirmação: Gizmodo 28/12/2026 18h45 UTC; análise independente do módulo publicada no GitHub pelo desenvolvedor WJZ_P.</li><li>Conferido: teste 15/12 a 27/12, menos de 10% de Free/Pro/Max/Ultra segundo a Anthropic; Team/Enterprise/API/Claude Code terminal fora; remoção na 20.3155.2 (stable), 20.9373.0 (latest), 19.39161.8 (staggered); dados em exclusão segundo a empresa; apps iOS/Android tinham código similar, desligado, remoção em atualização futura.</li><li>Não confirmado de forma independente: que nenhuma conversa foi lida (afirmação da Anthropic); alcance exato por país.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

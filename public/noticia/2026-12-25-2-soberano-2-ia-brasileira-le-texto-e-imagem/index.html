@@ -83,7 +83,7 @@ Vem com transcrição que reconhece sotaque brasileiro e modelo de segurança pr
 
 A armadilha: não é aberto ao público. Acesso em jan/2027 só pra órgão contratante, e os números são do próprio governo, sem teste independente.
 
-IA soberana vira exigência de edital?</textarea><a class="acao" href="/capas/originais/2026-12-25-2-soberano-2-ia-brasileira-le-texto-e-imagem.webp" download="capa-2026-12-25-2-soberano-2-ia-brasileira-le-texto-e-imagem.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem atende órgão público ou sonha com IA rodando em português de verdade... se liga nessa nova do Governo do Piauí.</p>
+IA soberana vira exigência de edital?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-25-2-soberano-2-ia-brasileira-le-texto-e-imagem.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-25-2-soberano-2-ia-brasileira-le-texto-e-imagem.webp" download="capa-2026-12-25-2-soberano-2-ia-brasileira-le-texto-e-imagem.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem atende órgão público ou sonha com IA rodando em português de verdade... se liga nessa nova do Governo do Piauí.</p>
 <p>Amanhã, sábado 26/12, às 9h segundo o governo, em live no Instagram e no YouTube, eles lançam o Soberano 2, nova geração do projeto SoberanIA. Agora o modelo é multimodal, ou seja, lê texto e imagem na mesma consulta, e a janela de contexto pulou de 32 mil pra *256 mil tokens*. Dá pra analisar documento longo e cruzar informação sem picotar tudo.</p>
 <p>Vem junto o Soberano ASR 2, que transcreve voz em português reconhecendo sotaque brasileiro, e o Curupira, modelo de segurança pra identificar conteúdo nocivo. Segundo o governo, a base de dados em português, a Lusofonia, chegou a 764,4 bilhões de tokens e já são 227 pedidos de órgãos interessados.</p>
 <p>Agora a parte que ninguém pode pular... isso *não é aberto pro público*. O acesso em janeiro de 2027 é pra órgão contratante, por chat e API. E todos os números são do próprio governo, sem teste independente comparando com os modelos grandes ainda. Então nada de sair prometendo pro cliente que a IA brasileira já resolve tudo rs</p>
@@ -93,6 +93,28 @@ IA soberana vira exigência de edital?</textarea><a class="acao" href="/capas/or
 <p>A armadilha: não é aberto ao público. Acesso em jan/2027 só pra órgão contratante, e os números são do próprio governo, sem teste independente.</p>
 <p>IA soberana vira exigência de edital?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Governo do Piauí, pi.gov.br, anúncio do lançamento de sábado 26/12 às 9h em live no Instagram e YouTube (página lida em 25/12; a data de publicação não aparece no texto extraído).</li><li>Segunda fonte: Hora Piauí e Maranhão da Gente, 24/12/2026, reproduzindo o anúncio; The Vibing News, 23/12/2026.</li><li>Conferido: multimodal texto+imagem, contexto 32 mil para 256 mil tokens, Lusofonia 573 para 764,4 bilhões de tokens (número do governo), ASR 2 com sotaques, Curupira, acesso a órgãos contratantes em jan/2027 por chat e API, cerca de 70 pesquisadores, execução DeepWin, 227 solicitações de órgãos.</li><li>Divergência registrada: veículos secundários dizem live às 10h e anúncio em 23 ou 24/12; vale o horário da fonte primária, 9h. Sem benchmark independente.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

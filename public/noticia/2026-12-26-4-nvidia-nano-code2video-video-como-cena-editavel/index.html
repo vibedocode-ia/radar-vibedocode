@@ -81,7 +81,7 @@ Pergunta que obriga pensar... no seu fluxo de vídeo, quanto do custo é gerar d
 
 A armadilha tá no concreto: a demo de 40s custou US$ 4.518 em modelo, fora 731 horas de GPU. É prévia de pesquisa, não produto.
 
-Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</textarea><a class="acao" href="/capas/originais/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" download="capa-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.</p>
+Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp" download="capa-2026-12-26-4-nvidia-nano-code2video-video-como-cena-editavel.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz vídeo com IA e sofre pq gerou, não gostou de um detalhe e tem que gerar tudo de novo... se liga nessa nova da NVIDIA.</p>
 <p>Dia 24/12 a NVIDIA Research soltou código aberto, licença Apache 2.0, do nano-code2video. A ideia inverte o caminho: em vez de gerar pixel de vídeo, agentes escrevem código que monta a cena 3D no Blender, objeto, luz, câmera, física, som, e o render sai dessa cena. O resultado não é um vídeo morto, é um projeto editável: troca o objeto, muda a luz, move a câmera e renderiza de novo, sem regenerar o filme inteiro.</p>
 <p>Agora o concreto, pq aqui mora a armadilha rs... a demonstração deles, um filme de rali de 40 segundos, consumiu 515 agentes, 6,28 bilhões de tokens e *US$ 4.518,60* só de custo de modelo, fora as 731 horas de GPU. O harness completo, que coordena vários agentes, pede cluster Linux com Slurm, Blender 4.5, 4 placas CUDA no exemplo completo e login pago de Codex e Claude Code. É prévia de pesquisa v0.1.0, e a própria NVIDIA avisa que os filmes de vitrine não saíram de uma rodada única sem supervisão e usam material que não tá no código público.</p>
 <p>Pra testar sem torrar dinheiro: no repositório NVlabs/nanolize no GitHub, começa pela skill avulsa, que guia um agente só a montar cena procedural, e deixa o harness de cluster pra depois. E coloca limite de gasto na conta do modelo antes, pq o harness não tem teto de orçamento próprio.</p>
@@ -90,6 +90,28 @@ Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</textarea><a cl
 <p>A armadilha tá no concreto: a demo de 40s custou US$ 4.518 em modelo, fora 731 horas de GPU. É prévia de pesquisa, não produto.</p>
 <p>Vídeo editável ou vídeo descartável, qual cabe no seu fluxo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório oficial NVlabs/nanolize no GitHub, licença Apache 2.0, skill de agente único e harness multiagente com Blender em cluster Slurm, exemplo completo com 4 GPUs CUDA e sessões pagas de modelo.</li><li>Segunda fonte: cobertura de 24-25/12/2026 lendo o repositório (prévia v0.1.0 de 24/12, demo Rally in the Rain 40s, 515 agentes, 6.281 milhões de tokens, US$ 4.518,60 de custo de modelo sem GPU, 731,30 horas de GPU, filmes de vitrine sem rodada única desacompanhada e com material fora do código público).</li><li>Conferido: cena Blender editável como entregável, Blender 4.5 LTS, sem teto de orçamento próprio no harness.</li><li>Não confirmado: qualidade visual reproduzível só com o código público; custo de uma cena simples de cliente.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

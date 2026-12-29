@@ -81,7 +81,7 @@ Não é invasor de fora. É acesso demais pra gente de dentro.
 
 Correção já saiu: 2.50.19, 3.7.5 ou 3.8.1, conforme a linha. E se alguém não confiável tinha acesso, troca o segredo depois.
 
-Vc sabe qual versão tá rodando no cliente?</textarea><a class="acao" href="/capas/originais/2026-12-28-3-n8n-vazava-segredo-do-servidor-correcao-ja-saiu.webp" download="capa-2026-12-28-3-n8n-vazava-segredo-do-servidor-correcao-ja-saiu.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem roda n8n pra cliente...para um minuto e confere isso aqui, pq é sério.</p>
+Vc sabe qual versão tá rodando no cliente?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-28-3-n8n-vazava-segredo-do-servidor-correcao-ja-saiu.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-28-3-n8n-vazava-segredo-do-servidor-correcao-ja-saiu.webp" download="capa-2026-12-28-3-n8n-vazava-segredo-do-servidor-correcao-ja-saiu.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem roda n8n pra cliente...para um minuto e confere isso aqui, pq é sério.</p>
 <p>Saiu dia 24/12 o registro de uma falha no n8n, a CVE-2026-159204. Quatro nós de IA (NVIDIA, Azure AI Foundry, Custom Endpoint e Custom Model Endpoint) pulavam duas proteções e mandavam o segredo guardado no servidor junto na requisição.</p>
 <p>Ou seja... um usuário logado, com permissão de criar credencial e rodar workflow, apontava o endereço pra um servidor dele e recebia o segredo do host. Não é invasor de fora, é gente de dentro com acesso demais.</p>
 <p>O concreto: a correção já saiu. Atualiza pra 2.50.19, 3.7.5 ou 3.8.1, conforme a sua linha. E se alguém que vc não confia 100% tinha esse acesso, troca o segredo depois de atualizar, pq atualizar não des-vaza o que já saiu rs</p>
@@ -90,6 +90,28 @@ Vc sabe qual versão tá rodando no cliente?</textarea><a class="acao" href="/ca
 <p>Correção já saiu: 2.50.19, 3.7.5 ou 3.8.1, conforme a linha. E se alguém não confiável tinha acesso, troca o segredo depois.</p>
 <p>Vc sabe qual versão tá rodando no cliente?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: registro CVE-2026-159204 publicado em 24/12/2026 (VulnCheck como CNA, CVSS 4.0 de 7,1): n8n antes de 2.50.19, 3.x antes de 3.7.5 e 3.8.0 antes de 3.8.1; nós NVIDIA, Azure AI Foundry, Custom Endpoint e Custom Model Endpoint pulavam as proteções withoutHostEnvHeaders e getOpenAiClientIdentity; usuário autenticado que cria credencial e roda workflow podia apontar a base URL pra servidor próprio e receber segredos OPENAI_CUSTOM_HEADERS e identificadores de organização/projeto.</li><li>Segunda fonte: cobertura de 24-26/12/2026 lendo o registro e os commits de correção (versões corrigidas por linha, necessidade de rotacionar o segredo se houve usuário não confiável, sem exploração conhecida no registro).</li><li>Conferido: exige acesso interno com duas permissões, mensagem diz isso; não é invasão externa.</li><li>Não confirmado: exploração real em instâncias; se a instância de cada um guarda segredo nesse cabeçalho.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

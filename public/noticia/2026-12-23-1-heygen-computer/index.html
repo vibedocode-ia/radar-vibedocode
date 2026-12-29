@@ -95,7 +95,7 @@ Aqui no VibeDoCode a gente testa essas novidades do jeito que importa: quanto cu
 
 Quer acompanhar esse tipo de leitura todo dia, sem hype e com o pé na operação? Entra no grupo gratuito do WhatsApp, o link tá na bio. E me conta nos comentários: vc entregaria o vídeo do seu cliente pra um agente editar sozinho?
 
-#VibeDoCode #InteligenciaArtificial #AgentesDeIA #VideoComIA #Automacao</textarea><a class="acao" href="/capas/originais/2026-12-23-1-heygen-computer.webp" download="capa-2026-12-23-1-heygen-computer.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz vídeo pra cliente, pra rede social ou pra vender... se liga nessa nova da HeyGen.</p>
+#VibeDoCode #InteligenciaArtificial #AgentesDeIA #VideoComIA #Automacao</textarea><button type="button" data-copy-img="/capas/originais/2026-12-23-1-heygen-computer.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-23-1-heygen-computer.webp" download="capa-2026-12-23-1-heygen-computer.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem faz vídeo pra cliente, pra rede social ou pra vender... se liga nessa nova da HeyGen.</p>
 <p>Eles lançaram o HeyGen Computer... ou seja, vc conecta o HeyGen no ChatGPT, no Claude ou no Cursor e pede o vídeo direto no chat. O agente monta, edita, coloca legenda e devolve pronto, sem vc abrir editor nenhum rs</p>
 <p>E não é um modelinho só não... tem Seedance 2.6, Kling 4.5, Veo 3.1, Muse Video 2 e o Avatar 6 pra quem usa apresentador. Os arquivos e o projeto ficam salvos num espaço próprio, então na próxima conversa ele não começa do zero.</p>
 <p>Agora a parte que ninguém conta no anúncio... crédito. Na calculadora da própria HeyGen, um clipe de 5 segundos sai por *61 créditos*. O plano Creator custa US$ 29/mês e vem com 600 créditos... ou seja, se gastar tudo nisso, são uns 9 clipezinhos no mês. E pelo MCP ainda não aparece o preço antes de gerar, então pede o plano primeiro e testa pequeno, senão o crédito evapora sem vc ver rsrs</p>
@@ -111,6 +111,28 @@ Quer acompanhar esse tipo de leitura todo dia, sem hype e com o pé na operaçã
 <p>Quer acompanhar esse tipo de leitura todo dia, sem hype e com o pé na operação? Entra no grupo gratuito do WhatsApp, o link tá na bio. E me conta nos comentários: vc entregaria o vídeo do seu cliente pra um agente editar sozinho?</p>
 <p>#VibeDoCode #InteligenciaArtificial #AgentesDeIA #VideoComIA #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: página oficial do produto (heygen.com/heygen-computer) e artigo oficial de ajuda &quot;What Is HeyGen Computer (HeyGen MCP) and How to Use It&quot;, atualizado em 22/12/2026. Lançamento em 22/12/2026 confirmado por cobertura independente do mesmo dia.</li><li>Segunda fonte: cobertura independente de 22/12/2026 (Views &amp; Prompts; Bottle Rocket Content) confirmando lançamento, modelos e créditos.</li><li>Números conferidos na fonte primária: calculadora oficial mostra 61 créditos por clipe de 5s; Creator com 600 créditos rende cerca de 9 clipes nessa configuração; Pro com 1.000 créditos, cerca de 16. Preço Creator US$ 29/mês confirmado na cobertura e na página de preços citada.</li><li>Modelos listados na página oficial: Seedance 2.6, Kling 4.5, Muse Video 2, MAGI-2, HappyWan, Veo 3.1, HeyGen Video 1 e Avatar 6. Modelos e resoluções variam por plano.</li><li>Não confirmado / divergência: a página do produto cita Muse entre os agentes conectáveis, mas o artigo oficial de ajuda lista como suportados ChatGPT, Claude, Codex, Cursor, Gemini CLI, Grok, Lovable, Manus e Superhuman, sem Muse. A mensagem não promete Muse. O artigo de ajuda também diz que ainda não há estimativa de créditos antes de gerar pelo MCP, embora a página do produto tenha calculadora. A configuração exata do clipe de 61 créditos (modelo/resolução padrão da calculadora) não é nomeada na página; por isso a mensagem não atribui modelo nem resolução ao número.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

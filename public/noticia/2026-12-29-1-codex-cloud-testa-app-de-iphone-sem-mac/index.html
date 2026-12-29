@@ -93,7 +93,7 @@ Pra quem vende sistema, isso é ferramenta de reunião: prototipa na frente do c
 
 Vc já perdeu projeto pq o cliente pediu iPhone e vc não tinha Mac? Conta aqui embaixo e entra no grupo gratuito do VibeDoCode pelo link da bio pra debater com a galera que constrói de verdade: https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2
 
-#VibeDoCode #InteligenciaArtificial #Codex #AppIOS #AgentesDeIA</textarea><a class="acao" href="/capas/originais/2026-12-29-1-codex-cloud-testa-app-de-iphone-sem-mac.webp" download="capa-2026-12-29-1-codex-cloud-testa-app-de-iphone-sem-mac.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem já desistiu de fazer app pra iPhone pq não tem Mac... se liga nessa nova da OpenAI.</p>
+#VibeDoCode #InteligenciaArtificial #Codex #AppIOS #AgentesDeIA</textarea><button type="button" data-copy-img="/capas/originais/2026-12-29-1-codex-cloud-testa-app-de-iphone-sem-mac.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-29-1-codex-cloud-testa-app-de-iphone-sem-mac.webp" download="capa-2026-12-29-1-codex-cloud-testa-app-de-iphone-sem-mac.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem já desistiu de fazer app pra iPhone pq não tem Mac... se liga nessa nova da OpenAI.</p>
 <p>O Codex Cloud agora mostra a prévia do app de iPhone/iPad funcionando do lado da conversa. Vc descreve o app, testa tocando na prévia, pede o ajuste e testa de novo... tudo pelo celular ou pelo navegador, sem montar Xcode.</p>
 <p>Onde acessa: abre o Codex no ChatGPT, escolhe um ambiente cloud, descreve o app e pede a prévia. Vale pra Plus, Pro e Business com acesso ao Codex Cloud. Grátis não entra rs</p>
 <p>Agora a letra miúda, pq notícia vazia não adianta: a prévia roda no navegador e cobre só parte do SwiftUI. Pra transformar em app de verdade, assinado e instalado, ainda precisa de Mac com Xcode. Ou seja... a barreira de testar caiu, a de publicar continua de pé.</p>
@@ -108,6 +108,28 @@ Vc já perdeu projeto pq o cliente pediu iPhone e vc não tinha Mac? Conta aqui 
 <p>Vc já perdeu projeto pq o cliente pediu iPhone e vc não tinha Mac? Conta aqui embaixo e entra no grupo gratuito do VibeDoCode pelo link da bio pra debater com a galera que constrói de verdade: <a href="https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2" rel="noopener" target="_blank">https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2</a></p>
 <p>#VibeDoCode #InteligenciaArtificial #Codex #AppIOS #AgentesDeIA</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: OpenAI Developers (@OpenAIDevs) no X, 28/12/2026, citada integralmente; documento de suporte da OpenAI sobre limites da prévia.</li><li>Confirmação: 9to5Mac 28/12/2026 e SiliconANGLE 28/12/2026.</li><li>Conferido: Plus/Pro/Business com Codex Cloud; prévia no navegador, subconjunto de SwiftUI; instalar/assinar pede Mac + Xcode; Android e Apple Watch sem prévia.</li><li>Não confirmado: lista exata do que do SwiftUI fica fora; disponibilidade por país, incluindo Brasil, não detalhada nas fontes lidas.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

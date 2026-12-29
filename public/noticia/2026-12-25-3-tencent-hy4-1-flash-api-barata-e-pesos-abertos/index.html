@@ -83,7 +83,7 @@ O concreto do &quot;aberto&quot;: download de 215 GB na versão comprimida e 4 a
 
 Pra maioria, a notícia é margem em tarefa repetitiva de agente.
 
-Quanto da sua conta é tarefa simples?</textarea><a class="acao" href="/capas/originais/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp" download="capa-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem roda agente em volume e sente a conta de token no fim do mês... se liga nessa nova da Tencent.</p>
+Quanto da sua conta é tarefa simples?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp" download="capa-2026-12-25-3-tencent-hy4-1-flash-api-barata-e-pesos-abertos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem roda agente em volume e sente a conta de token no fim do mês... se liga nessa nova da Tencent.</p>
 <p>Eles soltaram ontem os pesos abertos do Hy4.1 flash: modelo que lê texto e imagem, contexto de *1 milhão de tokens*, 220 bilhões de parâmetros no total mas só uns 12 bilhões ativos por token. É a versão leve da família deles, feita pra custar pouco.</p>
 <p>O concreto que importa: no OpenRouter ele tá em promoção de lançamento a *US$ 0,035* por milhão de tokens de entrada e *US$ 0,14* de saída, metade do preço de tabela de US$ 0,07 / US$ 0,281. Pra tarefa repetitiva de agente, triagem, resumo e classificação em volume, isso muda a margem.</p>
 <p>Agora a armadilha do &quot;aberto&quot; rs... o download completo tem uns 440 GB e a versão comprimida INT4 uns 215 GB. Rodar por conta própria pede de 4 a 8 placas de datacenter. Não cabe no PC de casa. E a licença é própria da Tencent, não é Apache, com restrição pra quem hospeda modelo grande pra terceiros.</p>
@@ -93,6 +93,28 @@ Quanto da sua conta é tarefa simples?</textarea><a class="acao" href="/capas/or
 <p>Pra maioria, a notícia é margem em tarefa repetitiva de agente.</p>
 <p>Quanto da sua conta é tarefa simples?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: model cards oficiais da Tencent no Hugging Face (tencent/Hy4.1-flash e INT4) e página do modelo no OpenRouter, lançamento 24/12/2026.</li><li>Segunda fonte: Fresh Synapse e i10X, 24-25/12/2026, lendo model card, licença e preços ao vivo do OpenRouter.</li><li>Conferido: 220B total, cerca de 12B ativos, contexto 1.048.576 tokens, texto+imagem, BF16 cerca de 440 GB, INT4 cerca de 215 GB, 4 a 8 GPUs de datacenter nas receitas verificadas, OpenRouter US$ 0,035/US$ 0,1405 com desconto de lançamento de 50% sobre tabela US$ 0,07/US$ 0,281, licença Tencent Hy 1.0 (não Apache) com restrição a grandes hospedeiros.</li><li>Não confirmado: benchmark independente consolidado; desempenho em português.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

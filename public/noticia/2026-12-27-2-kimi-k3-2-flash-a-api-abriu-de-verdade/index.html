@@ -85,7 +85,7 @@ US$ 0,30 / US$ 1,20 por milhão, contexto de 1 milhão e cache de leitura a US$ 
 
 A armadilha: raciocina sempre no máximo por padrão, e pensamento entra na conta. Mede custo por tarefa, não por milhão.
 
-Vc sabe quanto custa uma tarefa do seu agente?</textarea><a class="acao" href="/capas/originais/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp" download="capa-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem monta agente e vive caçando modelo executor barato sem virar refém de preço... se liga nessa nova da Moonshot.</p>
+Vc sabe quanto custa uma tarefa do seu agente?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp" download="capa-2026-12-27-2-kimi-k3-2-flash-a-api-abriu-de-verdade.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem monta agente e vive caçando modelo executor barato sem virar refém de preço... se liga nessa nova da Moonshot.</p>
 <p>Desdobramento direto do que a gente viu aqui dia 22/12: na época o Kimi K3.2 Flash tinha preço anunciado, mas API fechada e peso fechado. Dia 25/12 isso mudou... a API abriu no OpenRouter, servida pela própria Moonshot, e agora dá pra chamar de verdade, não só olhar a vitrine rs</p>
 <p>O concreto: *US$ 0,30* por milhão de tokens de entrada e *US$ 1,20* de saída, contexto de 1 milhão, lê texto, imagem e vídeo. E o número que mais me chamou atenção: cache de leitura a *US$ 0,006* por milhão. Ou seja, aquele contexto repetido que todo agente carrega, instrução do cliente, regra do atendimento, base fixa, relê quase de graça depois da primeira vez.</p>
 <p>Agora a armadilha, pq sempre tem... ele raciocina sempre, no esforço máximo por padrão, e token de pensamento entra na conta de saída. Então modelo barato por milhão pode sair caro por tarefa se vc deixar ele pensar demais em coisa simples. Fora isso: na plataforma direta da Moonshot continua &quot;fala com vendas&quot;, o caminho aberto hoje é o OpenRouter, com um provedor só atrás.</p>
@@ -96,6 +96,28 @@ Vc sabe quanto custa uma tarefa do seu agente?</textarea><a class="acao" href="/
 <p>A armadilha: raciocina sempre no máximo por padrão, e pensamento entra na conta. Mede custo por tarefa, não por milhão.</p>
 <p>Vc sabe quanto custa uma tarefa do seu agente?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: listagem oficial do OpenRouter, modelo moonshotai/kimi-k3.2-flash, lançado em 25/12/2026, provedor único Moonshot AI, US$ 0,30/US$ 1,20 por milhão, cache de leitura US$ 0,006, contexto de 1.048.576 tokens.</li><li>Segunda fonte: cobertura de 25-26/12/2026 conferindo OpenRouter e plataforma Moonshot (direto continua &quot;contact sales&quot;, raciocínio sempre ligado no máximo por padrão, temperature/top_p recusados, escolha forçada de ferramenta sem suporte com raciocínio ligado, vídeo só em base64, sem rota zero-retention no OpenRouter, taxa de 5,5% na compra de crédito do OpenRouter).</li><li>Conferido: desdobramento material do item de 22/12/2026, quando API e pesos estavam fechados; pesos seguem fechados.</li><li>Não confirmado: desempenho em português e custo por tarefa no fluxo de cada um; índice 44 da Artificial Analysis citado só na ficha, não na mensagem.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

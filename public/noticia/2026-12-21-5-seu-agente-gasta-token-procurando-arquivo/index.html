@@ -84,6 +84,28 @@ E aí...no projeto de vcs o agente gasta mais token pensando ou procurando arqui
 <p>A ideia por trás continua valendo ouro: boa parte do custo do agente não é pensar, é procurar. Mas ferramenta pra economizar token que custa US$ 898/mês só faz sentido pra equipe grande.</p>
 <p>E aí...no projeto de vcs o agente gasta mais token pensando ou procurando arquivo?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 7/10. Custo de token é dor diária de quem programa com agente, mas a infraestrutura compartilhada limita o uso pequeno.</li><li>Fonte primária: blog do Google Cloud, &quot;Reduce your AI spend and accelerate coding agent development with Spanner Graph&quot;, 18/12/2026 segundo a cobertura que leu o post, com repositório oficial cloudspannerecosystem/spannercg no GitHub sob licença MIT.</li><li>Confirmação independente: três coberturas técnicas de 20 e 21/12/2026 conferindo o post do Google e o README do repositório, incluindo uma com teste próprio que encontrou economia menor que a anunciada.</li><li>Números conferidos: segundo o Google, até 50% menos tokens e até 65% menos chamadas de ferramenta em testes internos A/B em repositórios abertos. São tetos de teste da própria empresa, sem metodologia completa publicada. Teste independente de 20/12/2026 (5 perguntas, 2 repositórios menores, Claude Sonnet 5.5) achou o contrário: mediana de 8% a 24% mais tokens com o grafo, com menos chamadas em pergunta de cadeia de chamadas.</li><li>Concreto traduzido em 21/12/2026 (correção pós-regra &quot;notícia vazia não adianta&quot;): versão compartilhada exige instância Spanner Enterprise com autoscale de 1 a 3 nós; preço oficial Google Cloud em us-central1 é US$ 1,23 por nó-hora, ou seja ~US$ 897,90/mês por nó em 730h, fora armazenamento (~US$ 0,30/GiB-mês SSD). Teste local é grátis via Spanner Omni Developer no Docker (licença não-produção/não-comercial; Google fala em 90 dias, doc do Omni diz que servidor único de até 4 vCPUs não expira). Requer Node.js 22.16+. Plugins para Claude Code, Codex e Antigravity; CLI npm @google-cloud/spannercg; instalador detecta também Cursor, opencode, Hermes Agent, Gemini CLI e Kiro. Licença MIT, derivado do CodeGraph.</li><li>Não confirmado: economia real em projeto brasileiro típico. A mensagem manda testar local e medir antes de qualquer instância paga.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

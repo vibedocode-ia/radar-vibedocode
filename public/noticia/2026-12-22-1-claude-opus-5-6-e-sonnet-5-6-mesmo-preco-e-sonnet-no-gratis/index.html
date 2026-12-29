@@ -93,7 +93,7 @@ Modelo forte mais acessível de um lado, empresa decidindo o que vc pode pesquis
 
 Quer esse radar todo dia, traduzido pra quem opera IA em negócio de verdade? Entra no grupo gratuito do WhatsApp do VibeDoCode, link na bio.
 
-#VibeDoCode #Claude #AgentesDeIA #InteligenciaArtificial #Automacao</textarea><a class="acao" href="/capas/originais/2026-12-22-1-claude-opus-5-6-e-sonnet-5-6-mesmo-preco-e-sonnet-no-gratis.webp" download="capa-2026-12-22-1-claude-opus-5-6-e-sonnet-5-6-mesmo-preco-e-sonnet-no-gratis.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem programa com Claude...se liga nessa nova da Anthropic.</p>
+#VibeDoCode #Claude #AgentesDeIA #InteligenciaArtificial #Automacao</textarea><button type="button" data-copy-img="/capas/originais/2026-12-22-1-claude-opus-5-6-e-sonnet-5-6-mesmo-preco-e-sonnet-no-gratis.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-22-1-claude-opus-5-6-e-sonnet-5-6-mesmo-preco-e-sonnet-no-gratis.webp" download="capa-2026-12-22-1-claude-opus-5-6-e-sonnet-5-6-mesmo-preco-e-sonnet-no-gratis.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem programa com Claude...se liga nessa nova da Anthropic.</p>
 <p>Ontem saiu o Opus 5.6 e o Sonnet 5.6...e o ponto que me pegou não foi benchmark não...foi preço. *Mesmo preço do 5.5* e o Sonnet 5.6 virou o padrão do plano grátis no claude.ai. Ou seja...quem não paga nada já acorda com modelo novo hoje, sem instalar nada, é só abrir e usar.</p>
 <p>Na API continua US$4/US$20 o Opus e US$2/US$10 o Sonnet por milhão de tokens...então pra quem roda agente, a conta não sobe, mas a entrega promete subir, principalmente em código e visão, segundo a própria Anthropic.</p>
 <p>Agora a parte que vcs precisam saber...lembra que semana passada eu trouxe aqui que o próximo Opus ia bloquear pesquisa de pré-treino de modelo rival? Então...desdobramento: saiu, e o bloqueio veio junto, com filtro também pra biologia, cripto e cibersegurança, redirecionando pra modelo anterior. A própria Anthropic admite que o filtro tá conservador e pode barrar trabalho legítimo no começo rs</p>
@@ -108,6 +108,28 @@ Quer esse radar todo dia, traduzido pra quem opera IA em negócio de verdade? En
 <p>Quer esse radar todo dia, traduzido pra quem opera IA em negócio de verdade? Entra no grupo gratuito do WhatsApp do VibeDoCode, link na bio.</p>
 <p>#VibeDoCode #Claude #AgentesDeIA #InteligenciaArtificial #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 9/10. Testável hoje no grátis, mesmo preço na API, e o bloqueio de pré-treino anunciado na semana passada (coberto em 21/12) agora está valendo.</li><li>Fonte primária: Anthropic, &quot;Introducing Claude Opus 5.6 and Claude Sonnet 5.6&quot;, publicado em 21/12/2026 (anúncio às 19h36 UTC segundo cobertura que leu o post oficial; lido integralmente nesta execução): <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener" target="_blank">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></li><li>Confirmação independente: MacRumors em 21/12/2026 e cobertura técnica de 22/12/2026 conferindo preços, plano grátis e limite dobrado de fim de ano.</li><li>Números conferidos na fonte primária: Opus 5.6 US$4/US$20 e Sonnet 5.6 US$2/US$10 por milhão de tokens, iguais aos antecessores; Sonnet 5.6 padrão do plano Free no claude.ai; ambos nos planos pagos e nas plataformas AWS, Google Cloud e Microsoft Foundry; limite de uso até 2x em planos pagos elegíveis de 21/12 a 03/01; modo rápido do Opus a US$8/US$40, até 2,5x mais rápido segundo a Anthropic. Benchmarks da tabela são da própria Anthropic, no maior esforço de cada modelo, por isso a mensagem não usa número de benchmark como fato neutro.</li><li>Filtros conferidos: biologia, cibersegurança, criptografia e pesquisa de pré-treino de LLM (só no Opus 5.6), com redirecionamento para modelo anterior; a Anthropic admite filtros conservadores com falsos positivos no início e estima o bloqueio de pré-treino em menos de 0,1% das sessões. Opus 5.6 atinge o limiar CB-2 sem salvaguardas, segundo a própria empresa.</li><li>Não confirmado: ganho real em tarefa brasileira típica e taxa de falso positivo dos filtros no uso diário. A mensagem manda testar em tarefa real.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

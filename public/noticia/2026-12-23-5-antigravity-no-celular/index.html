@@ -77,13 +77,35 @@ Pra testar: baixa o Google Antigravity na Play Store ou na App Store, entra com 
 
 A leitura pra mim... o gargalo deixou de ser o computador ligado e passou a ser vc responder a tempo. Quem supervisiona bem pelo celular produz andando na rua.
 
-E vcs, aprovariam uma alteração do agente pelo celular no meio da rua, ou só confiam vendo na tela grande?</textarea><a class="acao" href="/capas/originais/2026-12-23-5-antigravity-no-celular.webp" download="capa-2026-12-23-5-antigravity-no-celular.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem usa o Antigravity e vive preso na frente do computador esperando o agente terminar... desdobramento bom dessa semana.</p>
+E vcs, aprovariam uma alteração do agente pelo celular no meio da rua, ou só confiam vendo na tela grande?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-23-5-antigravity-no-celular.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-23-5-antigravity-no-celular.webp" download="capa-2026-12-23-5-antigravity-no-celular.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem usa o Antigravity e vive preso na frente do computador esperando o agente terminar... desdobramento bom dessa semana.</p>
 <p>A Google lançou o app nativo do Antigravity pra Android e iPhone. Ou seja, vc acompanha, responde e aprova o agente pelo celular, com notificação quando ele trava esperando vc ou quando termina. Dá pra rodar agente remoto na nuvem da Google, com o computador fechado, ou controlar a sessão que está rodando na sua máquina.</p>
 <p>O concreto, sem marketing... é grátis nos planos pessoais, inclusive no Free, e o Brasil está na lista de países do app. Mas tem letra miúda: precisa Android 14 ou iOS 26 pra cima, então celular mais antigo fica de fora por enquanto. E no celular não tem árvore de arquivos, terminal nem tela de Git... é controle remoto, não é o editor inteiro no bolso.</p>
 <p>Pra testar: baixa o Google Antigravity na Play Store ou na App Store, entra com sua conta Google e ativa as notificações. Começa aprovando tarefa pequena, não vai liberar o agente no projeto do cliente de primeira rsrs</p>
 <p>A leitura pra mim... o gargalo deixou de ser o computador ligado e passou a ser vc responder a tempo. Quem supervisiona bem pelo celular produz andando na rua.</p>
 <p>E vcs, aprovariam uma alteração do agente pelo celular no meio da rua, ou só confiam vendo na tela grande?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: blog oficial do Google Antigravity, &quot;Introducing Google Antigravity on Android and iOS&quot;, publicado em 21/12/2026, 18:00 UTC, e documentação oficial de requisitos.</li><li>Segunda fonte: coberturas independentes de 22/12/2026 e checagem de lojas de 23/12/2026 confirmando Brasil listado, gratuidade nos planos pessoais e requisitos Android 14 / iOS 26.</li><li>Limites conferidos: sem árvore de arquivos, terminal ou Git no celular; fora do EEA, Reino Unido e Suíça; contas Gemini Enterprise não entram. Tema Antigravity já coberto em 21/12 (agentes remotos); o app móvel é desdobramento material, dito na mensagem.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

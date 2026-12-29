@@ -85,7 +85,7 @@ O desenho importa: no padrão vc aprova cada entrada com passkey. No &quot;sempr
 
 Por enquanto só nos EUA, Pro, Max e Ultra.
 
-Em qual site vc ligaria o sempre permitir?</textarea><a class="acao" href="/capas/originais/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp" download="capa-2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem deixa agente mexer em site logado de cliente... se liga nessa nova da Anthropic, pq ela é boa e perigosa ao mesmo tempo.</p>
+Em qual site vc ligaria o sempre permitir?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp" download="capa-2026-12-24-3-claude-guarda-login-e-entra-por-vc.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem deixa agente mexer em site logado de cliente... se liga nessa nova da Anthropic, pq ela é boa e perigosa ao mesmo tempo.</p>
 <p>O Claude ganhou login salvo em beta: vc salva usuário e senha de um site uma vez e, nas próximas tarefas, ele faz login sozinho em vez de parar na tela de senha. Um login por site.</p>
 <p>O desenho tem dois modos e a diferença é tudo. No padrão, ele pergunta toda vez e vc aprova com passkey, com uma chave que a Anthropic diz não ter. No modo &quot;sempre permitir&quot;, ele entra sem perguntar, inclusive em tarefa agendada... e aí a chave de criptografia fica com a Anthropic. A senha salva expira em 90 dias e a sessão do navegador na nuvem pode ficar logada por até 7 dias.</p>
 <p>Agora a armadilha pra gente: por enquanto é *só nos Estados Unidos*, nos planos Pro, Max e Ultra, na web, no Mac e no iPhone. Nada de Windows, Android ou Chrome ainda, e muito banco e login corporativo nem deixa salvar.</p>
@@ -96,6 +96,28 @@ Em qual site vc ligaria o sempre permitir?</textarea><a class="acao" href="/capa
 <p>Por enquanto só nos EUA, Pro, Max e Ultra.</p>
 <p>Em qual site vc ligaria o sempre permitir?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog e Central de Ajuda da Anthropic (login salvo em beta, Pro/Max/Ultra nos EUA); anúncio oficial @claudeai em 22/12/2026.</li><li>Confirmação: <a href="https://www.digitaltrends.com/computing/claude-can-now-remember-your-website-passwords-and-log-in-for-you-but-theres-a-catch/" rel="noopener" target="_blank">https://www.digitaltrends.com/computing/claude-can-now-remember-your-website-passwords-and-log-in-for-you-but-theres-a-catch/</a> e <a href="https://dev.to/paullovelace/claude-saved-logins-are-live-in-beta-passkey-approval-90-day-expiry-and-the-always-allow-risk-2ff5" rel="noopener" target="_blank">https://dev.to/paullovelace/claude-saved-logins-are-live-in-beta-passkey-approval-90-day-expiry-and-the-always-allow-risk-2ff5</a></li><li>Números conferidos: 1 login por site; senha expira em 90 dias; sessão do navegador na nuvem até 7 dias; modos Ask every time (passkey, chave fora da Anthropic) e Always allow (chave com a Anthropic, vale para tarefa agendada); web, Mac macOS 15+, iOS; sem Windows, Android e Chrome; muitos bancos e SSO não salvam.</li><li>Não confirmado: data de liberação fora dos EUA; a mensagem diz explicitamente que ainda não chegou aqui.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

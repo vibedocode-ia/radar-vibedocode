@@ -81,7 +81,7 @@ Defesa continua liberada, segundo a DeepMind: revisão de segurança e migraçã
 
 A armadilha: sem taxa de recusa nem recurso publicados, pedido legítimo pode cair na trava.
 
-Proteção velha no cliente vira conversa de venda?</textarea><a class="acao" href="/capas/originais/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp" download="capa-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem mexe com segurança, senha, pagamento ou sistema de cliente... essa é curta e importa.</p>
+Proteção velha no cliente vira conversa de venda?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp" download="capa-2026-12-29-5-gemini-nao-ajuda-mais-a-quebrar-criptografia.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem mexe com segurança, senha, pagamento ou sistema de cliente... essa é curta e importa.</p>
 <p>O Google começou a colocar trava nos Gemini Carbon e Neon pra eles não ajudarem a quebrar criptografia muito usada, nem a enfraquecer a matemática que segura essa proteção. Defesa continua liberada: revisar segurança, migrar pra criptografia pós-quântica e estudar o assunto seguem valendo, segundo a DeepMind.</p>
 <p>Por que isso importa pra quem não é hacker? Pq os três grandes laboratórios fizeram o mesmo movimento em dezembro. Quando todo mundo tranca a mesma porta ao mesmo tempo, é sinal de que a fechadura atual merece atenção... e sistema de cliente com proteção velha vira conversa de venda, não só de técnica.</p>
 <p>A armadilha: o Google não publicou taxa de recusa nem caminho de recurso. Pedido legítimo de segurança pode cair na trava sem explicação clara.</p>
@@ -90,6 +90,28 @@ Proteção velha no cliente vira conversa de venda?</textarea><a class="acao" hr
 <p>A armadilha: sem taxa de recusa nem recurso publicados, pedido legítimo pode cair na trava.</p>
 <p>Proteção velha no cliente vira conversa de venda?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Google DeepMind, &quot;Dedicated cryptanalysis safeguards for Gemini&quot;, 27/12/2026.</li><li>Confirmação: TechCrunch citado nas coberturas de 27-28/12/2026 e análise Neural Brew 28/12/2026 conferindo a política vigente.</li><li>Conferido: rollout iniciado em Carbon e Neon; três usos barrados (quebrar esquemas muito usados, enfraquecer premissas, reduzir lacunas de complexidade com impacto em criptografia); usos defensivos e estudo seguem suportados segundo a DeepMind.</li><li>Não confirmado: taxa de recusa, categoria de erro na API e texto final da política, que ainda não trazia a cláusula na conferência de 28/12/2026.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

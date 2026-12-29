@@ -84,6 +84,28 @@ Vcs colocariam um modelo chinês barato como executor do agente de vcs...ou a co
 <p>Pra quem monta combo de modelos, esse é o perfil clássico de executor barato com um modelo forte orquestrando...mas só quando a API abrir de verdade.</p>
 <p>Vcs colocariam um modelo chinês barato como executor do agente de vcs...ou a confiança ainda pesa mais que o preço?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Preço de executor barato muda combo de modelos, mas API e pesos ainda não abriram.</li><li>Fonte primária: Moonshot/Kimi, &quot;Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work&quot;, publicado em 22/12/2026 (madrugada em Brasília), lido integralmente: <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" rel="noopener" target="_blank">https://www.kimi.ai/blog/kimi-k3-2-flash</a></li><li>Confirmação independente: cobertura técnica de 22/12/2026 conferindo o post oficial, preços e limitações, incluindo medição independente de verbosidade.</li><li>Números conferidos: contexto de 1M de tokens, entrada nativa de imagem e vídeo; preço anunciado da API US$0,30/US$1,20 por milhão de tokens, cache de entrada US$0,006; disponível hoje em Kimi.ai, app, Kimi Work e Kimi Code, liberação em até 12h; API e pesos abertos nas próximas semanas, sem data, sem licença nem tamanho publicados.</li><li>Limitações da própria Moonshot: explica demais, pensa demais no esforço Max (recomenda Low ou High no dia a dia) e pode explorar arquivos fora do escopo, recomendando fronteira explícita e sandbox.</li><li>Não confirmado: preço final quando a API abrir, licença dos pesos e qualidade em português. A mensagem deixa claro que hoje é teste nos produtos, não API.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

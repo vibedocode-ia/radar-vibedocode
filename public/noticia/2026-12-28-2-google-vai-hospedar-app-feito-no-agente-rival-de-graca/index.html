@@ -83,7 +83,7 @@ A armadilha: é teste de acesso antecipado, sem data e sem limite publicado. Hoj
 
 A briga saiu de quem escreve o código pra quem roda o app.
 
-Vc publicaria projeto de cliente lá?</textarea><a class="acao" href="/capas/originais/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp" download="capa-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem faz site e app com agente...se liga nessa do Google, pq ela é meio surreal rs</p>
+Vc publicaria projeto de cliente lá?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp" download="capa-2026-12-28-2-google-vai-hospedar-app-feito-no-agente-rival-de-graca.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem faz site e app com agente...se liga nessa do Google, pq ela é meio surreal rs</p>
 <p>O Google anunciou dia 27/12 que em breve vai dar pra publicar app no AI Studio direto do agente que vc já usa... inclusive Codex e Claude Code, que são dos rivais. E de graça, segundo eles.</p>
 <p>Ou seja... vc constrói no agente do concorrente e quem hospeda é o Google. A briga saiu de quem escreve o código pra quem roda o app.</p>
 <p>O concreto: ainda é teste de acesso antecipado, sem data, sem limite publicado e sem documentação. Hoje o que existe é publicar pelo próprio AI Studio, com até 10 apps grátis pra conta pessoal elegível no Starter Tier. Conta Workspace e quem já teve cobrança no Google Cloud ficam fora dessa parte.</p>
@@ -93,6 +93,28 @@ Vc publicaria projeto de cliente lá?</textarea><a class="acao" href="/capas/ori
 <p>A briga saiu de quem escreve o código pra quem roda o app.</p>
 <p>Vc publicaria projeto de cliente lá?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: post de Logan Kilpatrick, da equipe do Google AI Studio, no X em 27/12/2026 às 17h22 UTC: em breve publicar no AI Studio a partir do agente de código escolhido (Antigravity, Codex, Claude Code, OpenCode), totalmente grátis, em teste de acesso antecipado.</li><li>Segunda fonte: cobertura de 27-28/12/2026 e documentação do Google (hoje publica pelo Build mode do AI Studio pra Cloud Run; Starter Tier com até 10 apps grátis pra conta pessoal elegível, sem conta Workspace e sem histórico de cobrança no Google Cloud; nenhuma documentação, data, limite ou método de integração do novo caminho publicado).</li><li>Conferido: enquadrado como anúncio em teste, nunca como recurso disponível; desdobramento de tema Antigravity coberto em 21-23/12 só no contexto, fato novo é abrir pros rivais.</li><li>Não confirmado: data de lançamento, limites do grátis, segredos/rollback/domínio próprio e se usa o Starter Tier.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

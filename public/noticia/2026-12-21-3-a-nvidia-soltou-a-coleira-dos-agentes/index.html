@@ -78,6 +78,28 @@ O recado para nós é outro: agente bom não é só modelo esperto, é limite be
 <p>Segundo a própria NVIDIA, nos testes dela o sistema foi bem em tarefa de computador, mas ainda é ferramenta de pesquisa, versão inicial. Não é produto pronto para cliente.</p>
 <p>O recado para nós é outro: agente bom não é só modelo esperto, é limite bem desenhado. Quem opera agente com acesso a conta, arquivo e sistema de cliente sem esse tipo de trava está contando com a sorte.</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Segurança de agente com acesso real, tema central para quem opera para cliente.</li><li>Fonte primária: NVIDIA Research, &quot;Five Controls That Help Keep Computer-Use Agents Within Scope&quot;, dezembro de 2026, com o repositório oficial NVIDIA/NOCA no GitHub, versão v0.0.1 publicada em 16/12/2026 e post técnico em 18/12/2026: <a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" rel="noopener" target="_blank">https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope</a></li><li>Confirmação independente: cobertura técnica de 19 e 20/12/2026 conferindo o post da NVIDIA e o repositório.</li><li>Números conferidos: cinco controles fora do modelo; licença Apache 2.0 para o código da NVIDIA; sem pesos de modelo incluídos. Resultado de 88,1% no OSWorld 1.0 é medição da própria NVIDIA, com Claude Opus 5.5, e cai para 44,4% no OSWorld 2.1, por isso a mensagem não usa o número como fato neutro.</li><li>Não confirmado: testes adversariais completos ainda em andamento, segundo a própria NVIDIA. É ferramenta experimental de pesquisa.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

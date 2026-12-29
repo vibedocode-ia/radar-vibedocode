@@ -85,7 +85,7 @@ O ponto que eu gostei: são só leitura no GitHub. Não aprovam, não fazem merg
 
 Sem número de precisão publicado ainda, é beta.
 
-Revisor que não pode aprovar é limitação ou desenho certo?</textarea><a class="acao" href="/capas/originais/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" download="capa-2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.</p>
+Revisor que não pode aprovar é limitação ou desenho certo?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp" download="capa-2026-12-24-4-openai-libera-3-agentes-revisores-prontos.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem entrega código com agente e revisa tudo na mão depois... se liga nessa nova da OpenAI.</p>
 <p>Eles colocaram três agentes prontos na Agents API em beta: um revisa pull request procurando regressão, um diagnostica teste de CI que falhou e um procura problema de segurança na mudança. Segundo a OpenAI, eles nasceram dos prompts e configurações que os próprios engenheiros dela usam por dentro.</p>
 <p>E o concreto bom é o limite: os três são *só leitura* no GitHub, com token fino e limitado por função. Não aprovam, não fazem merge, não corrigem código e não repetem job que falhou. Eles leem e entregam relatório... a decisão continua humana.</p>
 <p>A armadilha: a OpenAI não publicou número de precisão nenhum, então ninguém sabe ainda se revisa melhor do que o que vc já usa. E é beta, com custo do modelo que rodar por trás, então confere a conta antes de ligar em todo repositório.</p>
@@ -96,6 +96,28 @@ Revisor que não pode aprovar é limitação ou desenho certo?</textarea><a clas
 <p>Sem número de precisão publicado ainda, é beta.</p>
 <p>Revisor que não pode aprovar é limitação ou desenho certo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: documentação oficial da OpenAI, lida nesta edição: <a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review" rel="noopener" target="_blank">https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review</a> (agente <code>openai-code-review-v1</code>, ferramentas GitHub só leitura, token Contents + Pull requests).</li><li>Confirmação: <a href="https://www.midnightai.dev/2026/12/openai-agents-api-prebuilt-agents.html" rel="noopener" target="_blank">https://www.midnightai.dev/2026/12/openai-agents-api-prebuilt-agents.html</a> e <a href="https://photoveil.elvenbear.com/guides/openai-agents-api-prebuilt-agents-code-review-ci-security" rel="noopener" target="_blank">https://photoveil.elvenbear.com/guides/openai-agents-api-prebuilt-agents-code-review-ci-security</a></li><li>Números conferidos: 3 agentes (<code>openai-code-review-v1</code>, <code>openai-ci-v1</code>, <code>openai-security-v1</code>), anunciados em 23/12/2026 na Agents API em beta; nenhum aprova, faz merge, corrige ou repete job; permissões de leitura por função.</li><li>Não confirmado: precisão dos revisores (OpenAI não publicou); preço final por sessão depende do modelo, sem número fechado na mensagem.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

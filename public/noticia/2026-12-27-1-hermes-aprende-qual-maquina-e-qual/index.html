@@ -99,7 +99,7 @@ Quer essa leitura todo dia, com concreto e armadilha? Entra no grupo gratuito do
 
 Me conta nos comentários: seu agente sabe em qual máquina ele tá rodando?
 
-#VibeDoCode #InteligenciaArtificial #AgentesDeIA #HermesAgent #Automacao</textarea><a class="acao" href="/capas/originais/2026-12-27-1-hermes-aprende-qual-maquina-e-qual.webp" download="capa-2026-12-27-1-hermes-aprende-qual-maquina-e-qual.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem roda agente em mais de uma máquina, PC de um lado e VPS do outro... se liga nessa nova da Nous Research, pq ela resolve uma dor que a gente conhece bem rs</p>
+#VibeDoCode #InteligenciaArtificial #AgentesDeIA #HermesAgent #Automacao</textarea><button type="button" data-copy-img="/capas/originais/2026-12-27-1-hermes-aprende-qual-maquina-e-qual.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-27-1-hermes-aprende-qual-maquina-e-qual.webp" download="capa-2026-12-27-1-hermes-aprende-qual-maquina-e-qual.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem roda agente em mais de uma máquina, PC de um lado e VPS do outro... se liga nessa nova da Nous Research, pq ela resolve uma dor que a gente conhece bem rs</p>
 <p>Desdobramento do Hermes que a gente viu aqui dia 24/12: ontem, 26/12, saiu um canary novo, que é a versão de teste antes da estável, e a mudança principal é simples de explicar... o agente agora recebe o perfil de cada máquina onde ele pode trabalhar, local ou via SSH: sistema, processador, núcleos, memória, placa de vídeo, nome da máquina e pasta do usuário. E vc ainda escreve uma descrição sua do que aquela máquina é, tipo &quot;esse é o PC de trabalho&quot; e &quot;esse é o VPS de produção&quot;.</p>
 <p>Ou seja... em vez de o agente sondar, adivinhar ou, pior, confundir onde tá rodando, ele já entra sabendo o mapa. Junto vieram duas proteções que eu gostei: segredo mascarado linha a linha na tela de aprovação, pra vc aprovar mudança sem a chave aparecer na sua frente, e uma trava nova na compactação de conversa longa, pra aquele resumo automático não apagar restrição importante no meio do caminho.</p>
 <p>A armadilha, e ela importa: *canary não é versão estável*. É build de teste, sai com frequência e pode quebrar. Então nada de atualizar o Hermes que atende cliente no escuro só pq a novidade é boa, né.</p>
@@ -117,6 +117,28 @@ Me conta nos comentários: seu agente sabe em qual máquina ele tá rodando?
 <p>Me conta nos comentários: seu agente sabe em qual máquina ele tá rodando?</p>
 <p>#VibeDoCode #InteligenciaArtificial #AgentesDeIA #HermesAgent #Automacao</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: release oficial NousResearch/hermes-agent no GitHub, canary.20261226T205946Z-v1.1.1, datada de 26/12/2026, item &quot;Machines: tell the agent each machine&#x27;s hardware and what the user keeps it for&quot;, mais compaction guard e smoke tests aprovados nos instaladores.</li><li>Segunda fonte: cobertura de 26-27/12/2026 lendo as notas da release (perfil medido de máquinas locais e SSH com sistema, CPU, núcleos, memória, GPU, hostname, usuário e home, descrição do dono no prompt do agente, segredo mascarado por linha de diff na aprovação, reconexão sem replay acima de 256 KiB, canary não é estável, testar em perfil não crítico com backup).</li><li>Conferido: é desdobramento da v1.1.0 coberta em 24/12/2026; data de 26/12/2026 dentro da janela de 24h da principal.</li><li>Não confirmado: comportamento em produção real e quando entra na estável; ninguém testou aqui, mensagem não afirma teste.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

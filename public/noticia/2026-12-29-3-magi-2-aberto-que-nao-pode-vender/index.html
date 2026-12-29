@@ -81,7 +81,7 @@ O concreto: rodar pede 8 placas de ~240 GB cada. E a licença é não-comercial,
 
 Aberto pra baixar não é aberto pra vender.
 
-Vc confere licença antes de prometer pro cliente?</textarea><a class="acao" href="/capas/originais/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp" download="capa-2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem faz vídeo com IA e viu o MAGI-2 &quot;open source&quot; ontem... segura o download um minuto rs</p>
+Vc confere licença antes de prometer pro cliente?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp" download="capa-2026-12-29-3-magi-2-aberto-que-nao-pode-vender.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem faz vídeo com IA e viu o MAGI-2 &quot;open source&quot; ontem... segura o download um minuto rs</p>
 <p>A Sand AI liberou os pesos do MAGI-2, modelo que gera vídeo com som junto, até 720p na versão baixável. O Higgsfield lançou junto o MAGI-2.5 só na plataforma dele.</p>
 <p>Agora o concreto que o anúncio não grita: pra rodar o baixável são 8 placas com cerca de 240 GB de memória cada. Placa de 80 GB e de 141 GB nem seguram o modelo, segundo o próprio cartão. E a licença é só pra uso não-comercial: empresa usando, até pra testar internamente, precisa de licença escrita separada.</p>
 <p>Ou seja... aberto pra baixar não é aberto pra vender. Pra maioria aqui, o caminho real continua sendo o hospedado, pagando crédito, e lendo a licença antes de prometer vídeo pro cliente.</p>
@@ -90,6 +90,28 @@ Vc confere licença antes de prometer pro cliente?</textarea><a class="acao" hre
 <p>Aberto pra baixar não é aberto pra vender.</p>
 <p>Vc confere licença antes de prometer pro cliente?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: Sand AI no X 28/12/2026 16h GMT; cartão do modelo sand-ai/MAGI-2 no Hugging Face e repositório SandAI-org/MAGI-2 no GitHub, com licença MAGI Model Community License Agreement v1.0.</li><li>Confirmação: TSN 28/12/2026 e Neural Brew 28/12/2026, ambos lendo cartão e licença.</li><li>Conferido: 482B parâmetros, ~27B ativos; baixável até 720p com áudio estéreo; inferência pede 8 GPUs de ~240 GB, placas de 80/141 GB insuficientes segundo o cartão; uso comercial, incluindo avaliação interna em empresa, pede licença escrita; MAGI-2.5 exclusivo do Higgsfield segundo o próprio Higgsfield.</li><li>Não confirmado: preço/termos da licença comercial; ranking nº 4 é do leaderboard do próprio Higgsfield, não teste independente.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

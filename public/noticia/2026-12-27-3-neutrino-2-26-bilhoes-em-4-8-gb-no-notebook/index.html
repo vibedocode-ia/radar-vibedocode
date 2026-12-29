@@ -83,7 +83,7 @@ Segundo ela, roda a 102 tok/s num MacBook Air de 16 GB, offline, sem custo por t
 
 As armadilhas: número sem reprodução independente, sem GGUF e licença grátis só até US$ 1 milhão de faturamento.
 
-Dado de cliente rodando local muda seu argumento de venda?</textarea><a class="acao" href="/capas/originais/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp" download="capa-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem queria rodar modelo forte local, sem mandar dado de cliente pra API de ninguém... se liga nessa nova da Fermion Research.</p>
+Dado de cliente rodando local muda seu argumento de venda?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp" download="capa-2026-12-27-3-neutrino-2-26-bilhoes-em-4-8-gb-no-notebook.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem queria rodar modelo forte local, sem mandar dado de cliente pra API de ninguém... se liga nessa nova da Fermion Research.</p>
 <p>Dia 23/12 eles soltaram o Neutrino-2: um modelo de raciocínio de 26,4 bilhões de parâmetros comprimido pra um arquivo de *4,8 GB*. Pra vc ter noção, a versão oficial do modelo base tem 19,5 GB. Segundo a própria Fermion, ele manteve 98,8% da precisão nos nove testes que eles rodaram e, num MacBook Air M5 de 16 GB, sem ventoinha, roda a 102 tokens por segundo. Contexto de 131 mil tokens cabendo em 6,3 GB de memória.</p>
 <p>Traduzindo pra nossa realidade: isso é modelo sério rodando no notebook, offline, sem custo por token e sem o documento do cliente sair da sua máquina. Pra quem atende cliente com dado sensível, isso aqui não é curiosidade, é argumento comercial.</p>
 <p>Agora segura a empolgação rs... três armadilhas. Primeira: todos os números são da própria Fermion, ninguém reproduziu de forma independente ainda. Segunda: não tem formato GGUF, então não entra nas ferramentas locais que a maioria usa, roda no runtime deles. Terceira, e a mais importante pra quem vende serviço: a licença é gratuita pra uso pessoal, pesquisa e empresa com menos de *US$ 1 milhão* de faturamento e captação. Passou disso, é licença comercial paga. Ou seja, dá pra começar, mas lê a letra miúda antes de montar produto em cima.</p>
@@ -93,6 +93,28 @@ Dado de cliente rodando local muda seu argumento de venda?</textarea><a class="a
 <p>As armadilhas: número sem reprodução independente, sem GGUF e licença grátis só até US$ 1 milhão de faturamento.</p>
 <p>Dado de cliente rodando local muda seu argumento de venda?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: cartão do modelo no Hugging Face e post de lançamento da Fermion Research de 23/12/2026 (26,4B em loop, 4,80 GB, 98,8% de retenção em nove benchmarks próprios, 102,1 tok/s em MacBook Air M5 de 16 GB, contexto de 131.072 tokens em 6,3 GB, instalação via pip e comando fermion chat).</li><li>Segunda fonte: cobertura de 24/12/2026 lendo cartão e licença (Fermion Community License 1.1 gratuita para uso pessoal, pesquisa, educação e organizações abaixo de US$ 1 milhão em faturamento e captação; sem GGUF; divergência entre páginas sobre NVIDIA mínima, 8 GB Turing ou 12 GB Ampere; números sem reprodução independente).</li><li>Conferido: download público com hashes; base Inkling-2-Mini Apache 2.0, pesos comprimidos com licença própria restritiva.</li><li>Não confirmado: benchmarks e velocidade fora do teste da Fermion; qualidade em português.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

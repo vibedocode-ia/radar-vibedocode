@@ -81,7 +81,7 @@ O concreto: roda local, a versão Small pede 4 GB de VRAM e a Large, 7 GB. Sem m
 
 A armadilha: só 4 faixas, e MIT da ferramenta não te dá direito sobre a música.
 
-Isso entra no seu fluxo de vídeo?</textarea><a class="acao" href="/capas/originais/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp" download="capa-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem edita vídeo, faz remix ou precisa tirar a voz de uma música pronta... se liga nessa da Meta.</p>
+Isso entra no seu fluxo de vídeo?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp" download="capa-2026-12-29-4-stem-fission-separa-a-musica-em-4-mit-e-local.webp">Baixar capa original</a></div><p>GaleraVibeDoCode, quem edita vídeo, faz remix ou precisa tirar a voz de uma música pronta... se liga nessa da Meta.</p>
 <p>Ela abriu o Stem Fission, modelo que pega a música fechada e separa em 4 faixas: voz, bateria, baixo e o resto. Código e pesos em MIT, ou seja, pode usar em produto pago sem pedir licença da música... opa, da ferramenta. Direito da música que vc jogar dentro continua sendo problema seu rs</p>
 <p>O concreto: a versão Small pede 4 GB de memória de placa de vídeo e a Large, 7 GB. Roda local, sem mensalidade de separador. Onde testa: repositório facebookresearch/stem-fission no GitHub, instala e roda no seu arquivo de áudio, os pesos baixam do Hugging Face no primeiro uso.</p>
 <p>A armadilha: são só 4 faixas, nada de guitarra e piano separados. E os números bonitos são do artigo da própria Meta, sem reprodução independente ainda.</p>
@@ -90,6 +90,28 @@ Isso entra no seu fluxo de vídeo?</textarea><a class="acao" href="/capas/origin
 <p>A armadilha: só 4 faixas, e MIT da ferramenta não te dá direito sobre a música.</p>
 <p>Isso entra no seu fluxo de vídeo?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: repositório facebookresearch/stem-fission no GitHub (primeiro commit 26/12/2026), pesos facebook/stem-fission no Hugging Face, artigo arXiv 2612.27694 de 17/12/2026; anúncio do líder do time Reuben Dunn no Hacker News em 28/12/2026.</li><li>Confirmação: FounderMag e DEV Community, lendo README, cartão e artigo em 28-29/12/2026.</li><li>Conferido: 4 faixas (voz, bateria, baixo, resto); MIT em código e pesos; Small 4 GB de VRAM, Large 7 GB; instalação via repositório e comando no arquivo de áudio.</li><li>Não confirmado: números de qualidade são do artigo da Meta, sem reprodução independente; versão Small sem nota de qualidade separada publicada.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

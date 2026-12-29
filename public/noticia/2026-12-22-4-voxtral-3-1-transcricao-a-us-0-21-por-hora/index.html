@@ -84,6 +84,28 @@ Quem aqui já transcreve áudio no fluxo de vcs hoje...e quanto isso tá custand
 <p>Pra mim, áudio é onde o brasileiro realmente vive...quem testar isso em português e funcionar bem ganha uma camada que muita gente ainda trata como detalhe.</p>
 <p>Quem aqui já transcreve áudio no fluxo de vcs hoje...e quanto isso tá custando por mês?</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Áudio é fluxo central no Brasil e o preço por hora é concreto e baixo.</li><li>Fonte primária: notas de lançamento oficiais da Mistral, &quot;Voxtral 3.1 audio model family in Public Preview&quot;, 21/12/2026: <a href="https://docs.mistral.ai/resources/release-notes" rel="noopener" target="_blank">https://docs.mistral.ai/resources/release-notes</a></li><li>Confirmação independente: cobertura técnica de 22/12/2026 conferindo as notas oficiais e as páginas dos quatro modelos, com tabela de preços idêntica.</li><li>Números conferidos: Mini Transcribe 3.1 US$0,0035/min (US$0,21/hora), Small Transcribe 3.1 US$0,004/min (US$0,24/hora), Realtime US$0,008/min (US$0,48/hora, atraso menor que 500ms segundo a Mistral), TTS US$13 por milhão de caracteres com 43 vozes; 54 idiomas na transcrição gravada com separação de falantes; preços iguais aos do Voxtral 3; tudo em prévia pública na API e no AI Studio, sem data de versão final e sem pesos abertos anunciados.</li><li>Não confirmado: qualidade específica em português brasileiro e afirmação de precisão da Mistral contra concorrentes, que é medição da própria empresa. A mensagem manda testar em português antes de concluir.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;

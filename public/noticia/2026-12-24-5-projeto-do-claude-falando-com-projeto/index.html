@@ -85,7 +85,7 @@ Beta no Pro, Max e Ultra. A primeira mensagem vc aprova, e o &quot;sempre permit
 
 O que compartilhar fica nos dois projetos, mesmo apagando um depois.
 
-Vc ainda quer ser o carteiro entre os seus projetos?</textarea><a class="acao" href="/capas/originais/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" download="capa-2026-12-24-5-projeto-do-claude-falando-com-projeto.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.</p>
+Vc ainda quer ser o carteiro entre os seus projetos?</textarea><button type="button" data-copy-img="/capas/originais/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-24-5-projeto-do-claude-falando-com-projeto.webp" download="capa-2026-12-24-5-projeto-do-claude-falando-com-projeto.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem vive copiando contexto de um projeto pro outro na mão, igual carteiro... se liga nessa nova da Anthropic.</p>
 <p>Agora um projeto do Claude pode mandar mensagem pra outro projeto seu: passar uma decisão, fazer uma pergunta ou entregar um trabalho. A resposta volta pra conversa de onde vc pediu, sem vc ficar colando texto entre janelas.</p>
 <p>Tá em beta nos planos Pro, Max e Ultra, nos projetos novos do Claude, que vc acessa em claude.ai/code, no app de desktop e no celular. Projeto clássico, aquele de pastas de chat e arquivo, não entra. E no terminal e no VS Code também não, por enquanto.</p>
 <p>A primeira mensagem entre dois projetos vc aprova na tela: permitir uma vez, sempre permitir ou negar. Cuidado com o &quot;sempre permitir&quot;... ele abre canal nos dois sentidos dali pra frente. A função vem ligada por padrão e vc desliga em Project settings, na parte General, projeto por projeto.</p>
@@ -96,6 +96,28 @@ Vc ainda quer ser o carteiro entre os seus projetos?</textarea><a class="acao" h
 <p>O que compartilhar fica nos dois projetos, mesmo apagando um depois.</p>
 <p>Vc ainda quer ser o carteiro entre os seus projetos?</p></section><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Fonte primária: changelog oficial do Claude, lido nesta edição: <a href="https://claude.com/changelog?feature=projects&amp;adset_id=120253533582500387" rel="noopener" target="_blank">https://claude.com/changelog?feature=projects&amp;adset_id=120253533582500387</a> (entrada de 22/12/2026, beta Pro, Max e Ultra).</li><li>Confirmação: <a href="https://smarterthanus.ai/claude-projects-message-each-other-beta-how-to/" rel="noopener" target="_blank">https://smarterthanus.ai/claude-projects-message-each-other-beta-how-to/</a> e <a href="https://dechive.dev/ai-update/claude-projects-message-each-other" rel="noopener" target="_blank">https://dechive.dev/ai-update/claude-projects-message-each-other</a></li><li>Números conferidos: primeira mensagem com Allow once / Always allow / Deny; Always allow abre os dois sentidos; função ligada por padrão com desligamento em Project settings &gt; General; projetos novos em claude.ai/code, desktop e mobile, fora de terminal, VS Code e JetBrains; Team e Enterprise não listados para a função.</li><li>Não confirmado: limite de mensagens ou cota separada (Anthropic não publicou); comportamento pode mudar no beta.</li></ul></section>
 <script>
+document.querySelectorAll('[data-copy-img]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var url = b.getAttribute('data-copy-img');
+    var o = b.textContent;
+    function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function fail(){ b.textContent='Não deu, baixa a capa';
+      setTimeout(function(){ b.textContent=o; }, 2200); }
+    if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
+    var png = fetch(url).then(function(r){ return r.blob(); })
+      .then(function(blob){ return createImageBitmap(blob); })
+      .then(function(bmp){
+        var c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return new Promise(function(res, rej){
+          c.toBlob(function(p){ p ? res(p) : rej(new Error('png')); }, 'image/png');
+        });
+      });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(done, fail);
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
