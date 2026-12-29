@@ -53,12 +53,15 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:20px 0}
 .acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
-font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+font-family:inherit;font-weight:700;font-size:.72rem;line-height:1.15;padding:12px 6px 10px;
+border-radius:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;text-align:center;min-height:74px}
+.acoes svg{width:24px;height:24px;flex:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
-.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
+.acoes button.postar{background:var(--oliva);color:#fff}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -68,13 +71,13 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 21/12/2026</p>
 <h1>Modelo aberto forte, preço de banana</h1>
 <p class="meta">Radar Diário VibeDoCode · 21/12/2026</p>
-<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-21-4-modelo-aberto-forte-preco-de-banana">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-21-4-modelo-aberto-forte-preco-de-banana" readonly>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-21-4-modelo-aberto-forte-preco-de-banana" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12z"/></svg><span>WhatsApp</span></button><textarea class="copia" id="copia-whats-2026-12-21-4-modelo-aberto-forte-preco-de-banana" readonly>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.
 
 O Nano roda numa única placa de vídeo profissional e o preço de API dele é bem baixo. O Flash é o irmão maior, pensado para código e agente. Segundo a própria Mistral, eles batem de frente com modelo aberto bem maior. Benchmark de empresa a gente lê com o pé atrás, mas o preço está publicado e dá para testar hoje.
 
 Para quem monta agente para cliente brasileiro, modelo aberto barato muda a conta: dá para testar rota própria, fugir de depender de um fornecedor só e negociar melhor.
 
-Só não confunde aberto com liberado para tudo: a licença tem limite para quem ganha muito dinheiro hospedando o modelo. Lê a letra miúda antes de vender em cima dele.</textarea></div><p>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.</p>
+Só não confunde aberto com liberado para tudo: a licença tem limite para quem ganha muito dinheiro hospedando o modelo. Lê a letra miúda antes de vender em cima dele.</textarea><button type="button" data-copy="copia-link-2026-12-21-4-modelo-aberto-forte-preco-de-banana" title="Link matéria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Link matéria</span></button><textarea class="copia" id="copia-link-2026-12-21-4-modelo-aberto-forte-preco-de-banana" readonly>https://radar.vibedocode.pro/noticia/2026-12-21-4-modelo-aberto-forte-preco-de-banana/</textarea></div><p>Olha o tamanho da briga pelo seu bolso: a Mistral lançou em prévia o Mistral 5 Nano e o Mistral 5 Flash, modelos abertos feitos com a NVIDIA.</p>
 <p>O Nano roda numa única placa de vídeo profissional e o preço de API dele é bem baixo. O Flash é o irmão maior, pensado para código e agente. Segundo a própria Mistral, eles batem de frente com modelo aberto bem maior. Benchmark de empresa a gente lê com o pé atrás, mas o preço está publicado e dá para testar hoje.</p>
 <p>Para quem monta agente para cliente brasileiro, modelo aberto barato muda a conta: dá para testar rota própria, fugir de depender de um fornecedor só e negociar melhor.</p>
 <p>Só não confunde aberto com liberado para tudo: a licença tem limite para quem ganha muito dinheiro hospedando o modelo. Lê a letra miúda antes de vender em cima dele.</p><section class="box ficha"><h2>Fontes e verificação</h2><ul><li>Pontuação de relevância: 8/10. Preço e acesso mudam a conta de quem monta agente no Brasil.</li><li>Fonte primária: Mistral, &quot;Mistral 5. Nano and Flash&quot;, publicado em 17/12/2026: <a href="https://mistral.ai/news/mistral-5/" rel="noopener" target="_blank">https://mistral.ai/news/mistral-5/</a> e notas de lançamento da documentação oficial na mesma data.</li><li>Confirmação independente: cobertura técnica de 17 e 18/12/2026 conferindo anúncio, preços e licença.</li><li>Números conferidos: Nano com 95 bilhões de parâmetros e cerca de 7 bilhões ativos, roda numa única GPU NVIDIA Hopper; Flash com 422 bilhões e cerca de 24 bilhões ativos. Preços de prévia por milhão de tokens: Nano US$ 0,105 de entrada e US$ 0,30 de saída; Flash US$ 0,21 de entrada e US$ 0,60 de saída. Licença Mistral Ecosystem Open-Weight 5, MIT modificada, com limite para uso comercial de grande porte.</li><li>Não confirmado: desempenho é afirmação da própria Mistral e de avaliações citadas por ela, sem replicação independente nesta checagem. É prévia, pode mudar.</li></ul></section>
@@ -106,9 +109,13 @@ document.querySelectorAll('[data-post]').forEach(function(b){
     var text = textEl ? textEl.value : '';
     var img = b.getAttribute('data-img');
     var url = b.getAttribute('data-url');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function fail(msg){ b.textContent = msg;
-      setTimeout(function(){ b.textContent = o; }, 2600); }
+      setTimeout(function(){ b.innerHTML = o; }, 2600); }
+    var copyFirst = b.getAttribute('data-copy-first');
+    if (copyFirst && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFirst === 'link' ? url : text).catch(function(){});
+    }
     var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
     p.catch(function(e){
       if (e && e.name === 'AbortError') { return; }
@@ -124,11 +131,11 @@ document.querySelectorAll('[data-post]').forEach(function(b){
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     function fail(){ b.textContent='Não deu, baixa a capa';
-      setTimeout(function(){ b.textContent=o; }, 2200); }
+      setTimeout(function(){ b.innerHTML=o; }, 2200); }
     if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
     var png = fetch(url).then(function(r){ return r.blob(); })
       .then(function(blob){ return createImageBitmap(blob); })
@@ -146,8 +153,8 @@ document.querySelectorAll('[data-copy-img]').forEach(function(b){
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
-    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function done(){ var o=b.innerHTML; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
     } else { fallback(); }

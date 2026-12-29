@@ -53,12 +53,15 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:20px 0}
 .acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
-font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+font-family:inherit;font-weight:700;font-size:.72rem;line-height:1.15;padding:12px 6px 10px;
+border-radius:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;text-align:center;min-height:74px}
+.acoes svg{width:24px;height:24px;flex:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
-.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
+.acoes button.postar{background:var(--oliva);color:#fff}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -68,7 +71,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 24/12/2026</p>
 <h1>Hermes Agent v1.1.0</h1>
 <p class="meta">Radar Diário VibeDoCode · 24/12/2026</p>
-<img class="capa" src="/capas/2026-12-24-1-hermes-agent-v1-1-0.webp" alt="Hermes Agent v1.1.0"><div class="acoes"><button type="button" class="postar" data-post="threads" data-text="copia-threads-2026-12-24-1-hermes-agent-v1-1-0" data-img="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-1-hermes-agent-v1-1-0/">Postar no Threads</button><button type="button" class="postar" data-post="instagram" data-text="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0" data-img="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-1-hermes-agent-v1-1-0/">Postar no Instagram</button><button type="button" data-copy="copia-whats-2026-12-24-1-hermes-agent-v1-1-0">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-24-1-hermes-agent-v1-1-0" readonly>Bom dia GaleraVibeDoCode, quem roda agente no próprio computador ou no servidor... se liga nessa nova da Nous Research.
+<img class="capa" src="/capas/2026-12-24-1-hermes-agent-v1-1-0.webp" alt="Hermes Agent v1.1.0"><div class="acoes"><button type="button" class="postar" data-post="threads" data-copy-first="text" data-text="copia-threads-2026-12-24-1-hermes-agent-v1-1-0" data-img="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-1-hermes-agent-v1-1-0/" title="Copia o texto e abre o compartilhamento com a imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>Postar Threads</span></button><button type="button" class="postar" data-post="instagram" data-copy-first="link" data-text="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0" data-img="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-1-hermes-agent-v1-1-0/" title="Copia o link da matéria e abre o compartilhamento com a capa inteira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="12" r="3"/></svg><span>Stories</span></button><button type="button" class="postar" data-post="instagram" data-copy-first="text" data-text="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0" data-img="/capas/feed/2026-12-24-1-hermes-agent-v1-1-0.jpg" data-url="https://radar.vibedocode.pro/noticia/2026-12-24-1-hermes-agent-v1-1-0/" title="Copia a legenda e compartilha a versão 4:5 sem corte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Feed 4:5</span></button><button type="button" data-copy="copia-whats-2026-12-24-1-hermes-agent-v1-1-0" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12z"/></svg><span>WhatsApp</span></button><textarea class="copia" id="copia-whats-2026-12-24-1-hermes-agent-v1-1-0" readonly>Bom dia GaleraVibeDoCode, quem roda agente no próprio computador ou no servidor... se liga nessa nova da Nous Research.
 
 Saiu ontem o Hermes Agent v1.1.0. A manchete é vídeo que vc dirige: entrega foto de uma pessoa, de um produto ou de um lugar, descreve a cena e ele monta o clipe com aquilo dentro... dá pra fazer storyboard, escolher movimento de câmera e até avatar falante a partir de foto e gravação. O catálogo de modelos de vídeo foi de *21 pra 49*.
 
@@ -82,13 +85,13 @@ Pra testar: quem já usa, atualiza com `hermes update` e liga o vídeo em `herme
 
 A leitura pra mim... o agente pessoal tá virando bancada de produção, não só chat que responde. Quem dominar isso entrega vídeo, automação e atendimento do mesmo lugar.
 
-Me fala uma coisa... vc atualiza hoje e testa o vídeo com a foto do seu produto, ou espera a poeira baixar primeiro?</textarea><button type="button" data-copy="copia-threads-2026-12-24-1-hermes-agent-v1-1-0">Copiar Threads</button><textarea class="copia" id="copia-threads-2026-12-24-1-hermes-agent-v1-1-0" readonly>O Hermes Agent chegou na v1.1.0 e a manchete é vídeo dirigido: vc entrega a foto da pessoa ou do produto e ele monta a cena com aquilo dentro. Catálogo de 21 pra 49 modelos.
+Me fala uma coisa... vc atualiza hoje e testa o vídeo com a foto do seu produto, ou espera a poeira baixar primeiro?</textarea><button type="button" data-copy="copia-threads-2026-12-24-1-hermes-agent-v1-1-0" title="Texto Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Texto Threads</span></button><textarea class="copia" id="copia-threads-2026-12-24-1-hermes-agent-v1-1-0" readonly>O Hermes Agent chegou na v1.1.0 e a manchete é vídeo dirigido: vc entrega a foto da pessoa ou do produto e ele monta a cena com aquilo dentro. Catálogo de 21 pra 49 modelos.
 
 A armadilha: o agente é aberto e grátis, o vídeo não. Precisa de assinatura da Nous ou da sua chave da FAL.
 
 E ele parou de instalar skill de repositório suspeito: 72 revogadas, recusadas.
 
-Vc atualiza hoje ou espera?</textarea><button type="button" data-copy="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0">Copiar legenda</button><textarea class="copia" id="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0" readonly>GaleraVibeDoCode, o agente pessoal tá virando bancada de produção... e ontem isso ficou bem claro.
+Vc atualiza hoje ou espera?</textarea><button type="button" data-copy="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0" title="Legenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Legenda</span></button><textarea class="copia" id="copia-legenda-2026-12-24-1-hermes-agent-v1-1-0" readonly>GaleraVibeDoCode, o agente pessoal tá virando bancada de produção... e ontem isso ficou bem claro.
 
 Saiu o Hermes Agent v1.1.0, da Nous Research. A manchete é vídeo que vc dirige: entrega foto de pessoa, produto ou lugar, descreve a cena e ele monta o clipe com aquilo dentro, com storyboard e movimento de câmera. O catálogo foi de 21 pra 49 modelos de vídeo.
 
@@ -102,7 +105,7 @@ Me conta nos comentários: vc testaria o vídeo com a foto do seu produto hoje o
 
 E se vc quer acompanhar esse radar todo dia, com o concreto e a armadilha, entra no grupo gratuito do VibeDoCode: https://chat.whatsapp.com/KHvjzro7oosHa5SKizAMM2
 
-#VibeDoCode #AgentesDeIA #InteligenciaArtificial #Automacao #HermesAgent</textarea><button type="button" data-copy-img="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp">Copiar imagem</button><a class="acao" href="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" download="capa-2026-12-24-1-hermes-agent-v1-1-0.webp">Baixar capa original</a></div><p>Bom dia GaleraVibeDoCode, quem roda agente no próprio computador ou no servidor... se liga nessa nova da Nous Research.</p>
+#VibeDoCode #AgentesDeIA #InteligenciaArtificial #Automacao #HermesAgent</textarea><button type="button" data-copy="copia-link-2026-12-24-1-hermes-agent-v1-1-0" title="Link matéria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Link matéria</span></button><textarea class="copia" id="copia-link-2026-12-24-1-hermes-agent-v1-1-0" readonly>https://radar.vibedocode.pro/noticia/2026-12-24-1-hermes-agent-v1-1-0/</textarea><button type="button" data-copy-img="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" title="Copiar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span>Copiar imagem</span></button><a class="acao" href="/capas/originais/2026-12-24-1-hermes-agent-v1-1-0.webp" download="capa-2026-12-24-1-hermes-agent-v1-1-0.webp" title="Baixar capa original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg><span>Baixar capa</span></a></div><p>Bom dia GaleraVibeDoCode, quem roda agente no próprio computador ou no servidor... se liga nessa nova da Nous Research.</p>
 <p>Saiu ontem o Hermes Agent v1.1.0. A manchete é vídeo que vc dirige: entrega foto de uma pessoa, de um produto ou de um lugar, descreve a cena e ele monta o clipe com aquilo dentro... dá pra fazer storyboard, escolher movimento de câmera e até avatar falante a partir de foto e gravação. O catálogo de modelos de vídeo foi de *21 pra 49*.</p>
 <p>Agora a letra miúda que importa... o Hermes continua aberto e grátis, mas vídeo vem desligado e precisa de assinatura paga da Nous ou da sua própria chave da FAL. Ou seja, o agente é grátis, a geração de vídeo não rs</p>
 <p>Tem mais duas coisas que mexem com quem opera de verdade. O uso de computador agora planeja até *16 cliques e teclas* de uma vez, em vez de perguntar pro modelo a cada clique... no teste pequeno da própria Nous, uma rodada só, três tarefas de escritório ficaram 17% mais rápidas e o custo estimado de API caiu 19%. Promissor, mas é teste deles, não prova independente.</p>
@@ -148,9 +151,13 @@ document.querySelectorAll('[data-post]').forEach(function(b){
     var text = textEl ? textEl.value : '';
     var img = b.getAttribute('data-img');
     var url = b.getAttribute('data-url');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function fail(msg){ b.textContent = msg;
-      setTimeout(function(){ b.textContent = o; }, 2600); }
+      setTimeout(function(){ b.innerHTML = o; }, 2600); }
+    var copyFirst = b.getAttribute('data-copy-first');
+    if (copyFirst && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFirst === 'link' ? url : text).catch(function(){});
+    }
     var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
     p.catch(function(e){
       if (e && e.name === 'AbortError') { return; }
@@ -166,11 +173,11 @@ document.querySelectorAll('[data-post]').forEach(function(b){
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     function fail(){ b.textContent='Não deu, baixa a capa';
-      setTimeout(function(){ b.textContent=o; }, 2200); }
+      setTimeout(function(){ b.innerHTML=o; }, 2200); }
     if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
     var png = fetch(url).then(function(r){ return r.blob(); })
       .then(function(blob){ return createImageBitmap(blob); })
@@ -188,8 +195,8 @@ document.querySelectorAll('[data-copy-img]').forEach(function(b){
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
-    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function done(){ var o=b.innerHTML; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
     } else { fallback(); }

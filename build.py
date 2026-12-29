@@ -178,12 +178,15 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:20px 0}
 .acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
-font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+font-family:inherit;font-weight:700;font-size:.72rem;line-height:1.15;padding:12px 6px 10px;
+border-radius:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;text-align:center;min-height:74px}
+.acoes svg{width:24px;height:24px;flex:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
-.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
+.acoes button.postar{background:var(--oliva);color:#fff}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 """
 
@@ -256,9 +259,13 @@ document.querySelectorAll('[data-post]').forEach(function(b){
     var text = textEl ? textEl.value : '';
     var img = b.getAttribute('data-img');
     var url = b.getAttribute('data-url');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function fail(msg){ b.textContent = msg;
-      setTimeout(function(){ b.textContent = o; }, 2600); }
+      setTimeout(function(){ b.innerHTML = o; }, 2600); }
+    var copyFirst = b.getAttribute('data-copy-first');
+    if (copyFirst && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFirst === 'link' ? url : text).catch(function(){});
+    }
     var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
     p.catch(function(e){
       if (e && e.name === 'AbortError') { return; }
@@ -274,11 +281,11 @@ document.querySelectorAll('[data-post]').forEach(function(b){
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     function fail(){ b.textContent='Não deu, baixa a capa';
-      setTimeout(function(){ b.textContent=o; }, 2200); }
+      setTimeout(function(){ b.innerHTML=o; }, 2200); }
     if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
     var png = fetch(url).then(function(r){ return r.blob(); })
       .then(function(blob){ return createImageBitmap(blob); })
@@ -296,8 +303,8 @@ document.querySelectorAll('[data-copy-img]').forEach(function(b){
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
-    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function done(){ var o=b.innerHTML; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
     } else { fallback(); }
@@ -309,34 +316,50 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 });
 </script>"""
 
+ICONS = {
+ "threads": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
+ "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ "story": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="12" r="3"/></svg>',
+ "whats": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12z"/></svg>',
+ "copy": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+ "image": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',
+ "download": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg>',
+ "link": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+}
+
 def botoes(item):
     parts = []
-    def btn(label, texto, key):
+    def btn(label, texto, key, icon="copy"):
         tid = f"copia-{key}-{item['slug']}"
-        parts.append(f'<button type="button" data-copy="{tid}">{label}</button>'
+        parts.append(f'<button type="button" data-copy="{tid}" title="{label}">{ICONS[icon]}<span>{label}</span></button>'
                      f'<textarea class="copia" id="{tid}" readonly>{esc(texto)}</textarea>')
     img = f"/capas/originais/{item['slug']}{item['cover'].suffix}" if item["cover"] else ""
+    feed = f"/capas/feed/{item['slug']}.jpg" if item["cover"] else ""
     news_url = f"https://radar.vibedocode.pro/noticia/{item['slug']}/"
     if item["threads"]:
-        parts.append(f'<button type="button" class="postar" data-post="threads" '
+        parts.append(f'<button type="button" class="postar" data-post="threads" data-copy-first="text" '
                      f'data-text="copia-threads-{item["slug"]}" data-img="{img}" '
-                     f'data-url="{news_url}">Postar no Threads</button>')
+                     f'data-url="{news_url}" title="Copia o texto e abre o compartilhamento com a imagem">{ICONS["threads"]}<span>Postar Threads</span></button>')
     if item["cover"]:
         ig_text = f"copia-legenda-{item['slug']}" if item.get("legenda") else f"copia-whats-{item['slug']}"
-        parts.append(f'<button type="button" class="postar" data-post="instagram" '
+        parts.append(f'<button type="button" class="postar" data-post="instagram" data-copy-first="link" '
                      f'data-text="{ig_text}" data-img="{img}" '
-                     f'data-url="{news_url}">Postar no Instagram</button>')
+                     f'data-url="{news_url}" title="Copia o link da matéria e abre o compartilhamento com a capa inteira">{ICONS["story"]}<span>Stories</span></button>')
+        parts.append(f'<button type="button" class="postar" data-post="instagram" data-copy-first="text" '
+                     f'data-text="{ig_text}" data-img="{feed}" '
+                     f'data-url="{news_url}" title="Copia a legenda e compartilha a versão 4:5 sem corte">{ICONS["instagram"]}<span>Feed 4:5</span></button>')
     if item["body"]:
-        btn("Copiar WhatsApp", item["body"], "whats")
+        btn("WhatsApp", item["body"], "whats", "whats")
     if item["threads"]:
-        btn("Copiar Threads", item["threads"], "threads")
+        btn("Texto Threads", item["threads"], "threads", "copy")
     if item.get("legenda"):
-        btn("Copiar legenda", item["legenda"], "legenda")
+        btn("Legenda", item["legenda"], "legenda", "copy")
+    btn("Link matéria", news_url, "link", "link")
     if item["cover"]:
         ext = item["cover"].suffix
-        parts.append(f'<button type="button" data-copy-img="/capas/originais/{item["slug"]}{ext}">Copiar imagem</button>')
+        parts.append(f'<button type="button" data-copy-img="/capas/originais/{item["slug"]}{ext}" title="Copiar imagem">{ICONS["image"]}<span>Copiar imagem</span></button>')
         parts.append(f'<a class="acao" href="/capas/originais/{item["slug"]}{ext}" '
-                     f'download="capa-{item["slug"]}{ext}">Baixar capa original</a>')
+                     f'download="capa-{item["slug"]}{ext}" title="Baixar capa original">{ICONS["download"]}<span>Baixar capa</span></a>')
     return f'<div class="acoes">{"".join(parts)}</div>' if parts else ""
 
 def main():
@@ -345,6 +368,7 @@ def main():
     (OUT / "assets").mkdir(parents=True)
     (OUT / "capas").mkdir()
     (OUT / "capas" / "originais").mkdir()
+    (OUT / "capas" / "feed").mkdir()
     shutil.copy(SELO, OUT / "assets/selo.png")
 
     files = sorted(p for p in EDICOES.glob("20??-??-??.md"))
@@ -353,7 +377,7 @@ def main():
     all_items = [i for e in editions for i in e["items"]]
 
     # capas otimizadas: thumb 540px pra grade, 900px pra página
-    from PIL import Image
+    from PIL import Image, ImageFilter
     for item in all_items:
         if not item["cover"]:
             continue
@@ -364,6 +388,16 @@ def main():
             if r.width > w:
                 r = r.resize((w, round(r.height * w / r.width)), Image.LANCZOS)
             r.save(OUT / f"capas/{item['slug']}{suffix}.webp", "WEBP", quality=q)
+        # versão feed 4:5 (1080x1350) sem cortar a capa: fundo desfocado + capa inteira
+        bg = im.copy()
+        scale = max(1080 / bg.width, 1350 / bg.height)
+        bg = bg.resize((round(bg.width * scale), round(bg.height * scale)), Image.LANCZOS)
+        x = (bg.width - 1080) // 2; y = (bg.height - 1350) // 2
+        bg = bg.crop((x, y, x + 1080, y + 1350)).filter(ImageFilter.GaussianBlur(40))
+        fg = im.copy()
+        fg.thumbnail((1080, 1350), Image.LANCZOS)
+        bg.paste(fg, ((1080 - fg.width) // 2, (1350 - fg.height) // 2))
+        bg.save(OUT / f"capas/feed/{item['slug']}.jpg", "JPEG", quality=90)
 
     latest = editions[-1]
     hero = latest["items"][0]

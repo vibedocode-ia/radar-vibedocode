@@ -53,12 +53,15 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:20px 0}
 .acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
-font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+font-family:inherit;font-weight:700;font-size:.72rem;line-height:1.15;padding:12px 6px 10px;
+border-radius:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;text-align:center;min-height:74px}
+.acoes svg{width:24px;height:24px;flex:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
-.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
+.acoes button.postar{background:var(--oliva);color:#fff}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -68,7 +71,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 22/12/2026</p>
 <h1>Voyager e GPT-Ada, a fronteira virou clube fechado</h1>
 <p class="meta">Radar Diário VibeDoCode · 22/12/2026</p>
-<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado" readonly>Galera...quem acha que todo mundo tá usando a mesma IA...se liga nessa nova da OpenAI, pq essa aqui cutuca.
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12z"/></svg><span>WhatsApp</span></button><textarea class="copia" id="copia-whats-2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado" readonly>Galera...quem acha que todo mundo tá usando a mesma IA...se liga nessa nova da OpenAI, pq essa aqui cutuca.
 
 Ontem a OpenAI lançou o Voyager, um programa fechado, só pra convidados, que dá acesso aos modelos internos mais avançados dela pra um grupo pequeno de empresas e pesquisadores. O primeiro é o GPT-Ada, usado pra projetar chip, otimizar código e esse tipo de trabalho pesado. Parceiros citados: AMD, Shopify, Epic Games, Higgsfield, entre outros.
 
@@ -78,7 +81,7 @@ Ou seja...enquanto de um lado o Claude Sonnet vira padrão do grátis e o Kimi b
 
 Não é pra entrar em pânico rs...é pra entender o tabuleiro: vantagem competitiva daqui pra frente pode ser acesso, não só prompt bom.
 
-Vcs acham justo esse modelo de clube fechado por segurança...ou isso só concentra poder na mão de quem já é grande?</textarea></div><p>Galera...quem acha que todo mundo tá usando a mesma IA...se liga nessa nova da OpenAI, pq essa aqui cutuca.</p>
+Vcs acham justo esse modelo de clube fechado por segurança...ou isso só concentra poder na mão de quem já é grande?</textarea><button type="button" data-copy="copia-link-2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado" title="Link matéria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Link matéria</span></button><textarea class="copia" id="copia-link-2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado" readonly>https://radar.vibedocode.pro/noticia/2026-12-22-5-voyager-e-gpt-ada-a-fronteira-virou-clube-fechado/</textarea></div><p>Galera...quem acha que todo mundo tá usando a mesma IA...se liga nessa nova da OpenAI, pq essa aqui cutuca.</p>
 <p>Ontem a OpenAI lançou o Voyager, um programa fechado, só pra convidados, que dá acesso aos modelos internos mais avançados dela pra um grupo pequeno de empresas e pesquisadores. O primeiro é o GPT-Ada, usado pra projetar chip, otimizar código e esse tipo de trabalho pesado. Parceiros citados: AMD, Shopify, Epic Games, Higgsfield, entre outros.</p>
 <p>E o concreto é justamente o que NÃO tem: sem preço público, sem data pra liberar pro resto, sem estar no ChatGPT. Segundo a OpenAI, o modelo bate no nível crítico de capacidade em cibersegurança, então o acesso é avaliado caso a caso.</p>
 <p>Ou seja...enquanto de um lado o Claude Sonnet vira padrão do grátis e o Kimi briga por centavo, do outro a fronteira de verdade vira clube fechado. A gente opera com o que liberam pra gente, e quem tá dentro do clube constrói com outra ferramenta.</p>
@@ -112,9 +115,13 @@ document.querySelectorAll('[data-post]').forEach(function(b){
     var text = textEl ? textEl.value : '';
     var img = b.getAttribute('data-img');
     var url = b.getAttribute('data-url');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function fail(msg){ b.textContent = msg;
-      setTimeout(function(){ b.textContent = o; }, 2600); }
+      setTimeout(function(){ b.innerHTML = o; }, 2600); }
+    var copyFirst = b.getAttribute('data-copy-first');
+    if (copyFirst && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFirst === 'link' ? url : text).catch(function(){});
+    }
     var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
     p.catch(function(e){
       if (e && e.name === 'AbortError') { return; }
@@ -130,11 +137,11 @@ document.querySelectorAll('[data-post]').forEach(function(b){
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     function fail(){ b.textContent='Não deu, baixa a capa';
-      setTimeout(function(){ b.textContent=o; }, 2200); }
+      setTimeout(function(){ b.innerHTML=o; }, 2200); }
     if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
     var png = fetch(url).then(function(r){ return r.blob(); })
       .then(function(blob){ return createImageBitmap(blob); })
@@ -152,8 +159,8 @@ document.querySelectorAll('[data-copy-img]').forEach(function(b){
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
-    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function done(){ var o=b.innerHTML; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
     } else { fallback(); }

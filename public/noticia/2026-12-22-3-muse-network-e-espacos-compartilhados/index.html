@@ -53,12 +53,15 @@ footer{background:var(--escuro);color:var(--creme);padding:30px 20px;text-align:
 footer img{height:34px;margin:0 auto 10px}
 .edicao-lista{list-style:none;padding:0}.edicao-lista li{padding:12px 0;border-bottom:1px solid #ddd2b8}
 .edicao-lista a{font-weight:800;text-decoration:none;font-size:1.1rem}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:20px 0}
 .acoes button,.acoes a.acao{background:var(--grafite);color:var(--creme);border:0;cursor:pointer;
-font-family:inherit;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none}
+font-family:inherit;font-weight:700;font-size:.72rem;line-height:1.15;padding:12px 6px 10px;
+border-radius:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;text-align:center;min-height:74px}
+.acoes svg{width:24px;height:24px;flex:none}
 .acoes button:hover,.acoes a.acao:hover{background:var(--oliva);color:#fff}
 .acoes button.ok{background:var(--oliva);color:#fff}
-.acoes button.postar{background:var(--oliva);color:#fff;font-weight:700}
+.acoes button.postar{background:var(--oliva);color:#fff}
 textarea.copia{position:absolute;left:-9999px;top:-9999px}
 </style></head><body>
 <header class="top"><a href="/"><img src="/assets/selo.png" alt="VibeDoCode NEWS"></a>
@@ -68,7 +71,7 @@ textarea.copia{position:absolute;left:-9999px;top:-9999px}
 <p class="kicker">edição de 22/12/2026</p>
 <h1>Muse Network e espaços compartilhados</h1>
 <p class="meta">Radar Diário VibeDoCode · 22/12/2026</p>
-<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-22-3-muse-network-e-espacos-compartilhados">Copiar WhatsApp</button><textarea class="copia" id="copia-whats-2026-12-22-3-muse-network-e-espacos-compartilhados" readonly>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.
+<div class="acoes"><button type="button" data-copy="copia-whats-2026-12-22-3-muse-network-e-espacos-compartilhados" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12z"/></svg><span>WhatsApp</span></button><textarea class="copia" id="copia-whats-2026-12-22-3-muse-network-e-espacos-compartilhados" readonly>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.
 
 Ontem a Meta lançou o Muse Network: agora o seu Muse pode conversar com o Muse de outra pessoa de confiança...parceiro, família, amigo, colega...pra comparar agenda, repassar informação e resolver aquela coordenação chata que hoje cai no seu WhatsApp rs
 
@@ -78,7 +81,7 @@ Como testa: abre a aba Network no menu lateral do app do Muse ou pede pra sua Mu
 
 O ponto pra mim é esse...agente deixando de ser só seu e virando rede. Isso resolve coordenação de verdade, mas abre a pergunta que ninguém pode ignorar: quanto da sua vida vc deixa seu agente negociar com o agente dos outros?
 
-Quem aqui conectaria a Muse com a de um colega de trabalho hoje...e o que vc NUNCA deixaria ela compartilhar?</textarea></div><p>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.</p>
+Quem aqui conectaria a Muse com a de um colega de trabalho hoje...e o que vc NUNCA deixaria ela compartilhar?</textarea><button type="button" data-copy="copia-link-2026-12-22-3-muse-network-e-espacos-compartilhados" title="Link matéria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Link matéria</span></button><textarea class="copia" id="copia-link-2026-12-22-3-muse-network-e-espacos-compartilhados" readonly>https://radar.vibedocode.pro/noticia/2026-12-22-3-muse-network-e-espacos-compartilhados/</textarea></div><p>Bom dia GaleraVibeDoCode, quem usa o Muse pra organizar a vida e o trabalho...se liga nessa nova da Meta.</p>
 <p>Ontem a Meta lançou o Muse Network: agora o seu Muse pode conversar com o Muse de outra pessoa de confiança...parceiro, família, amigo, colega...pra comparar agenda, repassar informação e resolver aquela coordenação chata que hoje cai no seu WhatsApp rs</p>
 <p>Junto veio o espaço compartilhado: aquele painel que vc monta no Muse, tipo lista de compras, planejamento de viagem ou calendário de conteúdo, agora dá pra compartilhar e construir junto com outras pessoas, privado ou público.</p>
 <p>Como testa: abre a aba Network no menu lateral do app do Muse ou pede pra sua Muse mandar um convite. A outra pessoa precisa ter Muse também e aceitar, e vc escolhe o que a sua pode compartilhar com cada conexão. A Meta diz que vai chegar em todo lugar onde o Muse já está, e que depois vem pro WhatsApp também, mas sem data.</p>
@@ -112,9 +115,13 @@ document.querySelectorAll('[data-post]').forEach(function(b){
     var text = textEl ? textEl.value : '';
     var img = b.getAttribute('data-img');
     var url = b.getAttribute('data-url');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function fail(msg){ b.textContent = msg;
-      setTimeout(function(){ b.textContent = o; }, 2600); }
+      setTimeout(function(){ b.innerHTML = o; }, 2600); }
+    var copyFirst = b.getAttribute('data-copy-first');
+    if (copyFirst && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFirst === 'link' ? url : text).catch(function(){});
+    }
     var p = img ? radarShareFile(text, img) : Promise.reject(new Error('sem-imagem'));
     p.catch(function(e){
       if (e && e.name === 'AbortError') { return; }
@@ -130,11 +137,11 @@ document.querySelectorAll('[data-post]').forEach(function(b){
 document.querySelectorAll('[data-copy-img]').forEach(function(b){
   b.addEventListener('click', function(){
     var url = b.getAttribute('data-copy-img');
-    var o = b.textContent;
+    var o = b.innerHTML;
     function done(){ b.textContent='Imagem copiada ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     function fail(){ b.textContent='Não deu, baixa a capa';
-      setTimeout(function(){ b.textContent=o; }, 2200); }
+      setTimeout(function(){ b.innerHTML=o; }, 2200); }
     if (!navigator.clipboard || !window.ClipboardItem) { fail(); return; }
     var png = fetch(url).then(function(r){ return r.blob(); })
       .then(function(blob){ return createImageBitmap(blob); })
@@ -152,8 +159,8 @@ document.querySelectorAll('[data-copy-img]').forEach(function(b){
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-copy')).value;
-    function done(){ var o=b.textContent; b.textContent='Copiado ✓'; b.classList.add('ok');
-      setTimeout(function(){ b.textContent=o; b.classList.remove('ok'); }, 1800); }
+    function done(){ var o=b.innerHTML; b.textContent='Copiado ✓'; b.classList.add('ok');
+      setTimeout(function(){ b.innerHTML=o; b.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
     } else { fallback(); }
