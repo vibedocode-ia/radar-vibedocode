@@ -18,7 +18,7 @@ programação dos stories, mas o site não espera esse sim.
      `## Ficha de verificação` com `### N. ...`.
    Capas `story-AAAA-MM-DD-N.webp` (1080x1920) na mesma pasta.
 2. Rodar `python3 build.py` (gera `public/`).
-3. Publicar: sincronizar `build.py`, `README.md`, `Dockerfile` e `public/`
+3. Publicar: sincronizar `build.py`, `README.md`, `Dockerfile`, `nginx.conf` e `public/`
    para o clone do repo `vibedocode-ia/radar-vibedocode` no VPS
    (`/root/radar-vibedocode`), commit + push; o Coolify redeploya
    (app `radar-vibedocode`, fqdn https://radar.vibedocode.pro,
